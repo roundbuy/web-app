@@ -1,0 +1,117 @@
+.cookies-consent-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: var(--spacing-lg) var(--spacing-md);
+    background-color: var(--color-background);
+    max-width: 480px;
+    /* Mobile-first width constraint */
+    margin: 0 auto;
+}
+
+.cookies-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    margin-top: 10px;
+}
+
+.cookies-logo {
+    width: 140px;
+    height: auto;
+    margin-bottom: 12px;
+}
+
+.patent-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.patent-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+}
+
+.info-link {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+    letter-spacing: -0.1px;
+}
+
+.click-here {
+    color: var(--color-primary);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.cookies-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
+.cookies-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-primary);
+    margin-bottom: 14px;
+    letter-spacing: -0.3px;
+}
+
+.cookies-description {
+    font-size: 15px;
+    font-weight: 700;
+    /* Matching mobile app weight */
+    color: #000;
+    line-height: 22px;
+    letter-spacing: -0.1px;
+}
+
+.link-text {
+    color: var(--color-primary);
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.cookies-footer {
+    padding-top: 40px;
+    padding-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cookie-btn {
+    width: 100%;
+    height: 54px;
+    border-radius: 27px !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+.settings-btn {
+    background-color: #f5f5f5 !important;
+    color: var(--color-text-primary) !important;
+    box-shadow: none !important;
+    margin-bottom: 8px;
+    /* Extra margin before footer text */
+}
+
+.footer-description {
+    font-size: 12px;
+    font-weight: 500;
+    color: #000;
+    line-height: 22px;
+    letter-spacing: -0.1px;
+    text-align: center;
+    padding: 0 10px;
+}

@@ -1,0 +1,207 @@
+.single-action-root {
+    background-color: #fff;
+    min-height: calc(100vh - var(--navbar-height));
+    padding-bottom: 60px;
+}
+
+.single-action-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.single-action-header {
+    padding: 24px 0;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+}
+
+.item-info-card {
+    display: none;
+    /* Old class mapping */
+}
+
+.single-action-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Left Column */
+.left-column {
+    flex: 0 0 320px;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-large-image {
+    width: 100%;
+    aspect-ratio: 1;
+    /* Squarish image */
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #f3f4f6;
+    margin-bottom: 24px;
+}
+
+.item-details-block {
+    margin-bottom: 24px;
+}
+
+.item-title-large {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 8px 0;
+}
+
+.item-price-large {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0ea5e9;
+    /* Light blue default */
+    margin: 0 0 8px 0;
+}
+
+.item-location-info,
+.item-distance-info {
+    font-size: 14px;
+    color: #4b5563;
+    margin: 0 0 4px 0;
+}
+
+.action-buttons-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-primary {
+    padding: 12px;
+    background-color: #1e3a8a;
+    /* Dark blue */
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    padding: 12px;
+    background-color: white;
+    color: #1e3a8a;
+    /* Dark blue text */
+    border: 1px solid #1e3a8a;
+    /* Dark blue border */
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.role-label {
+    display: none;
+    /* Moved out optionally or handled in headers */
+}
+
+/* Right column */
+.right-column {
+    flex: 1;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.step-card {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+    background-color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    align-items: center;
+}
+
+.step-card:last-child {
+    border-bottom: none;
+}
+
+.step-card:hover {
+    background-color: #f9fafb;
+}
+
+.step-badge-col {
+    padding: 20px;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px;
+}
+
+.step-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1;
+}
+
+.step-text {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.step-info-col {
+    flex: 1;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.step-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 4px 0;
+}
+
+.step-desc {
+    font-size: 13px;
+    color: #4b5563;
+    margin: 0;
+}
+
+.step-status-col {
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.status-dot.done {
+    background-color: #22c55e;
+}
+
+.status-dot.undone {
+    background-color: #ef4444;
+}
+
+.step-arrow-col {
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,120 @@
+.schedule-root {
+    background-color: #f9fafb;
+    min-height: calc(100vh - var(--navbar-height));
+    padding-bottom: 60px;
+}
+
+.schedule-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+.schedule-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.schedule-header .back-btn {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 8px;
+    padding: 0;
+    color: #111827;
+}
+
+.schedule-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.schedule-content {
+    padding: 32px 20px;
+}
+
+.schedule-content .subtitle {
+    font-size: 16px;
+    color: #4b5563;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 8px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon .icon {
+    position: absolute;
+    left: 16px;
+    color: #6b7280;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 16px 16px 16px 48px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    background-color: #f9fafb;
+}
+
+.input-with-icon input:focus {
+    border-color: #0ea5e9;
+    background-color: #fff;
+}
+
+.schedule-actions {
+    margin-top: 40px;
+}
+
+.propose-btn {
+    width: 100%;
+    padding: 16px;
+    background-color: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.propose-btn:hover {
+    background-color: #1f2937;
+}
+
+.propose-btn:disabled {
+    background-color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.mock-notes {
+    margin-top: 40px;
+    padding: 16px;
+    background-color: #eff6ff;
+    border-radius: 8px;
+    color: #1e40af;
+    font-size: 13px;
+    line-height: 1.5;
+}

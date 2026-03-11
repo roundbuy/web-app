@@ -1,0 +1,97 @@
+.filter-popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.filter-popup-container {
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.filter-popup-header {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.filter-popup-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.filter-popup-body {
+    padding: 24px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+.filter-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-option-item {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.filter-option-item:hover {
+    background: var(--bg-secondary);
+}
+
+.filter-option-item.selected {
+    background: var(--accent);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.price-inputs input {
+    flex: 1;
+}
+
+.filter-popup-footer {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    gap: 12px;
+}
+
+.filter-popup-footer button {
+    flex: 1;
+}

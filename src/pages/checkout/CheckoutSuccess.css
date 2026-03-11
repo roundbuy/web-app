@@ -1,0 +1,151 @@
+.checkout-success-root {
+    background-color: #f9fafb;
+    min-height: calc(100vh - var(--navbar-height));
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.success-container {
+    max-width: 500px;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.success-icon-wrapper {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.success-icon {
+    color: #22c55e;
+}
+
+.success-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.success-subtitle {
+    font-size: 16px;
+    color: #4b5563;
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+.receipt-card {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    text-align: left;
+}
+
+.receipt-header {
+    background-color: #f3f4f6;
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.receipt-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.receipt-item-preview {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+    gap: 16px;
+}
+
+.receipt-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.receipt-item-preview span {
+    font-weight: 600;
+    color: #111827;
+}
+
+.receipt-details {
+    padding: 16px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    color: #4b5563;
+    font-size: 14px;
+}
+
+.receipt-row:last-child {
+    margin-bottom: 0;
+}
+
+.receipt-row .bold {
+    font-weight: 700;
+    color: #111827;
+    font-size: 16px;
+}
+
+.receipt-row .flex-value {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.primary-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background-color: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.primary-btn:hover {
+    background-color: #1f2937;
+}
+
+.secondary-link {
+    color: #6b7280;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.secondary-link:hover {
+    text-decoration: underline;
+    color: #111827;
+}

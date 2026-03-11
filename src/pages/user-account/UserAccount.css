@@ -1,0 +1,251 @@
+.account-page-wrapper {
+    background-color: #f8f9fa;
+    min-height: calc(100vh - var(--navbar-height));
+    padding-bottom: 40px;
+}
+
+.account-container {
+    max-width: 600px;
+    /* Keep it relatively narrow to mimic mobile app layout gracefully */
+    margin: 0 auto;
+    background-color: #ffffff;
+    min-height: calc(100vh - var(--navbar-height));
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+.auth-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 20px;
+}
+
+/* Header */
+.account-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    margin-left: -8px;
+}
+
+.page-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Profile Section */
+.user-profile-section {
+    display: flex;
+    align-items: center;
+    padding: 24px 20px;
+    gap: 16px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    cursor: pointer;
+}
+
+.profile-img,
+.profile-placeholder-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #f0f0f0;
+    border: 2px solid #000;
+    padding: 2px;
+}
+
+.edit-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background-color: var(--primary);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+}
+
+.profile-text {
+    flex: 1;
+}
+
+.profile-name {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 2px 0;
+    color: var(--text-main);
+}
+
+.profile-username {
+    font-size: 14px;
+    color: #505050;
+    margin: 0;
+}
+
+/* Tabs */
+.account-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-light);
+    margin: 0 20px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab-btn.active {
+    color: var(--text-main);
+    border-bottom-color: var(--text-main);
+}
+
+.tab-btn:hover:not(.active) {
+    color: #555;
+    background-color: #fafafa;
+}
+
+/* Menu List */
+.menu-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.menu-list-item:hover {
+    background-color: #f8f9fa;
+}
+
+.menu-item-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.menu-icon-placeholder {
+    width: 24px;
+    height: 24px;
+    background-color: #505050;
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+}
+
+/* To map real icons visually if lucide isn't used */
+.menu-list-item svg {
+    color: #505050;
+    stroke-width: 1.5;
+}
+
+.menu-item-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.logout-item .menu-item-title {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.logout-item svg {
+    color: var(--danger);
+}
+
+.badge {
+    background-color: var(--danger);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 12px;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Footer */
+.account-footer {
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 2px;
+}
+
+.footer-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.language-badge {
+    margin-top: 16px;
+    background-color: #f0f0f0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: inline-block;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 16px;
+}

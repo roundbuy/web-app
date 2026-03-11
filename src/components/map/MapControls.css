@@ -1,0 +1,95 @@
+.map-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 10;
+}
+
+.control-group {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.control-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    transition: all 0.2s ease;
+    padding: 0;
+}
+
+.control-btn:hover {
+    background: #f5f5f5;
+}
+
+.control-btn:active {
+    background: #e0e0e0;
+}
+
+.control-btn.active {
+    background: #001C64;
+    color: white;
+}
+
+.control-btn.active:hover {
+    background: #001850;
+}
+
+.control-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.view-toggle {
+    display: flex;
+    flex-direction: row;
+}
+
+.view-toggle .control-btn {
+    border-right: 1px solid #e0e0e0;
+}
+
+.view-toggle .control-btn:last-child {
+    border-right: none;
+}
+
+.zoom-controls {
+    display: flex;
+    flex-direction: column;
+}
+
+.zoom-controls .control-btn {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.zoom-controls .control-btn:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 768px) {
+    .map-controls {
+        top: 12px;
+        right: 12px;
+    }
+
+    .control-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .control-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+}

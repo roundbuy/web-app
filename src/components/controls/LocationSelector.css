@@ -1,0 +1,57 @@
+.location-selector {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.location-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: white;
+    border: 2px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.location-badge:hover {
+    border-color: #001C64;
+    color: #001C64;
+    transform: scale(1.05);
+}
+
+.location-badge.selected {
+    background: #001C64;
+    border-color: #001C64;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 28, 100, 0.3);
+}
+
+.location-badge:active {
+    transform: scale(0.95);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+    .location-selector {
+        top: 12px;
+        left: 12px;
+        gap: 6px;
+    }
+
+    .location-badge {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+}

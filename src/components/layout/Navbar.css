@@ -1,0 +1,162 @@
+.navbar {
+    background-color: #fff;
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--navbar-height);
+    display: flex;
+    align-items: center;
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 24px;
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    font-size: 26px;
+    font-weight: 800;
+    flex-shrink: 0;
+    font-family: 'Outfit', sans-serif;
+}
+
+.logo-round {
+    color: #001C64;
+}
+
+.logo-buy {
+    color: #00A8E8;
+}
+
+.walking-distance-toggle {
+    background: #f8f9fa;
+    border: 1px solid var(--border-light);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.toggle-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.toggle-label.active {
+    color: var(--text-main);
+}
+
+.navbar-search {
+    flex: 1;
+    margin: 0 12px;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.search-input-wrapper:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(9, 177, 186, 0.1);
+}
+
+.search-icon {
+    color: var(--text-muted);
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    background: none;
+    font-size: 16px;
+    outline: none;
+    color: var(--text-main);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    color: #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    position: relative;
+    transition: background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+    background-color: var(--bg-secondary);
+}
+
+.notification-dot {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--danger);
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.globe-btn {
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: var(--radius-round);
+}
+
+.lang-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: #111;
+}
+
+.menu-btn {
+    padding: 8px;
+    margin-left: 8px;
+}
+
+@media (max-width: 1024px) {
+    .walking-distance-toggle {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar-logo {
+        font-size: 20px;
+    }
+
+    .navbar-search {
+        display: none;
+    }
+}

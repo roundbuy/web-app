@@ -1,0 +1,120 @@
+.deal-confirm-root {
+    background-color: #f9fafb;
+    min-height: calc(100vh - var(--navbar-height));
+    padding-bottom: 60px;
+}
+
+.deal-confirm-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+.deal-confirm-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.deal-confirm-header .back-btn {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 8px;
+    padding: 0;
+    color: #111827;
+}
+
+.deal-confirm-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.deal-confirm-content {
+    padding: 32px 20px;
+}
+
+.status-banner {
+    background-color: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 16px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+}
+
+.status-banner p {
+    margin: 0;
+    color: #92400e;
+    font-size: 15px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.section-desc {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #4b5563;
+    margin-bottom: 40px;
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.confirm-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background-color: #111827;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.confirm-btn:hover {
+    background-color: #1f2937;
+}
+
+.disconfirm-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background-color: transparent;
+    color: #ef4444;
+    border: 1px solid #ef4444;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.disconfirm-btn:hover {
+    background-color: #fef2f2;
+}
+
+.confirm-btn:disabled,
+.disconfirm-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

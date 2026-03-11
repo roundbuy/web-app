@@ -1,0 +1,256 @@
+.footer {
+    background-color: #001C64;
+    color: #ffffff;
+    padding: 40px 20px 20px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Logo */
+.footer-logo {
+    margin-bottom: 30px;
+}
+
+.footer-logo img {
+    height: 40px;
+}
+
+/* Top Links */
+.footer-top-links {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-top-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+.footer-top-links a:hover {
+    opacity: 0.8;
+}
+
+/* Main Navigation */
+.footer-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-nav-left {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.footer-nav-left a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+.footer-nav-left a:hover {
+    opacity: 0.8;
+}
+
+.footer-nav-right {
+    flex-shrink: 0;
+}
+
+.footer-countries {
+    color: #ffffff;
+    font-size: 14px;
+}
+
+/* Secondary Navigation */
+.footer-secondary-nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-secondary-nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: opacity 0.2s;
+}
+
+.footer-secondary-nav a:hover {
+    opacity: 0.8;
+}
+
+/* Company Information */
+.footer-info {
+    margin-bottom: 30px;
+}
+
+.footer-info p {
+    margin-bottom: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.footer-disclaimers {
+    margin-top: 20px;
+}
+
+.footer-disclaimers p {
+    margin-bottom: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.disclaimer-number {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+.footer-disclaimers a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.footer-disclaimers a:hover {
+    opacity: 0.8;
+}
+
+/* Divider */
+.footer-divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 30px 0;
+}
+
+/* Social Media and App Badges */
+.footer-social-apps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-social a {
+    color: #ffffff;
+    font-size: 24px;
+    transition: opacity 0.2s;
+}
+
+.footer-social a:hover {
+    opacity: 0.7;
+}
+
+.footer-app-badges {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-app-badges img {
+    height: 40px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.footer-app-badges img:hover {
+    opacity: 0.8;
+}
+
+/* Bottom Links */
+.footer-bottom-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.footer-bottom-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    transition: opacity 0.2s;
+}
+
+.footer-bottom-links a:hover {
+    opacity: 0.8;
+}
+
+/* Copyright */
+.footer-copyright {
+    text-align: left;
+}
+
+.footer-copyright p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer {
+        padding: 30px 15px 15px;
+    }
+
+    .footer-nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-nav-left {
+        gap: 15px;
+    }
+
+    .footer-social-apps {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+    }
+
+    .footer-top-links,
+    .footer-secondary-nav,
+    .footer-bottom-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .footer-top-links,
+    .footer-nav-left,
+    .footer-secondary-nav {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-social {
+        gap: 15px;
+    }
+
+    .footer-app-badges {
+        flex-direction: column;
+        gap: 10px;
+    }
+}

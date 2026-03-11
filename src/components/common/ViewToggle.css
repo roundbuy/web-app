@@ -1,0 +1,34 @@
+.view-toggle-container {
+    display: inline-block;
+    width: 100%;
+}
+
+.view-toggle-pill {
+    display: flex;
+    background: var(--secondary);
+    padding: 4px;
+    border-radius: var(--radius-round);
+    border: 1px solid var(--border-light);
+    width: 100%;
+    justify-content: center;
+}
+
+.view-toggle-btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-round);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    transition: all 0.2s ease;
+    background: transparent;
+    white-space: nowrap;
+}
+
+.view-toggle-btn.active {
+    background: white;
+    color: var(--secondary);
+}
+
+.view-toggle-btn:not(.active):hover {
+    background: rgba(255, 255, 255, 0.1);
+}

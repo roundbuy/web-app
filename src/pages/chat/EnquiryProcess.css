@@ -1,0 +1,317 @@
+.enquiry-process-wrapper {
+    max-width: 1280px;
+    margin: 0 auto;
+    background: #fff;
+    min-height: calc(100vh - 160px);
+    display: flex;
+    flex-direction: column;
+}
+
+.enquiry-header {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    border-bottom: 1px solid #eee;
+}
+
+.enquiry-back {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.enquiry-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: #000;
+}
+
+.enquiry-main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0 24px 24px;
+}
+
+.enquiry-ad-card {
+    display: flex;
+    margin-top: 24px;
+    padding-bottom: 24px;
+    gap: 20px;
+}
+
+.ad-card-image {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f5f5f5;
+}
+
+.ad-card-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.ad-card-title {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.ad-card-distance {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.ad-offer-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.ad-offer-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 8px 12px;
+    width: 140px;
+}
+
+.currency-symbol {
+    font-size: 16px;
+    font-weight: 500;
+    color: #000;
+    margin-right: 4px;
+}
+
+.offer-input {
+    border: none;
+    outline: none;
+    font-size: 16px;
+    width: 100%;
+    color: #000;
+}
+
+.ad-make-offer-btn {
+    background: #f5f5f5;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #000;
+}
+
+.ad-buy-btn {
+    background: #001C64;
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Timeline */
+.chat-date-divider {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-top: 1px solid #eee;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.view-history-link {
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.chat-messages-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.chat-offer-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 16px;
+    background: #fafafa;
+    margin: 8px 0;
+}
+
+.offer-headline {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.offer-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+.offer-amount {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.offer-respond-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.offer-decline,
+.offer-accept {
+    padding: 8px 16px;
+    border-radius: 16px;
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+}
+
+.offer-decline {
+    background: #fee;
+    color: #d00;
+}
+
+.offer-accept {
+    background: #eef;
+    color: #001C64;
+}
+
+
+/* Regular Message */
+.chat-message-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.chat-avatar-wrapper {
+    position: relative;
+    width: 40px;
+    height: 40px;
+}
+
+.chat-avatar-wrapper img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #eee;
+    border: 1px solid #ccc;
+    position: relative;
+}
+
+.online-dot {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 12px;
+    height: 12px;
+    background-color: #2eac26;
+    border: 2px solid white;
+    border-radius: 50%;
+}
+
+.chat-message-content {
+    flex: 1;
+}
+
+.chat-message-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.chat-username {
+    font-weight: 700;
+    font-size: 15px;
+    color: #000;
+}
+
+.chat-time {
+    font-size: 13px;
+    color: #666;
+}
+
+.chat-message-text {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* Bottom Input Area */
+.chat-input-area {
+    margin-top: 20px;
+}
+
+.safety-warning {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.safety-link {
+    color: #0056b3;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.chat-input-box {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 24px;
+    padding: 6px 16px;
+    align-items: center;
+    background: #fff;
+}
+
+.chat-input-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    padding: 8px 0;
+}
+
+.chat-input-box button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+    color: #666;
+}
+
+.chat-input-box button:hover {
+    color: #000;
+}
