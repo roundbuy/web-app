@@ -1,0 +1,206 @@
+.memberships-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    min-height: 100vh;
+}
+
+.memberships-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    color: #000;
+}
+
+.header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000;
+}
+
+.plans-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 60px;
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .plans-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .plans-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+}
+
+.membership-card {
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #eee;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.membership-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.membership-card.featured {
+    border: 2px solid var(--primary);
+    transform: scale(1.02);
+}
+
+.membership-card.featured:hover {
+    transform: scale(1.02) translateY(-8px);
+}
+
+.plan-header {
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 50px;
+}
+
+.plan-name {
+    font-size: 24px;
+    font-weight: 800;
+    color: #FFFFFF;
+    text-transform: capitalize;
+}
+
+.plan-tag {
+    background-color: rgba(255, 255, 255, 0.25);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 1px;
+}
+
+.plan-body {
+    padding: 24px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.plan-subheading {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 20px;
+    min-height: 40px;
+}
+
+.plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.price-symbol {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.price-amount {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.price-period {
+    font-size: 14px;
+    color: #6a6a6a;
+}
+
+.plan-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.renewal-info {
+    font-size: 13px;
+    color: #000;
+    font-weight: 600;
+}
+
+.features-section {
+    margin-top: 24px;
+}
+
+.features-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 12px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding-left: 0px;
+}
+
+.check-icon {
+    flex-shrink: 0;
+}
+
+.feature-item span {
+    font-size: 13px;
+    color: #333333;
+    line-height: 1.4;
+}
+
+.loading-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.select-plan-btn {
+    height: 48px !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    margin: 10px 0 20px 0 !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

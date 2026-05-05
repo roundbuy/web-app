@@ -1,12 +1,28 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft } from 'lucide-react';
+import { ChevronLeft, MessageSquare, FileSearch, MailOpen, CreditCard, PackageCheck, Calendar, Tags, Star } from 'lucide-react';
 import messagingService from '../../services/messagingService';
 import './ActionCenterMenu.css';
 
-const ActionCenterMenu = () => {
+const BUYER_STEPS = [
+    { label: 'Enquiry',  minStep: 1, Icon: FileSearch },
+    { label: 'Offers',   minStep: 2, Icon: MailOpen },
+    { label: 'Paid',     minStep: 3, Icon: CreditCard },
+    { label: 'Schedule', minStep: 5, Icon: Calendar },
+    { label: 'Deal',     minStep: 6, Icon: Tags },
+];
+
+const SELLER_STEPS = [
+    { label: 'Enquiry',  minStep: 1, Icon: FileSearch },
+    { label: 'Offers',   minStep: 2, Icon: MailOpen },
+    { label: 'Sold',     minStep: 3, Icon: PackageCheck },
+    { label: 'Schedule', minStep: 5, Icon: Calendar },
+    { label: 'Deal',     minStep: 6, Icon: Tags },
+];
+
+const ActionCenterMenu = ({ isEmbedded = false }) => {
     const navigate = useNavigate();
-    const [activeTab, setActiveTab] = useState('selling'); // 'selling' or 'buying'
+    const [activeTab, setActiveTab] = useState('selling');
     const [buyerMessages, setBuyerMessages] = useState([]);
     const [sellerMessages, setSellerMessages] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -49,92 +65,94 @@ const ActionCenterMenu = () => {
 
     const dataToRender = activeTab === 'buying' ? buyerMessages : sellerMessages;
 
-    // Helper to get full image URL (mirrored from mobile utils if needed)
     const getFullImageUrl = (imagePath) => {
-        if (!imagePath) return 'https://via.placeholder.com/300x400';
+        if (!imagePath) return null;
         if (imagePath.startsWith('http')) return imagePath;
         const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5001';
         return `${apiUrl}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
     };
 
-    return (
-        <div className="action-center-root">
-            <div className="container">
-                <div className="action-center-header">
-                    <button className="back-btn" onClick={() => navigate(-1)}>
-                        <ChevronLeft size={24} />
-                        <h2>My Sell & Buy Actions</h2>
-                    </button>
-                </div>
+    const getCurrentStep = (item) => {
+        return item.stepNumber ? parseInt(item.stepNumber.split('/')[0]) : 1;
+    };
 
-                <div className="action-center-tabs">
+    return (
+        <div className={`ac-root ${isEmbedded ? 'embedded' : ''}`}>
+            <div className={isEmbedded ? '' : 'container'}>
+                {!isEmbedded && (
+                    <div className="ac-header">
+                        <button className="ac-back-btn" onClick={() => navigate(-1)}>
+                            <ChevronLeft size={22} />
+                            <span>My Sell &amp; Buy Actions</span>
+                        </button>
+                    </div>
+                )}
+
+                {/* Tabs */}
+                <div className="ac-tabs">
                     <button
-                        className={`tab-btn ${activeTab === 'selling' ? 'active' : ''}`}
+                        className={`ac-tab-btn ${activeTab === 'selling' ? 'active' : ''}`}
                         onClick={() => setActiveTab('selling')}
                     >
                         Selling
                     </button>
                     <button
-                        className={`tab-btn ${activeTab === 'buying' ? 'active' : ''}`}
+                        className={`ac-tab-btn ${activeTab === 'buying' ? 'active' : ''}`}
                         onClick={() => setActiveTab('buying')}
                     >
                         Buying
                     </button>
                 </div>
 
-                <div className="action-center-content">
+                {/* Content */}
+                <div className="ac-content">
                     {loading ? (
-                        <div className="loading-spinner">Loading...</div>
+                        <div className="ac-loading">Loading...</div>
                     ) : dataToRender.length === 0 ? (
-                        <div className="empty-state">
+                        <div className="ac-empty">
+                            <MessageSquare size={56} color="#d1d5db" />
                             <p>No active items in Action Center.</p>
                         </div>
                     ) : (
-                        <div className="action-grid">
+                        <div className="ac-grid">
                             {dataToRender.map((item) => {
-                                // Replicate mobile app's dynamic action text mapping
-                                let dynamicActionText = item.actionText ? item.actionText.replace('Action: ', '') : '';
-
-                                if (dynamicActionText === 'Provide item info!') dynamicActionText = 'Answer Buyer enquiries!';
-                                if (dynamicActionText === 'Make a new Offer!') dynamicActionText = 'Make a Buyer Offer!';
-                                if (dynamicActionText === 'See Offer!') dynamicActionText = 'Make a Buyer Offer!';
-                                if (dynamicActionText === 'Pay to confirm Deal!') dynamicActionText = 'Purchase Item!';
-
-                                const currentStep = item.stepNumber ? parseInt(item.stepNumber.split('/')[0]) : 1;
+                                const currentStep = getCurrentStep(item);
+                                const imageUrl = getFullImageUrl(item.itemImage);
 
                                 return (
-                                    <div key={item.id} className="action-card">
-                                        <div className="card-image-wrapper">
-                                            <img
-                                                src={getFullImageUrl(item.itemImage)}
-                                                alt={item.itemTitle || 'Item'}
-                                                className="card-image"
-                                            />
+                                    <div key={item.id || item.conversationId} className="ac-card">
+                                        {/* Product Image */}
+                                        <div className="ac-card-image">
+                                            {imageUrl ? (
+                                                <img src={imageUrl} alt={item.itemTitle || 'Item'} />
+                                            ) : (
+                                                <div className="ac-card-image-placeholder" />
+                                            )}
                                         </div>
-                                        <div className="card-indicators">
-                                            <div className="indicator-col">
-                                                <span className={`dot ${currentStep >= 1 ? 'red' : 'grey'}`}></span>
-                                                <span className="indicator-text">Enquiry<br />info & photos</span>
-                                            </div>
-                                            <div className="indicator-col">
-                                                <span className={`dot ${currentStep >= 2 ? 'red' : 'grey'}`}></span>
-                                                <span className="indicator-text">Respond<br />to Offer</span>
-                                            </div>
-                                            <div className="indicator-col">
-                                                <span className={`dot ${currentStep >= 3 ? 'red' : 'grey'}`}></span>
-                                                <span className="indicator-text">Confirm<br />a Deal</span>
-                                            </div>
-                                            <div className="indicator-col">
-                                                <span className={`dot ${currentStep >= 5 ? 'red' : 'grey'}`}></span>
-                                                <span className="indicator-text">Schedule<br />a Pick Up</span>
-                                            </div>
-                                            <div className="indicator-col">
-                                                <span className={`dot ${currentStep >= 6 ? 'red' : 'grey'}`}></span>
-                                                <span className="indicator-text">Give<br />Feedback</span>
-                                            </div>
+
+                                        <div className="ac-indicators">
+                                            {(activeTab === 'buying' ? BUYER_STEPS : SELLER_STEPS).map((step, index) => {
+                                                const isFinished = currentStep > step.minStep;
+                                                const StepIcon = step.Icon;
+                                                return (
+                                                    <div key={index} className="ac-indicator-item">
+                                                        <StepIcon
+                                                            size={22}
+                                                            className={`ac-step-icon ${isFinished ? 'finished' : 'undone'}`}
+                                                        />
+                                                        <span className="ac-indicator-label">
+                                                            {step.label.split('\n')[0]}<br />
+                                                            {step.label.split('\n')[1]}
+                                                        </span>
+                                                        <span className={`ac-dot ${isFinished ? 'finished' : 'undone'}`} />
+                                                    </div>
+                                                );
+                                            })}
                                         </div>
+
+                                        {/* View Actions Button */}
                                         <button
-                                            className="view-actions-btn"
+                                            className="ac-view-btn"
                                             onClick={() => handleViewActions(item)}
                                         >
                                             View Actions
@@ -145,6 +163,12 @@ const ActionCenterMenu = () => {
                         </div>
                     )}
                 </div>
+
+                {!isEmbedded && dataToRender.length > 0 && (
+                    <div className="ac-footer-text">
+                        Read our <a href="#" className="ac-footer-link">Safety Guidelines &amp; Disclaimers</a>
+                    </div>
+                )}
             </div>
         </div>
     );

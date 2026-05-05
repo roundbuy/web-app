@@ -1,0 +1,19 @@
+.pu-container { padding: 24px; }
+.pu-heading { font-size: 20px; font-weight: 700; color: #111827; margin: 0 0 20px; }
+.pu-tabs { display: flex; gap: 0; border: 1px solid #e5e7eb; border-radius: 8px; overflow: hidden; margin-bottom: 20px; width: fit-content; }
+.pu-tab { padding: 10px 24px; background: #fff; border: none; font-size: 14px; font-weight: 600; color: #6b7280; cursor: pointer; }
+.pu-tab.active { background: #001F5F; color: #fff; }
+.pu-loading { display: flex; justify-content: center; padding: 40px; }
+.pu-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 60px; text-align: center; }
+.pu-empty p { color: #9ca3af; }
+.pu-list { display: flex; flex-direction: column; gap: 12px; }
+.pu-item { display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid #e5e7eb; border-radius: 10px; }
+.pu-img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+.pu-img-placeholder { width: 60px; height: 60px; background: #f3f4f6; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.pu-info { flex: 1; }
+.pu-title { font-size: 14px; font-weight: 700; color: #111827; margin: 0 0 4px; }
+.pu-party { font-size: 13px; color: #6b7280; margin: 0 0 4px; display: flex; align-items: center; gap: 4px; }
+.pu-date { font-size: 12px; color: #9ca3af; display: flex; align-items: center; gap: 4px; margin: 0; }
+.pu-status-badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 12px; border: 1.5px solid; flex-shrink: 0; text-transform: capitalize; }
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

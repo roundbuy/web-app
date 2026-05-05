@@ -1,0 +1,232 @@
+.offer-history-page {
+    background-color: #fff;
+    min-height: 100%;
+}
+
+.oh-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.oh-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    flex: 1;
+    text-align: center;
+}
+
+.back-button {
+    padding: 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+}
+
+.oh-tabs {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-item {
+    flex: 1;
+    padding: 16px 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    border: none;
+    background: none;
+    cursor: pointer;
+    position: relative;
+}
+
+.tab-item.active {
+    color: #000;
+}
+
+.tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #000;
+}
+
+.oh-content {
+    padding: 0 16px 120px 16px;
+}
+
+.oh-product-card {
+    display: flex;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.product-thumb {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #f9fafb;
+}
+
+.product-meta {
+    flex: 1;
+    margin-left: 16px;
+}
+
+.product-title {
+    margin: 0 0 8px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+}
+
+.activity-badge-filled {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+}
+
+.distance-info {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.oh-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.history-card {
+    padding: 20px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.card-top {
+    display: flex;
+    align-items: flex-start;
+}
+
+.offer-date {
+    font-size: 12px;
+    color: #6b7280;
+    width: 85px;
+    flex-shrink: 0;
+}
+
+.offer-main-info {
+    flex: 1;
+}
+
+.offer-msg {
+    margin: 0;
+    font-size: 14px;
+    color: #000;
+    line-height: 1.5;
+}
+
+.card-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.btn-decline, .btn-accept {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-decline {
+    background-color: #fff;
+    border: 1px solid #000;
+    color: #000;
+}
+
+.btn-accept {
+    background-color: #000;
+    border: none;
+    color: #fff;
+}
+
+.status-text {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-text.pending span { color: #f59e0b; }
+.status-text.accepted span { color: #10b981; }
+.status-text.rejected span { color: #ef4444; }
+
+.oh-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 16px;
+    background-color: #fff;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    z-index: 100;
+}
+
+.btn-primary {
+    width: 100%;
+    max-width: 400px;
+    padding: 14px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.schedule-btn {
+    background-color: #4CAF50;
+    color: #fff;
+}
+
+.make-offer-btn {
+    background-color: #000;
+    color: #fff;
+}
+
+.oh-loading-state, .oh-error-state {
+    padding: 100px 20px;
+    text-align: center;
+}
+
+.empty-history {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: #9ca3af;
+}
+
+.empty-history p {
+    margin-top: 12px;
+    font-size: 15px;
+}

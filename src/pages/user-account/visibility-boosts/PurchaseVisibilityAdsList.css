@@ -1,0 +1,185 @@
+.purchase-visibility-ads-container {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 80px;
+}
+
+.pval-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.pval-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    color: #111827;
+    font-weight: 700;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.pval-back-btn:hover {
+    color: var(--primary);
+}
+
+.pval-btn-refresh {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+}
+
+.pval-btn-refresh.spinning {
+    animation: spin 1s linear infinite;
+}
+
+.pval-intro {
+    background-color: #f9fafb;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.pval-intro p { margin: 0; }
+
+.pval-ads-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.pval-ad-card {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background-color: #fff;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.pval-ad-card:hover {
+    border-color: #d1d5db;
+}
+
+.pval-ad-card.selected {
+    border-color: var(--primary);
+    background-color: #f0f9ff;
+}
+
+.pval-ad-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    background-color: #f3f4f6;
+    flex-shrink: 0;
+}
+
+.pval-ad-info {
+    flex: 1;
+}
+
+.pval-ad-title {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.pval-ad-price {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.pval-ad-location {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.pval-checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.pval-checkbox.checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.pval-loading, .pval-error, .pval-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    text-align: center;
+}
+
+.pval-error p { color: #ef4444; font-weight: 600; }
+
+.pval-footer {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    width: calc(100% - 300px);
+    background-color: #fff;
+    padding: 16px 24px;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
+}
+
+.pval-btn-continue {
+    padding: 14px 60px;
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 28px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.pval-btn-continue:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+    .pval-ads-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .pval-footer {
+        width: 100%;
+    }
+}

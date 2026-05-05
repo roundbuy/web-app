@@ -1,275 +1,329 @@
 .checkout-root {
     background-color: #f9fafb;
-    min-height: calc(100vh - var(--navbar-height));
-    padding-bottom: 80px;
+    min-height: 100vh;
+    padding: 40px 0;
 }
 
 .checkout-container {
-    max-width: 600px;
+    max-width: 1000px;
     margin: 0 auto;
-    background-color: #fff;
-    min-height: 100vh;
 }
 
 .checkout-header {
-    padding: 24px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #f3f4f6;
+    margin-bottom: 24px;
+    padding: 0 16px;
 }
 
-.checkout-header .back-btn {
+.back-btn {
     display: flex;
     align-items: center;
+    gap: 8px;
     background: none;
     border: none;
     cursor: pointer;
-    gap: 8px;
-    padding: 0;
     color: #111827;
 }
 
-.checkout-header h2 {
-    font-size: 20px;
+.back-btn h2 {
+    font-size: 1.5rem;
     font-weight: 700;
     margin: 0;
 }
 
-.progress-dots {
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Left Column */
+.checkout-left {
     display: flex;
-    gap: 6px;
+    flex-direction: column;
+    gap: 24px;
 }
 
-.progress-dots .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #d1d5db;
-}
-
-.progress-dots .dot.active {
-    background-color: #111827;
-}
-
-.checkout-content {
-    padding: 24px 20px;
-}
-
-.checkout-section {
-    margin-bottom: 32px;
+.checkout-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
 
 .section-title {
-    font-size: 18px;
+    font-size: 1rem;
     font-weight: 700;
-    margin-bottom: 4px;
     color: #111827;
+    margin-bottom: 16px;
 }
 
 .section-subtitle {
-    font-size: 14px;
+    font-size: 0.875rem;
     color: #6b7280;
     margin-bottom: 16px;
+    margin-top: -8px;
 }
 
-.item-summary-card {
-    display: flex;
-    gap: 16px;
-    background-color: #f9fafb;
-    padding: 16px;
-    border-radius: 12px;
-}
-
-.checkout-item-thumb {
-    width: 80px;
-    height: 80px;
-    border-radius: 8px;
-    object-fit: cover;
-}
-
-.item-txt {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-.item-txt h3 {
-    font-size: 16px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #111827;
-}
-
-.item-txt .price {
-    font-size: 18px;
-    font-weight: 700;
-    color: #0ea5e9;
-}
-
-.delivery-options {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.option-card {
-    display: flex;
-    align-items: center;
-    padding: 16px;
+/* Delivery Options */
+.delivery-options-stack {
     border: 1px solid #e5e7eb;
-    border-radius: 12px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.delivery-option-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
     cursor: pointer;
-    transition: all 0.2s;
-    background-color: #fff;
+    transition: background 0.2s;
 }
 
-.option-card:hover {
-    border-color: #d1d5db;
+.delivery-option-item:last-child {
+    border-bottom: none;
 }
 
-.option-card.selected {
-    border-color: #111827;
+.delivery-option-item:hover {
     background-color: #f9fafb;
 }
 
-.option-card input[type="radio"] {
-    display: none;
-}
-
-.option-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background-color: #f3f4f6;
+.option-radio {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #d1d5db;
+    margin-right: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-right: 16px;
-    color: #111827;
+    flex-shrink: 0;
 }
 
-.option-text h4 {
-    font-size: 15px;
+.delivery-option-item.selected .option-radio {
+    border-color: #111827;
+}
+
+.radio-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #111827;
+}
+
+.option-main {
+    flex: 1;
+}
+
+.option-name {
     font-weight: 600;
     color: #111827;
-    margin-bottom: 4px;
+    display: block;
 }
 
-.option-text p {
-    font-size: 13px;
+.option-desc {
+    font-size: 0.8125rem;
     color: #6b7280;
 }
 
-.form-section .input-group {
-    margin-bottom: 16px;
+.option-icon-box {
+    margin-right: 12px;
+    color: #6b7280;
 }
 
-.form-section input {
-    width: 100%;
-    padding: 14px 16px;
+/* Contact Details Input */
+.contact-phone-input {
     border: 1px solid #d1d5db;
     border-radius: 8px;
-    font-size: 15px;
+    padding: 12px 16px;
+    width: 100%;
+    font-size: 0.9375rem;
     outline: none;
     transition: border-color 0.2s;
 }
 
-.form-section input:focus {
-    border-color: #0ea5e9;
+.contact-phone-input:focus {
+    border-color: #001A5C;
 }
 
-.input-row {
+/* Payment Methods */
+.payment-methods-stack {
     display: flex;
+    flex-direction: column;
     gap: 12px;
-    margin-bottom: 16px;
 }
 
-.input-row .flex-1 {
-    flex: 1;
-    margin-bottom: 0;
-}
-
-.mt-4 {
-    margin-top: 24px;
-}
-
-.payment-add-card {
+.payment-method-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     padding: 16px;
-    border: 1px solid #d1d5db;
-    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: all 0.2s;
 }
 
-.payment-add-card:hover {
-    background-color: #f9fafb;
+.payment-method-item.selected {
+    border-color: #111827;
 }
 
-.payment-add-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+.payment-method-info {
+    flex: 1;
+    margin-left: 12px;
+}
+
+.payment-method-name {
     font-weight: 600;
     color: #111827;
+    display: block;
 }
 
-.payment-add-left .icon {
+.payment-method-sub {
+    font-size: 0.8125rem;
     color: #6b7280;
 }
 
-.breakdown-section {
-    background-color: #f3f4f6;
-    padding: 20px;
-    border-radius: 12px;
+/* Stripe Inline Container */
+.stripe-form-wrapper {
+    margin-top: 12px;
+    padding: 16px;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.stripe-element-container {
+    background: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    margin-bottom: 12px;
+}
+
+/* Right Column */
+.checkout-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: sticky;
+    top: 24px;
+}
+
+.product-summary-card {
+    border: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+}
+
+.item-summary-mini {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.item-summary-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.item-summary-info h4 {
+    margin: 0 0 4px 0;
+    font-size: 1rem;
+    color: #111827;
+}
+
+.item-summary-info .price {
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Price Breakdown */
+.price-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 16px;
+    margin-top: 8px;
 }
 
 .breakdown-row {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 12px;
-    font-size: 14px;
+    font-size: 0.9375rem;
     color: #4b5563;
 }
 
-.breakdown-row.highlight {
-    color: #0ea5e9;
-    font-weight: 500;
-}
-
-.breakdown-total {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 16px;
+.breakdown-row.total {
+    border-top: 2px solid #f3f4f6;
     padding-top: 16px;
-    border-top: 1px solid #d1d5db;
-    font-size: 18px;
-    font-weight: 700;
+    margin-top: 8px;
     color: #111827;
+    font-weight: 800;
+    font-size: 1.125rem;
 }
 
+.disclaimer-link {
+    text-align: center;
+    margin-top: 12px;
+}
+
+.disclaimer-link a {
+    font-size: 0.75rem;
+    color: #001A5C;
+    text-decoration: underline;
+}
+
+/* Pay Button */
 .pay-btn {
     width: 100%;
-    background-color: #111827;
+    background-color: #001A5C;
     color: #fff;
     border: none;
+    border-radius: 12px;
     padding: 16px;
-    border-radius: 30px;
-    font-size: 16px;
+    font-size: 1.125rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s;
-    margin-top: 16px;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
-.pay-btn:hover {
-    background-color: #1f2937;
+.pay-btn:hover:not(:disabled) {
+    background-color: #00144d;
 }
 
 .pay-btn:disabled {
-    background-color: #9ca3af;
+    opacity: 0.7;
     cursor: not-allowed;
+}
+
+.secure-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .checkout-right {
+        position: static;
+        order: -1; /* Summary on top for mobile? Or keep as is. Mobile app has summary on top. */
+    }
 }

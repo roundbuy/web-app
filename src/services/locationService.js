@@ -1,158 +1,116 @@
 import api from './api';
 
 /**
- * Location Service
- * Handles all location-related API calls and browser geolocation
+ * Location Service for Web App
+ * Handles all user location management
  */
 
 /**
- * Get user's saved locations
- * @returns {Promise<Object>} Response with user locations
- */
-export const getUserLocations = async () => {
-    try {
-        const response = await api.get('/user/locations');
-        return {
-            success: true,
-            data: response.data.data || []
-        };
-    } catch (error) {
-        console.error('Error fetching user locations:', error);
-        return {
-            success: false,
-            error: error.message,
-            data: []
-        };
-    }
-};
-
-/**
- * Get current browser geolocation
- * @returns {Promise<Object>} Current location coordinates
+ * Get current coordinates using browser geolocation
  */
 export const getCurrentLocation = () => {
     return new Promise((resolve, reject) => {
         if (!navigator.geolocation) {
             reject(new Error('Geolocation is not supported by your browser'));
-            return;
-        }
-
-        navigator.geolocation.getCurrentPosition(
-            (position) => {
-                resolve({
-                    latitude: position.coords.latitude,
-                    longitude: position.coords.longitude,
-                    accuracy: position.coords.accuracy
-                });
-            },
-            (error) => {
-                let errorMessage = 'Unable to retrieve your location';
-                switch (error.code) {
-                    case error.PERMISSION_DENIED:
-                        errorMessage = 'Location permission denied';
-                        break;
-                    case error.POSITION_UNAVAILABLE:
-                        errorMessage = 'Location information unavailable';
-                        break;
-                    case error.TIMEOUT:
-                        errorMessage = 'Location request timed out';
-                        break;
+        } else {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    resolve({
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude,
+                    });
+                },
+                (error) => {
+                    reject(error);
                 }
-                reject(new Error(errorMessage));
-            },
-            {
-                enableHighAccuracy: true,
-                timeout: 5000,
-                maximumAge: 0
-            }
-        );
+            );
+        }
     });
 };
 
 /**
- * Watch user's location for continuous updates
- * @param {Function} callback - Called with new position
- * @returns {number} Watch ID to clear later
+ * Get user's saved locations
  */
-export const watchLocation = (callback) => {
-    if (!navigator.geolocation) {
-        console.error('Geolocation is not supported');
-        return null;
-    }
-
-    return navigator.geolocation.watchPosition(
-        (position) => {
-            callback({
-                latitude: position.coords.latitude,
-                longitude: position.coords.longitude,
-                accuracy: position.coords.accuracy
-            });
-        },
-        (error) => {
-            console.error('Error watching location:', error);
-        },
-        {
-            enableHighAccuracy: true,
-            timeout: 5000,
-            maximumAge: 0
-        }
-    );
-};
-
-/**
- * Clear location watch
- * @param {number} watchId - Watch ID from watchLocation
- */
-export const clearLocationWatch = (watchId) => {
-    if (watchId && navigator.geolocation) {
-        navigator.geolocation.clearWatch(watchId);
+export const getUserLocations = async () => {
+    try {
+        const response = await api.get('/advertisements/locations');
+        return {
+            success: true,
+            data: {
+                locations: response.data.data?.locations || response.data.data || []
+            }
+        };
+    } catch (error) {
+        console.error('Error fetching user locations:', error);
+        return {
+            success: false,
+            message: error.message,
+            data: { locations: [] }
+        };
     }
 };
 
 /**
- * Calculate distance between two coordinates (Haversine formula)
- * @param {number} lat1 - Latitude of point 1
- * @param {number} lon1 - Longitude of point 1
- * @param {number} lat2 - Latitude of point 2
- * @param {number} lon2 - Longitude of point 2
- * @returns {number} Distance in kilometers
+ * Create a new user location
  */
-export const calculateDistance = (lat1, lon1, lat2, lon2) => {
-    const R = 6371; // Earth's radius in km
-    const dLat = (lat2 - lat1) * Math.PI / 180;
-    const dLon = (lon2 - lon1) * Math.PI / 180;
-    const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
-        Math.sin(dLon / 2) * Math.sin(dLon / 2);
-    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    return R * c;
+export const createLocation = async (locationData) => {
+    try {
+        const response = await api.post('/locations', locationData);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
 };
 
 /**
- * Format distance for display
- * @param {number} distanceKm - Distance in kilometers
- * @param {string} unit - 'km' or 'miles'
- * @returns {string} Formatted distance string
+ * Update a user location
  */
-export const formatDistance = (distanceKm, unit = 'km') => {
-    if (unit === 'miles') {
-        const miles = distanceKm * 0.621371;
-        return miles < 1
-            ? `${Math.round(miles * 5280)} ft`
-            : `${miles.toFixed(1)} mi`;
+export const updateLocation = async (id, locationData) => {
+    try {
+        const response = await api.put(`/locations/${id}`, locationData);
+        return response.data;
+    } catch (error) {
+        throw error;
     }
+};
 
-    return distanceKm < 1
-        ? `${Math.round(distanceKm * 1000)} m`
-        : `${distanceKm.toFixed(1)} km`;
+/**
+ * Delete a user location
+ */
+export const deleteLocation = async (id) => {
+    try {
+        const response = await api.delete(`/locations/${id}`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};
+
+/**
+ * Set location as default
+ */
+export const setDefaultLocation = async (id) => {
+    try {
+        const response = await api.patch(`/locations/${id}/set-default`);
+        return response.data;
+    } catch (error) {
+        throw error;
+    }
+};
+
+/**
+ * Format Google Maps address component
+ */
+export const formatMapAddress = (addressComponents) => {
+    // Helper to format address from Google Maps API if needed
+    return addressComponents;
 };
 
 export default {
     getUserLocations,
+    createLocation,
+    updateLocation,
+    deleteLocation,
+    setDefaultLocation,
     getCurrentLocation,
-    watchLocation,
-    clearLocationWatch,
-    calculateDistance,
-    formatDistance
 };

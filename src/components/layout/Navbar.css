@@ -16,49 +16,163 @@
     gap: 24px;
 }
 
-.navbar-logo {
+.navbar-logo img {
+    height: 40px;
+    width: auto;
+}
+
+.walking-distance-container {
+    position: relative;
+    user-select: none;
+}
+
+.walking-badge {
+    background: #f8f9fa;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 10px;
+    cursor: pointer;
     display: flex;
     align-items: center;
-    text-decoration: none;
-    font-size: 26px;
-    font-weight: 800;
-    flex-shrink: 0;
-    font-family: 'Outfit', sans-serif;
+    gap: 10px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-sm);
 }
 
-.logo-round {
-    color: #001C64;
+.walking-badge:hover, .walking-badge.active {
+    background: #ffffff;
+    border-color: var(--primary-light);
+    box-shadow: 0 4px 12px rgba(0, 28, 100, 0.08);
 }
 
-.logo-buy {
-    color: #00A8E8;
-}
-
-.walking-distance-toggle {
-    background: #f8f9fa;
-    border: 1px solid var(--border-light);
-    padding: 6px 12px;
+.badge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    background: rgba(0, 28, 100, 0.05);
+    width: 28px;
+    height: 28px;
     border-radius: 8px;
-    cursor: pointer;
+}
+
+.badge-text {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.badge-label {
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
     line-height: 1;
+    margin-bottom: 2px;
+}
+
+.badge-value {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--primary);
     white-space: nowrap;
+    line-height: 1;
+}
+
+.chevron {
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+}
+
+.chevron.rotated {
+    transform: rotate(180deg);
+}
+
+.walking-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    width: 220px;
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    z-index: 1010;
+    padding: 12px;
+    animation: slideUp 0.2s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.unit-toggle {
+    display: flex;
+    background: #f1f3f5;
+    padding: 4px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.unit-toggle button {
+    flex: 1;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    background: transparent;
     transition: all 0.2s;
 }
 
-.toggle-label {
-    font-size: 10px;
-    color: var(--text-muted);
-    font-weight: 500;
-    text-transform: uppercase;
+.unit-toggle button.active {
+    background: #ffffff;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
 }
 
-.toggle-label.active {
+.options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.option-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
     color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-item:hover {
+    background: #f8f9fa;
+    color: var(--primary);
+}
+
+.option-item.selected {
+    background: rgba(0, 28, 100, 0.05);
+    color: var(--primary);
+    font-weight: 700;
 }
 
 .navbar-search {
     flex: 1;
     margin: 0 12px;
+}
+
+.search-icon.clickable {
+    cursor: pointer;
+    transition: transform 0.2s;
+    color: #6b7280;
+}
+
+.search-icon.clickable:hover {
+    transform: scale(1.1);
+    color: #001C64;
 }
 
 .search-input-wrapper {
@@ -128,6 +242,30 @@
     border-radius: 50%;
 }
 
+.navbar-selectors {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 16px;
+    padding: 0 16px;
+    border-left: 1px solid #e5e7eb;
+    border-right: 1px solid #e5e7eb;
+}
+
+.selector-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #001C64;
+}
+
+.country-flag {
+    font-size: 18px;
+}
+
+.country-btn, .globe-btn {
+    gap: 6px;
+}
+
 .globe-btn {
     gap: 6px;
     padding: 10px 14px;
@@ -159,4 +297,34 @@
     .navbar-search {
         display: none;
     }
+}
+
+/* Guest Actions Styles */
+.navbar-guest-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 8px;
+}
+
+.navbar-auth-btn {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.navbar-auth-btn:hover {
+    color: #111827;
+    background-color: #f3f4f6;
+}
+
+.navbar-auth-divider {
+    color: #d1d5db;
+    font-size: 14px;
 }

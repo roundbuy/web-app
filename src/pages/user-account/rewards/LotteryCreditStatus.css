@@ -1,0 +1,140 @@
+.lottery-credit-container {
+    padding: 24px;
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+.lottery-header {
+    margin-bottom: 32px;
+}
+
+.back-btn {
+    border: none;
+    background: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6a6a6a;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.lottery-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #001C64;
+    margin: 4px 0;
+}
+
+.lottery-subtitle {
+    font-size: 14px;
+    color: #6a6a6a;
+}
+
+.credit-summary-card {
+    background: linear-gradient(135deg, #001C64 0%, #0033ad 100%);
+    border-radius: 20px;
+    padding: 32px;
+    color: #fff;
+    margin-bottom: 40px;
+    box-shadow: 0 20px 25px -5px rgba(0, 28, 100, 0.1), 0 10px 10px -5px rgba(0, 28, 100, 0.04);
+}
+
+.ticket-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.count-num {
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.count-label {
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 8px;
+}
+
+.progress-section {
+    width: 100%;
+}
+
+.progress-text {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    opacity: 0.9;
+}
+
+.progress-bar-bg {
+    height: 12px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background-color: #34d399; /* Emerald 400 */
+    border-radius: 6px;
+    transition: width 1s ease-out;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.earn-method {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.method-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-right: 16px;
+}
+
+.method-details {
+    flex: 1;
+}
+
+.method-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.method-reward {
+    font-size: 13px;
+    font-weight: 700;
+    color: #059669;
+    margin: 2px 0 0 0;
+}
+
+.lottery-loading {
+    text-align: center;
+    padding: 60px;
+    color: #6a6a6a;
+}

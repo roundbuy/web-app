@@ -1,8 +1,10 @@
 import React from 'react';
 import { SlidersHorizontal } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import './FilterChipBar.css';
 
 const FilterChipBar = ({ onFilterPress, activeFilters = {}, hitsCount = 0 }) => {
+    const navigate = useNavigate();
     const chips = [
         { id: 'distance', label: 'Distance' },
         { id: 'category', label: 'Category' },
@@ -13,8 +15,8 @@ const FilterChipBar = ({ onFilterPress, activeFilters = {}, hitsCount = 0 }) => 
     ];
 
     return (
-        <div className="filter-chip-bar">
-            <div className="container filter-chip-container">
+        <div id="tour-filter-chips" className="filter-chip-bar">
+            <div className="container-full filter-chip-container">
                 <button className="filter-main-btn" onClick={() => onFilterPress('all')}>
                     <SlidersHorizontal size={18} />
                     <span>Filter</span>
@@ -32,9 +34,11 @@ const FilterChipBar = ({ onFilterPress, activeFilters = {}, hitsCount = 0 }) => 
                     ))}
                 </div>
 
-                <div className="search-results-info">
-                    <span>hits {hitsCount} in {activeFilters.radius || 2.5}km</span>
-                    <div className="info-icon">?</div>
+                <div className="search-results-actions">
+                    <button className="add-product-btn" onClick={() => navigate('/add-product')}>
+                        + Add Product
+                    </button>
+
                 </div>
             </div>
         </div>

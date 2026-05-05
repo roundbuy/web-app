@@ -1,0 +1,149 @@
+.social-clubs-container {
+    padding-top: 30px;
+    padding-bottom: 60px;
+}
+
+.clubs-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.clubs-header h1 {
+    font-size: 32px;
+    color: #001C64;
+    font-weight: 800;
+}
+
+.clubs-header p {
+    color: #666;
+    font-size: 16px;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.event-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+}
+
+.event-image-wrapper {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.event-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.event-overlay-title {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+}
+
+.event-overlay-title h3 {
+    color: #fff;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.event-live-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #ff4500;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 800;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.event-details {
+    padding: 20px;
+}
+
+.event-info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.event-card-actions {
+    display: flex;
+    padding: 0 20px 20px 20px;
+    gap: 12px;
+}
+
+.btn-subscribe, .btn-follow, .btn-join-live {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-join-live {
+    background: #dc2626;
+    color: #fff;
+    border: none;
+}
+
+.btn-join-live:hover {
+    background: #b91c1c;
+}
+
+.btn-subscribe {
+    background: #001C64;
+    color: #fff;
+    border: none;
+}
+
+.btn-subscribe:hover {
+    background: #001242;
+}
+
+.btn-follow {
+    background: #fff;
+    color: #001C64;
+    border: 2px solid #001C64;
+}
+
+.btn-follow:hover {
+    background: #f0f4ff;
+}

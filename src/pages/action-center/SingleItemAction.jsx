@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, FileSearch, MailOpen, CreditCard, PackageCheck, Calendar, Tags, Star } from 'lucide-react';
 import messagingService from '../../services/messagingService';
 import './SingleItemAction.css';
 
@@ -49,21 +49,21 @@ const SingleItemAction = () => {
     }, [conversationId]);
 
     const buyingSteps = [
-        { id: 1, title: 'Buyer enquiries', actionDesc: 'Action ask photos or info!', route: `/chat/${advertisementId}` },
-        { id: 2, title: 'Make a Buyer Offer', actionDesc: 'Action make an offer', route: `/chat/${advertisementId}` },
-        { id: 3, title: 'Buyer pays the item', actionDesc: 'Action Buy the item', route: `/checkout/delivery/${conversationId}` },
-        { id: 4, title: 'Schedule a Pick Up', actionDesc: 'Action chat & Schedule meet up', route: `/schedule/${conversationId}` },
-        { id: 5, title: 'Deal confirmation', actionDesc: 'Action pick up, inspect & confirm', route: `/deal-confirm/${conversationId}` },
-        { id: 6, title: 'Give Feedback', actionDesc: 'Action rate & give feedback', route: `/feedback/${conversationId}` }
+        { id: 1, title: 'Buyer enquiries to Seller',   actionDesc: 'Ask for more info & photos',         route: `/chat/${advertisementId}`,              Icon: FileSearch },
+        { id: 2, title: 'Make a Buyer offer to Seller', actionDesc: 'Give a reasonable offer for the item', route: `/chat/${advertisementId}`,              Icon: MailOpen },
+        { id: 3, title: 'Pay the item',                actionDesc: 'Pay the item to RoundBuy',            route: `/checkout/delivery/${conversationId}`,   Icon: CreditCard },
+        { id: 4, title: 'Schedule a Pick Up',          actionDesc: 'Suggest, reschedule and accept dates', route: `/schedule/${conversationId}`,            Icon: Calendar },
+        { id: 5, title: 'Deal confirmation',           actionDesc: 'Confirm or disconfirm deal',          route: `/deal-confirm/${conversationId}`,         Icon: Tags },
+        { id: 6, title: 'Give Feedback',               actionDesc: 'Provide Feedback and ratings',        route: `/feedback/${conversationId}`,             Icon: Star },
     ];
 
     const sellingSteps = [
-        { id: 1, title: 'Seller responses', actionDesc: 'Action provide photos or info!', route: `/chat/${advertisementId}` },
-        { id: 2, title: 'Accept, Decline an Offer', actionDesc: 'Action provide photos or info!', route: `/chat/${advertisementId}` },
-        { id: 3, title: 'Sold the item (escrow)', actionDesc: 'Action ? Wait until Bought', route: `/checkout/delivery/${conversationId}` },
-        { id: 4, title: 'Schedule a Pick Up', actionDesc: 'Action chat & schedule meet up', route: `/schedule/${conversationId}` },
-        { id: 5, title: 'Deal confirmation', actionDesc: 'Action pick up, inspect & confirm', route: `/deal-confirm/${conversationId}` },
-        { id: 6, title: 'Give Feedback', actionDesc: 'Action rate & give feedback', route: `/feedback/${conversationId}` }
+        { id: 1, title: 'Seller responds to Enquiries', actionDesc: 'Provide photos or info to buyer',     route: `/chat/${advertisementId}`,              Icon: FileSearch },
+        { id: 2, title: 'Accept or Decline an Offer',   actionDesc: 'Review and respond to buyer offer',   route: `/chat/${advertisementId}`,              Icon: MailOpen },
+        { id: 3, title: 'Sold the item (escrow)',        actionDesc: 'Item held in escrow until pickup',    route: `/checkout/delivery/${conversationId}`,   Icon: PackageCheck },
+        { id: 4, title: 'Schedule a Pick Up',            actionDesc: 'Agree on date, time and location',    route: `/schedule/${conversationId}`,            Icon: Calendar },
+        { id: 5, title: 'Deal confirmation',             actionDesc: 'Confirm or disconfirm deal',          route: `/deal-confirm/${conversationId}`,         Icon: Tags },
+        { id: 6, title: 'Give Feedback',                 actionDesc: 'Provide Feedback and ratings',        route: `/feedback/${conversationId}`,             Icon: Star },
     ];
 
     const stepsList = activeTab === 'selling' ? sellingSteps : buyingSteps;
@@ -165,6 +165,9 @@ const SingleItemAction = () => {
                                             <div className="step-badge-col">
                                                 <span className="step-num">{step.id}.</span>
                                                 <span className="step-text">Step</span>
+                                            </div>
+                                            <div className="step-icon-col">
+                                                <step.Icon size={28} strokeWidth={1.5} className="step-type-icon" />
                                             </div>
                                             <div className="step-info-col">
                                                 <h5 className="step-title">{step.title}</h5>

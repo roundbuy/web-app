@@ -33,64 +33,259 @@
     margin: 0;
 }
 
+.loading-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: #4b5563;
+    font-size: 16px;
+}
+
 .schedule-content {
     padding: 32px 20px;
 }
 
-.schedule-content .subtitle {
+/* Calendar Card */
+.calendar-card {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
+}
+
+.calendar-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.month-nav-btn {
+    background: none;
+    border: 1px solid #000;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.month-title {
     font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.calendar-days-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #111827;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px 0;
+}
+
+.calendar-day {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.calendar-day.empty {
+    cursor: default;
+}
+
+.day-number {
+    font-size: 14px;
     color: #4b5563;
-    margin-bottom: 24px;
 }
 
-.form-group {
-    margin-bottom: 24px;
+.calendar-day.selected {
+    border: 1px solid #000;
 }
 
-.form-group label {
-    display: block;
+.calendar-day.selected .day-number {
+    color: #000;
+    font-weight: 700;
+}
+
+/* Time Row */
+.time-select-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.time-label {
+    font-size: 16px;
+    font-weight: 700;
+    margin-right: 20px;
+    color: #111827;
+}
+
+.time-input {
+    width: 80px;
+    border: none;
+    border-bottom: 1px solid #d1d5db;
+    padding: 8px 12px;
+    font-size: 16px;
+    text-align: center;
+    margin-right: 20px;
+    outline: none;
+}
+
+.time-input:focus {
+    border-bottom-color: #0ea5e9;
+}
+
+.am-pm-toggle {
+    display: flex;
+    border: 1px solid #000;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.toggle-btn {
+    padding: 6px 12px;
+    background: none;
+    border: none;
     font-size: 14px;
     font-weight: 600;
+    cursor: pointer;
+    color: #000;
+}
+
+.toggle-btn:first-child {
+    border-right: 1px solid #000;
+}
+
+.toggle-btn.active {
+    background-color: #f3f4f6;
+}
+
+/* Questions Box */
+.questions-section {
+    margin-bottom: 32px;
+}
+
+.questions-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
     color: #111827;
+}
+
+.questions-box {
+    width: 100%;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 14px;
+    color: #111827;
+    min-height: 100px;
+    resize: vertical;
+    outline: none;
+}
+
+.questions-box:focus {
+    border-color: #0ea5e9;
+}
+
+/* Summary Widget */
+.summary-widget {
+    display: flex;
+    background-color: #e0e7ff; /* Light blue */
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 32px;
+    align-items: center;
+    gap: 16px;
+}
+
+.summary-thumb {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.summary-thumb-placeholder {
+    width: 64px;
+    height: 64px;
+    background-color: #cbd5e1;
+    border-radius: 6px;
+}
+
+.summary-right {
+    flex: 1;
+}
+
+.summary-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 8px 0;
+}
+
+.summary-user-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 8px;
 }
 
-.input-with-icon {
-    position: relative;
+.summary-avatar-circle {
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
     display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.summary-username {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.summary-date-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.summary-date-text {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Actions Wrapper */
+.schedule-actions-wrapper {
+    display: flex;
+    flex-direction: column;
     align-items: center;
 }
 
-.input-with-icon .icon {
-    position: absolute;
-    left: 16px;
-    color: #6b7280;
-}
-
-.input-with-icon input {
-    width: 100%;
-    padding: 16px 16px 16px 48px;
-    border: 1px solid #d1d5db;
-    border-radius: 12px;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.2s;
-    background-color: #f9fafb;
-}
-
-.input-with-icon input:focus {
-    border-color: #0ea5e9;
-    background-color: #fff;
-}
-
-.schedule-actions {
-    margin-top: 40px;
-}
-
-.propose-btn {
+.btn-schedule-submit {
     width: 100%;
     padding: 16px;
-    background-color: #111827;
+    background-color: #1e3a8a; /* Dark blue button */
     color: #fff;
     border: none;
     border-radius: 30px;
@@ -98,23 +293,24 @@
     font-weight: 700;
     cursor: pointer;
     transition: background-color 0.2s;
+    margin-bottom: 16px;
 }
 
-.propose-btn:hover {
-    background-color: #1f2937;
+.btn-schedule-submit:hover {
+    background-color: #172554;
 }
 
-.propose-btn:disabled {
+.btn-schedule-submit:disabled {
     background-color: #9ca3af;
     cursor: not-allowed;
 }
 
-.mock-notes {
-    margin-top: 40px;
-    padding: 16px;
-    background-color: #eff6ff;
-    border-radius: 8px;
-    color: #1e40af;
+.guidelines-link {
+    color: #3b82f6;
     font-size: 13px;
-    line-height: 1.5;
+    text-decoration: none;
+}
+
+.guidelines-link:hover {
+    text-decoration: underline;
 }

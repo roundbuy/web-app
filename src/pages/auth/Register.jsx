@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import Input from '../../components/common/Input';
 import Button from '../../components/common/Button';
 import { Eye, EyeOff, Check, X } from 'lucide-react';
+import LaunchOnboarding from '../onboarding/LaunchOnboarding';
 import './Register.css';
 
 const Register = () => {
     const navigate = useNavigate();
     const { register } = useAuth();
+    const [showOnboarding, setShowOnboarding] = useState(!localStorage.getItem('onboarding_seen'));
 
     const [formData, setFormData] = useState({
         full_name: '',
@@ -16,6 +18,14 @@ const Register = () => {
         password: '',
         referral_code: ''
     });
+
+    useEffect(() => {
+        const handleOnboardingComplete = () => {
+            setShowOnboarding(false);
+        };
+        window.addEventListener('onboarding_complete', handleOnboardingComplete);
+        return () => window.removeEventListener('onboarding_complete', handleOnboardingComplete);
+    }, []);
 
     const [errors, setErrors] = useState({});
     const [showPassword, setShowPassword] = useState(false);
@@ -103,10 +113,8 @@ const Register = () => {
             });
 
             if (result.success) {
-                // Determine where to go next. Mobile app goes to EmailVerification
-                // Here we might just go to Login or a Verification page
-                // For now, redirect to Login with a message
-                navigate('/login', { state: { message: 'Registration successful! Please check your email to verify account.' } });
+                // Navigate to EmailVerification as per mobile flow
+                navigate('/verify-email', { state: { email: formData.email } });
             } else {
                 alert(result.message || 'Registration failed');
             }
@@ -117,6 +125,10 @@ const Register = () => {
             setLoading(false);
         }
     };
+
+    if (showOnboarding) {
+        return <LaunchOnboarding />;
+    }
 
     return (
         <div className="register-container">
@@ -196,7 +208,13 @@ const Register = () => {
                     )}
 
                     <div className="password-help">
-                        <button type="button" className="password-guideline-link">Password guideline</button>
+                        <button 
+                            type="button" 
+                            className="password-guideline-link"
+                            onClick={() => navigate('/password-guidelines', { state: { password: formData.password } })}
+                        >
+                            Password guideline
+                        </button>
                         <span className="check-mark">✓</span>
                     </div>
                 </div>

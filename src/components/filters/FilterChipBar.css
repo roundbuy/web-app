@@ -65,8 +65,30 @@
     color: var(--primary);
 }
 
-.search-results-info {
+.search-results-actions {
     margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.add-product-btn {
+    background: #001C64;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.add-product-btn:hover {
+    background: #001242;
+}
+
+.search-results-info {
     display: flex;
     align-items: center;
     gap: 6px;

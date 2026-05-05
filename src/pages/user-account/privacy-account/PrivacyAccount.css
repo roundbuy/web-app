@@ -1,0 +1,72 @@
+.privacy-account-container {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.pa-section-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: #374151;
+    margin: 0 0 16px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.pa-heading-danger {
+    color: #ef4444;
+}
+
+.pa-menu-section {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.pa-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: none;
+    border: none;
+    border-bottom: 1px solid #e5e7eb;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-align: left;
+}
+
+.pa-menu-item:last-child {
+    border-bottom: none;
+}
+
+.pa-menu-item:hover {
+    background-color: #f9fafb;
+}
+
+.pa-item-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #111827;
+}
+
+.pa-item-icon {
+    color: #9ca3af;
+}
+
+.pa-item-danger {
+    color: #ef4444;
+}
+
+.pa-item-danger .pa-item-title,
+.pa-item-danger .pa-item-icon {
+    color: #ef4444;
+}
+
+.pa-item-danger:hover {
+    background-color: #fef2f2;
+}

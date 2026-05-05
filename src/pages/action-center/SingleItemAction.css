@@ -5,7 +5,7 @@
 }
 
 .single-action-container {
-    max-width: 800px;
+    max-width: 1200px;
     margin: 0 auto;
 }
 
@@ -124,6 +124,7 @@
     cursor: pointer;
     transition: background-color 0.2s;
     align-items: center;
+    height: 65px;
 }
 
 .step-card:last-child {
@@ -155,6 +156,20 @@
     font-size: 12px;
     color: #6b7280;
     margin-top: 4px;
+}
+
+.step-icon-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 16px;
+    border-right: 1px solid #e5e7eb;
+    min-width: 64px;
+}
+
+.step-type-icon {
+    color: #1a1a1a;
 }
 
 .step-info-col {

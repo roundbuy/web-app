@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Heart, ChevronLeft, CheckCircle2, Star } from 'lucide-react';
+import { Heart, ChevronLeft, CheckCircle2, Star, Info, X, ShieldCheck } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { useFavorites } from '../../context/FavoritesContext';
 import advertisementService from '../../services/advertisementService';
+import { CONDITION_DESCRIPTIONS, CONDITION_INFO, DISTANCE_INFO, COLOUR_INFO } from '../../constants/filterDescriptions';
 import './ProductDetails.css';
 
 const getBadgeConfig = (badge) => {
@@ -38,12 +41,14 @@ const getBadgeConfig = (badge) => {
 const ProductDetails = () => {
     const { id } = useParams();
     const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
+    const { isFavorite, toggleFavorite } = useFavorites();
     const [product, setProduct] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [isFavorite, setIsFavorite] = useState(false);
     const [activeTab, setActiveTab] = useState('HomeMarket');
     const [garageProducts, setGarageProducts] = useState([]);
+    const [infoModal, setInfoModal] = useState(null); // null | 'distance' | 'condition' | 'colour'
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -51,7 +56,8 @@ const ProductDetails = () => {
                 setLoading(true);
                 const response = await advertisementService.getAdvertisementDetails(id);
                 if (response.success && response.data && response.data.advertisement) {
-                    setProduct(response.data.advertisement);
+                    const ad = response.data.advertisement;
+                    setProduct(ad);
                 } else {
                     setError('Product not found');
                 }
@@ -65,7 +71,6 @@ const ProductDetails = () => {
 
         const fetchGarage = async () => {
             try {
-                // Emulating dynamic garage fetch for activeTab HomeMarket / Showcasing
                 const res = await advertisementService.browseAdvertisements({ page: 1, limit: 4 });
                 if (res.success && res.data) {
                     setGarageProducts(res.data.advertisements || []);
@@ -78,6 +83,14 @@ const ProductDetails = () => {
             fetchGarage();
         }
     }, [id]);
+
+    const handleToggleFavorite = async () => {
+        if (!isAuthenticated) {
+            navigate('/login');
+            return;
+        }
+        await toggleFavorite(product.id);
+    };
 
     const getImageUrl = (url) => {
         if (!url) return null;
@@ -140,6 +153,7 @@ const ProductDetails = () => {
     const timeWalk = product.distance ? Math.round(product.distance * 20) : 25;
 
     return (
+        <>
         <div className="product-details-container container">
             {/* Header */}
             <header className="product-header">
@@ -161,10 +175,10 @@ const ProductDetails = () => {
                             <div className="no-image-placeholder">No Image Available</div>
                         )}
                         <button
-                            className={`favorite-btn-large ${isFavorite ? 'active' : ''}`}
-                            onClick={() => setIsFavorite(!isFavorite)}
+                            className={`favorite-btn-large ${isFavorite(product.id) ? 'active' : ''}`}
+                            onClick={handleToggleFavorite}
                         >
-                            <Heart size={32} fill={isFavorite ? '#111' : 'transparent'} stroke={isFavorite ? '#111' : '#666'} />
+                            <Heart size={32} fill={isFavorite(product.id) ? '#444' : 'transparent'} color="#444" strokeWidth={2} />
                         </button>
                         {product.badges && product.badges.length > 0 && (
                             <div className="badges-wrapper">
@@ -217,26 +231,86 @@ const ProductDetails = () => {
                     <table className="specs-table">
                         <tbody>
                             <tr><td>Category</td><td>{product.category_name || product.category || 'Category'}</td></tr>
-                            <tr><td>Distance</td><td>{distance} m</td></tr>
+                            <tr>
+                                <td>
+                                    Distance
+                                    <button className="spec-info-btn" onClick={() => setInfoModal('distance')} title="About Distance">
+                                        <Info size={14} />
+                                    </button>
+                                </td>
+                                <td>{distance} m</td>
+                            </tr>
                             <tr><td>Price</td><td>£{price}</td></tr>
-                            <tr><td>Condition</td><td>{product.condition_name || product.condition || 'Very Good'}</td></tr>
+                            <tr>
+                                <td>
+                                    Condition
+                                    <button className="spec-info-btn" onClick={() => setInfoModal('condition')} title="About Condition">
+                                        <Info size={14} />
+                                    </button>
+                                </td>
+                                <td>{product.condition_name || product.condition || 'Very Good'}</td>
+                            </tr>
                             <tr><td>Gender</td><td>{product.gender_name || product.gender || 'Any'}</td></tr>
                             <tr><td>Age</td><td>{product.age_name || product.age || 'Any'}</td></tr>
                             <tr><td>Size</td><td>{product.size_name || product.size || 'N/A'}</td></tr>
-                            <tr><td>Colour</td><td>{product.color_name || product.color || 'Brown-orange'}</td></tr>
+                            <tr>
+                                <td>
+                                    Colour
+                                    <button className="spec-info-btn" onClick={() => setInfoModal('colour')} title="About Colour">
+                                        <Info size={14} />
+                                    </button>
+                                </td>
+                                <td>{product.color_name || product.color || 'Brown-orange'}</td>
+                            </tr>
                         </tbody>
                     </table>
+
+                    <div className="item-info-block">
+                        <div className="item-info-row">
+                            <span className="info-label">Item Code</span>
+                            <span 
+                                className="info-value item-code-link" 
+                                onClick={() => navigate('/item-info', { state: { code: product.item_code } })}
+                            >
+                                {product.item_code || 'RB-827361'}
+                            </span>
+                        </div>
+                        <div className="item-info-row">
+                            <span className="info-label">Security Info</span>
+                            <span className="info-value secure-badge">
+                                <ShieldCheck size={14} /> Verified Secure
+                            </span>
+                        </div>
+                        <p className="item-info-hint">This item is protected by RoundBuy Buyer Protection.</p>
+                    </div>
 
                     <button className="text-link hide-info-btn">hide info</button>
 
                     <div className="action-buttons">
                         <button
                             className="btn btn-outline btn-offer"
-                            onClick={() => navigate(`/chat/${product.id}`, { state: { title: product.title } })}
+                            onClick={() => {
+                                if (isAuthenticated) {
+                                    navigate(`/chat/${product.id}`, { state: { title: product.title } });
+                                } else {
+                                    navigate('/login');
+                                }
+                            }}
                         >
                             Make an offer
                         </button>
-                        <button className="btn btn-primary btn-buy">Buy</button>
+                        <button 
+                            className="btn btn-primary btn-buy"
+                            onClick={() => {
+                                if (isAuthenticated) {
+                                    // Handle buy logic
+                                } else {
+                                    navigate('/login');
+                                }
+                            }}
+                        >
+                            Buy
+                        </button>
                     </div>
 
                     <div className="disclaimer-link">
@@ -281,7 +355,13 @@ const ProductDetails = () => {
                     </div>
                     <button
                         className="btn btn-outline btn-chat"
-                        onClick={() => navigate(`/chat/${product.id}`, { state: { title: product.title } })}
+                        onClick={() => {
+                            if (isAuthenticated) {
+                                navigate(`/chat/${product.id}`, { state: { title: product.title } });
+                            } else {
+                                navigate('/login');
+                            }
+                        }}
                     >
                         Chat now
                     </button>
@@ -322,7 +402,16 @@ const ProductDetails = () => {
                         <div key={i} className="garage-item" onClick={() => navigate(`/product/${item.id}`)}>
                             <div className="garage-image-wrapper">
                                 <img src={getImageUrl(item.images?.[0]) || 'https://placehold.co/150x150'} alt={item.title} />
-                                <Heart size={16} color="#505050" className="garage-heart" />
+                                <Heart 
+                                    size={16} 
+                                    className={`garage-heart ${isFavorite(item.id) ? 'active' : ''}`}
+                                    fill={isFavorite(item.id) ? '#444' : 'transparent'}
+                                    color={"#444"}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        toggleFavorite(item.id);
+                                    }}
+                                />
                             </div>
                             <h4 className="garage-item-title">{item.title}</h4>
                             <div className="garage-item-price">£{item.price}</div>
@@ -332,10 +421,53 @@ const ProductDetails = () => {
                 </div>
 
                 <div className="location-disclaimer">
-                    Our <a href="#location">Location & Safety Disclaimers</a>
+                    Our <a href="#location">Location &amp; Safety Disclaimers</a>
                 </div>
             </div>
         </div>
+
+        {/* ── Info Modal Overlay ── */}
+        {infoModal && (
+            <div className="info-modal-overlay" onClick={() => setInfoModal(null)}>
+                <div className="info-modal-card" onClick={e => e.stopPropagation()}>
+                    <div className="info-modal-header">
+                        <h3 className="info-modal-title">
+                            {infoModal === 'distance' ? DISTANCE_INFO.title
+                             : infoModal === 'condition' ? CONDITION_INFO.title
+                             : COLOUR_INFO.title}
+                        </h3>
+                        <button className="info-modal-close" onClick={() => setInfoModal(null)}>
+                            <X size={20} />
+                        </button>
+                    </div>
+                    <div className="info-modal-body">
+                        {infoModal === 'distance' && (
+                            <p>{DISTANCE_INFO.description}</p>
+                        )}
+                        {infoModal === 'colour' && (
+                            <p>{COLOUR_INFO.description}</p>
+                        )}
+                        {infoModal === 'condition' && (
+                            <>
+                                <p>{CONDITION_INFO.intro}</p>
+                                <p className="info-modal-subtitle"><strong>{CONDITION_INFO.subtitle}</strong></p>
+                                {CONDITION_INFO.grades.map(g => (
+                                    <div key={g.name} className="info-modal-grade">
+                                        <strong>{g.name}:</strong>
+                                        <span> {g.desc}</span>
+                                    </div>
+                                ))}
+                                <p className="info-modal-footer-text">{CONDITION_INFO.footer}</p>
+                            </>
+                        )}
+                    </div>
+                    <button className="info-modal-got-it" onClick={() => setInfoModal(null)}>
+                        Got it
+                    </button>
+                </div>
+            </div>
+        )}
+        </>
     );
 };
 

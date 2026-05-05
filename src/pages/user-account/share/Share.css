@@ -1,0 +1,23 @@
+.sh-container { padding: 24px; max-width: 540px; }
+.sh-header-icon { width: 72px; height: 72px; background: #f0f4ff; border-radius: 18px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.sh-heading { font-size: 20px; font-weight: 800; color: #111827; margin: 0 0 10px; }
+.sh-desc { font-size: 14px; color: #6b7280; margin: 0 0 28px; line-height: 1.5; }
+.sh-loading { display: flex; justify-content: center; padding: 24px; }
+.sh-code-section { margin-bottom: 24px; }
+.sh-code-lbl { font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px; }
+.sh-code-box { font-size: 28px; font-weight: 900; color: #001F5F; letter-spacing: 2px; background: #f0f4ff; border-radius: 8px; padding: 14px 20px; display: inline-block; }
+.sh-link-section { margin-bottom: 28px; }
+.sh-link-lbl { font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 8px; }
+.sh-link-row { display: flex; gap: 10px; }
+.sh-link-input { flex: 1; padding: 12px 14px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 13px; color: #374151; background: #f9fafb; }
+.sh-copy-btn { display: flex; align-items: center; gap: 6px; padding: 12px 18px; background: #001F5F; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; flex-shrink: 0; white-space: nowrap; }
+.sh-social-section { margin-top: 4px; }
+.sh-social-lbl { font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 12px; }
+.sh-social-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.sh-social-btn { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; color: #fff; }
+.sh-social-btn.whatsapp { background: #25D366; }
+.sh-social-btn.twitter { background: #1da1f2; }
+.sh-social-btn.facebook { background: #1877f2; }
+.sh-social-btn.email { background: #6b7280; }
+.spin { animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

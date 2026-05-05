@@ -1,0 +1,144 @@
+.request-data-root {
+    padding: 0 0 60px;
+    background-color: #fff;
+    min-height: 100vh;
+}
+
+.rd-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.back-btn {
+    border: none;
+    background: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.back-btn h1 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+}
+
+.rd-content {
+    padding: 32px 24px;
+}
+
+.rd-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.icon-circle {
+    width: 72px;
+    height: 72px;
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.rd-intro p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 400px;
+}
+
+.rd-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.rd-select, .rd-textarea {
+    width: 100%;
+    padding: 14px;
+    background-color: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1e293b;
+    outline: none;
+}
+
+.rd-textarea:focus, .rd-select:focus {
+    border-color: #001C64;
+    background-color: #fff;
+}
+
+.rd-warning {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background-color: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    color: #92400e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.rd-warning p {
+    margin: 0;
+}
+
+.rd-error {
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.rd-submit-btn {
+    width: 100%;
+    height: 56px;
+    background-color: #001C64;
+    color: #fff;
+    border: none;
+    border-radius: 28px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 10px 15px -3px rgba(0, 28, 100, 0.1);
+    transition: all 0.2s;
+}
+
+.rd-submit-btn:hover {
+    background-color: #0033ad;
+    transform: translateY(-2px);
+}
+
+.rd-submit-btn:disabled {
+    background-color: #94a3b8;
+    cursor: default;
+    transform: none;
+}

@@ -1,0 +1,342 @@
+.customer-support-wrapper {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    background-color: #fff;
+    min-height: 100%;
+}
+
+.cs-main-heading {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 24px;
+}
+
+/* Search Section */
+.cs-search-section {
+    max-width: 600px;
+    margin-bottom: 32px;
+}
+
+.cs-search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 0 16px;
+    height: 52px;
+    transition: all 0.2s;
+}
+
+.cs-search-bar:focus-within {
+    border-color: #111827;
+    background-color: #fff;
+    box-shadow: 0 0 0 4px rgba(17, 24, 39, 0.05);
+}
+
+.cs-search-icon {
+    margin-right: 12px;
+}
+
+.cs-search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    background: transparent;
+    color: #111827;
+}
+
+.cs-clear-btn {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+}
+
+/* Two-Pane Layout */
+.cs-two-pane-layout {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 48px;
+    min-height: 400px;
+}
+
+/* Sidebar */
+.cs-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    border-right: 1px solid #f3f4f6;
+    padding-right: 16px;
+}
+
+.cs-sidebar-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+}
+
+.cs-category-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cs-nav-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    color: #4b5563;
+}
+
+.cs-nav-item:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.cs-nav-item.active {
+    background-color: #111827;
+    color: #fff;
+}
+
+.cs-nav-item span {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Main Content Area */
+.cs-main-content {
+    flex: 1;
+}
+
+.cs-content-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 20px;
+}
+
+/* FAQ List & Accordion */
+.cs-subcategory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.cs-subcategory-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+    margin-bottom: 16px;
+    padding-left: 4px;
+}
+
+.cs-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cs-faq-accordion {
+    border: 1px solid #f3f4f6;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.cs-faq-accordion:hover {
+    border-color: #e5e7eb;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.cs-faq-summary {
+    padding: 16px 20px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    color: #111827;
+}
+
+.cs-faq-summary::-webkit-details-marker {
+    display: none;
+}
+
+.cs-accordion-chevron {
+    transition: transform 0.2s;
+    color: #9ca3af;
+}
+
+.cs-faq-accordion[open] .cs-accordion-chevron {
+    transform: rotate(90deg);
+}
+
+.cs-faq-content {
+    padding: 0 20px 20px 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #4b5563;
+}
+
+.cs-faq-content p {
+    margin-bottom: 12px;
+}
+
+/* Search Results UI */
+.cs-faq-item {
+    padding: 16px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.cs-faq-q {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.cs-faq-a {
+    font-size: 14px;
+    color: #4b5563;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.cs-faq-breadcrumbs {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* Utility States */
+.cs-center-state {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 0;
+}
+
+.cs-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 0;
+    color: #9ca3af;
+    gap: 12px;
+}
+
+.cs-spinner {
+    animation: cs-spin 1s linear infinite;
+}
+
+@keyframes cs-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Footer Cards */
+.cs-footer-support {
+    border-top: 1px solid #f3f4f6;
+    padding-top: 48px;
+}
+
+.cs-footer-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 24px;
+}
+
+.cs-help-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cs-help-card {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background-color: #f9fafb;
+    border: 1px solid #f3f4f6;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.cs-help-card:hover {
+    background-color: #fff;
+    border-color: #e5e7eb;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transform: translateY(-2px);
+}
+
+.cs-card-icon {
+    width: 48px;
+    height: 48px;
+    background-color: #fff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.cs-card-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 2px;
+}
+
+.cs-card-sub {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Mobile Responsive */
+@media (max-width: 1024px) {
+    .cs-two-pane-layout {
+        flex-direction: column;
+    }
+    .cs-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #f3f4f6;
+        padding-right: 0;
+        padding-bottom: 24px;
+    }
+    .cs-help-grid {
+        grid-template-columns: 1fr;
+    }
+}

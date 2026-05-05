@@ -1,151 +1,146 @@
 .checkout-success-root {
     background-color: #f9fafb;
-    min-height: calc(100vh - var(--navbar-height));
-    display: flex;
-    justify-content: center;
-    padding: 60px 20px;
+    min-height: 100vh;
+    padding: 40px 0;
 }
 
 .success-container {
-    max-width: 500px;
-    background-color: #fff;
-    border-radius: 16px;
-    padding: 40px 32px;
-    text-align: center;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    max-width: 600px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    overflow: hidden;
 }
 
-.success-icon-wrapper {
-    margin-bottom: 24px;
+.success-header {
+    padding: 24px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.success-content {
+    padding: 24px 32px;
+}
+
+/* Status Block */
+.success-status-block {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 40px;
+    text-align: center;
 }
 
-.success-icon {
-    color: #22c55e;
+.icon-outer-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 40px;
+    background-color: #E0F7FA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.icon-inner-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 30px;
+    background-color: #00D09E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .success-title {
-    font-size: 28px;
-    font-weight: 800;
+    font-size: 1.5rem;
+    font-weight: 700;
     color: #111827;
-    margin-bottom: 12px;
+    margin: 0 0 8px 0;
 }
 
 .success-subtitle {
-    font-size: 16px;
-    color: #4b5563;
-    margin-bottom: 32px;
-    line-height: 1.5;
-}
-
-.receipt-card {
-    background-color: #f9fafb;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 32px;
-    text-align: left;
-}
-
-.receipt-header {
-    background-color: #f3f4f6;
-    padding: 16px;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-.receipt-header h3 {
+    font-size: 0.9375rem;
+    color: #6b7280;
     margin: 0;
-    font-size: 16px;
+}
+
+/* Receipt Details */
+.receipt-details-block {
+    margin-bottom: 32px;
+}
+
+.details-header {
+    font-size: 0.75rem;
     font-weight: 700;
-    color: #111827;
+    color: #6b7280;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
 }
 
-.receipt-item-preview {
-    display: flex;
-    align-items: center;
-    padding: 16px;
-    border-bottom: 1px solid #e5e7eb;
-    gap: 16px;
-}
-
-.receipt-thumb {
-    width: 60px;
-    height: 60px;
-    border-radius: 8px;
-    object-fit: cover;
-}
-
-.receipt-item-preview span {
-    font-weight: 600;
-    color: #111827;
-}
-
-.receipt-details {
-    padding: 16px;
-}
-
-.receipt-row {
+.detail-row {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 12px;
-    color: #4b5563;
-    font-size: 14px;
+    align-items: center;
+    padding: 12px 0;
 }
 
-.receipt-row:last-child {
-    margin-bottom: 0;
+.detail-label {
+    font-size: 0.875rem;
+    color: #6b7280;
 }
 
-.receipt-row .bold {
+.detail-value {
+    font-size: 0.875rem;
+    color: #111827;
+    font-weight: 500;
+}
+
+.detail-value-bold {
+    font-size: 0.9375rem;
     font-weight: 700;
     color: #111827;
-    font-size: 16px;
 }
 
-.receipt-row .flex-value {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
+.receipt-divider {
+    height: 1px;
+    background-color: #f3f4f6;
+}
+
+/* Footnotes */
+.success-footnotes {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.email-note {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+.seller-note {
+    font-size: 0.875rem;
+    font-weight: 500;
     color: #111827;
+    line-height: 1.5;
+    padding: 0 20px;
 }
 
-.success-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.primary-btn {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
+/* Done Button */
+.done-btn {
     width: 100%;
-    padding: 16px;
-    background-color: #111827;
+    background-color: #001A5C;
     color: #fff;
     border: none;
     border-radius: 30px;
-    font-size: 16px;
+    padding: 16px;
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background 0.2s;
 }
 
-.primary-btn:hover {
-    background-color: #1f2937;
-}
-
-.secondary-link {
-    color: #6b7280;
-    font-size: 15px;
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.secondary-link:hover {
-    text-decoration: underline;
-    color: #111827;
+.done-btn:hover {
+    background-color: #00144d;
 }

@@ -27,7 +27,7 @@ const EnquiryProcess = () => {
 
     const [messageInput, setMessageInput] = useState('');
     const [offerAmount, setOfferAmount] = useState(initialOfferAmt);
-
+    const [offerError, setOfferError] = useState('');
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
     const [isSafetyModalOpen, setIsSafetyModalOpen] = useState(false);
@@ -152,6 +152,13 @@ const EnquiryProcess = () => {
     const handleMakeOffer = async () => {
         if (!offerAmount || isNaN(offerAmount) || sending) return;
 
+        const minOffer = (product?.price || 0) * 0.6;
+        if (parseFloat(offerAmount) < minOffer) {
+            setOfferError("Offers lower than 60% of the asking price are not possible, to reflect items true value.");
+            return;
+        }
+        setOfferError('');
+
         setSending(true);
         try {
             let activeConvId = conversationId;
@@ -271,10 +278,14 @@ const EnquiryProcess = () => {
                                             type="number"
                                             placeholder="250.00"
                                             value={offerAmount}
-                                            onChange={(e) => setOfferAmount(e.target.value)}
+                                            onChange={(e) => {
+                                                setOfferAmount(e.target.value);
+                                                setOfferError('');
+                                            }}
                                             className="offer-input"
                                         />
                                     </div>
+                                    {offerError && <div className="offer-error-notice">{offerError}</div>}
                                     <button
                                         className="ad-make-offer-btn"
                                         onClick={handleMakeOffer}

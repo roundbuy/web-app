@@ -1,87 +1,112 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useParams, Link } from 'react-router-dom';
-import { CheckCircle, MapPin, Truck, ArrowRight } from 'lucide-react';
+import React from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { CheckCircle, ChevronLeft } from 'lucide-react';
+import moment from 'moment';
 import './CheckoutSuccess.css';
 
 const CheckoutSuccess = () => {
-    const { transactionId } = useParams();
+    const { transactionId: urlTransactionId } = useParams();
     const navigate = useNavigate();
     const location = useLocation();
 
     // From router state
-    const { orderDetails, advertisementId, title, itemImage } = location.state || {};
+    const { 
+        advertisementId, 
+        conversationId,
+        title, 
+        amount,
+        paymentMethod,
+        transactionId: stateTransactionId
+    } = location.state || {};
 
-    // In a real app we would fetch the order details by ID if there's no state, but mock for now
-    const [countdown, setCountdown] = useState(10);
+    const finalTransactionId = stateTransactionId || urlTransactionId || '1029384756';
+    const displayTransactionId = `**** **** ${String(finalTransactionId).slice(-4)}`;
+    const displaySessionId = `CHG${Math.floor(Math.random() * 100000000)}`;
+    const currentTime = moment().format('hh:mm A');
+    const currentDate = moment().format('DD MMMM YYYY');
 
-    useEffect(() => {
-        // Auto redirect back to action center after 10 seconds
-        const timer = setInterval(() => {
-            setCountdown((prev) => {
-                if (prev <= 1) {
-                    clearInterval(timer);
-                    navigate('/action-center');
-                    return 0;
-                }
-                return prev - 1;
+    const handleDone = () => {
+        if (conversationId && advertisementId) {
+            navigate(`/action-center/item/${conversationId}`, {
+                state: { advertisementId, title }
             });
-        }, 1000);
-
-        return () => clearInterval(timer);
-    }, [navigate]);
+        } else {
+            navigate('/action-center');
+        }
+    };
 
     return (
         <div className="checkout-success-root">
             <div className="container success-container">
-                <div className="success-icon-wrapper">
-                    <CheckCircle className="success-icon" size={80} />
-                </div>
-
-                <h1 className="success-title">Payment Successful!</h1>
-                <p className="success-subtitle">
-                    Your order <strong>#{transactionId || '102938'}</strong> has been processed successfully.
-                </p>
-
-                <div className="receipt-card">
-                    <div className="receipt-header">
-                        <h3>Order Summary</h3>
-                    </div>
-                    {title && (
-                        <div className="receipt-item-preview">
-                            <img src={itemImage} alt={title} className="receipt-thumb" />
-                            <span>{title}</span>
-                        </div>
-                    )}
-
-                    <div className="receipt-details">
-                        <div className="receipt-row">
-                            <span>Total Paid</span>
-                            <span className="bold">£{orderDetails?.totalAmount || '0.00'}</span>
-                        </div>
-                        <div className="receipt-row">
-                            <span>Delivery Method</span>
-                            <span className="flex-value">
-                                {orderDetails?.deliveryOption === 'pickup' ? (
-                                    <><MapPin size={16} /> Pick up yourself</>
-                                ) : (
-                                    <><Truck size={16} /> Standard Shipping</>
-                                )}
-                            </span>
-                        </div>
-                        <div className="receipt-row">
-                            <span>Payment Method</span>
-                            <span>{orderDetails?.paymentMethod || 'Card'}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="success-actions">
-                    <button className="primary-btn" onClick={() => navigate('/action-center')}>
-                        Go to Action Center <ArrowRight size={20} />
+                <div className="success-header">
+                    <button className="back-btn" onClick={handleDone}>
+                        <ChevronLeft size={24} />
+                        <h2>Payment Details</h2>
                     </button>
-                    <Link to="/" className="secondary-link">
-                        Back to Home (Redirecting in {countdown}s)
-                    </Link>
+                </div>
+
+                <div className="success-content">
+                    {/* Success Icon Block */}
+                    <div className="success-status-block">
+                        <div className="icon-outer-circle">
+                            <div className="icon-inner-circle">
+                                <CheckCircle size={40} color="#fff" />
+                            </div>
+                        </div>
+                        <h1 className="success-title">Payment Successful</h1>
+                        <p className="success-subtitle">Successfully Paid £{(parseFloat(amount) || 0).toFixed(2)}</p>
+                    </div>
+
+                    {/* Details Block */}
+                    <div className="receipt-details-block">
+                        <h3 className="details-header">DETAILS</h3>
+                        
+                        <div className="detail-row">
+                            <span className="detail-label">Transaction ID</span>
+                            <span className="detail-value">{displayTransactionId}</span>
+                        </div>
+                        <div className="receipt-divider" />
+
+                        <div className="detail-row">
+                            <span className="detail-label">Time</span>
+                            <span className="detail-value">{currentTime}</span>
+                        </div>
+                        <div className="receipt-divider" />
+
+                        <div className="detail-row">
+                            <span className="detail-label">Date</span>
+                            <span className="detail-value">{currentDate}</span>
+                        </div>
+                        <div className="receipt-divider" />
+
+                        <div className="detail-row">
+                            <span className="detail-label">Payment method</span>
+                            <span className="detail-value">{paymentMethod || 'Visa Debit Card'}</span>
+                        </div>
+                        <div className="receipt-divider" />
+
+                        <div className="detail-row">
+                            <span className="detail-label">Session ID</span>
+                            <span className="detail-value">{displaySessionId}</span>
+                        </div>
+                        <div className="receipt-divider" />
+
+                        <div className="detail-row">
+                            <span className="detail-label">Total Amount</span>
+                            <span className="detail-value-bold">£{(parseFloat(amount) || 0).toFixed(2)}</span>
+                        </div>
+                    </div>
+
+                    {/* Footnotes */}
+                    <div className="success-footnotes">
+                        <p className="email-note">A copy of this receipt has been sent to your email as a PDF</p>
+                        <p className="seller-note">Seller receives the payment, after successful Pick Up & Inspection</p>
+                    </div>
+
+                    {/* Done Button */}
+                    <button className="done-btn" onClick={handleDone}>
+                        Done
+                    </button>
                 </div>
             </div>
         </div>

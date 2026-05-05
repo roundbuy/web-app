@@ -1,12 +1,12 @@
 :root {
-  /* Brand Colors - Premium Palette */
-  --primary: #09b1ba;
-  /* Teal/Turquoise */
-  --primary-hover: #079da5;
+  /* Brand Colors - Premium Palette (Navy Blue) */
+  --primary: #001C64;
+  --primary-hover: #001447;
+  --primary-light: #1A3A8A;
   --secondary: #2b2b2b;
   /* Dark text/background */
-  --accent: #e0f2f1;
-  /* Light teal bg */
+  --accent: #edeff5;
+  /* Light bluish/gray bg for secondary actions/borders */
   --danger: #ef476f;
   --warning: #ffd166;
   --success: #06d6a0;
@@ -74,6 +74,12 @@ button {
   max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 40px;
+}
+
+.container-full {
+  max-width: 90vw;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 @media (max-width: 1024px) {

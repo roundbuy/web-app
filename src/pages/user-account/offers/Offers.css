@@ -1,0 +1,192 @@
+.offers-page-container {
+    background-color: #fff;
+    min-height: 100%;
+}
+
+.offers-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-left h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+}
+
+.back-button {
+    padding: 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.back-button:hover {
+    background-color: #f3f4f6;
+}
+
+.refresh-btn {
+    padding: 8px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #6b7280;
+    transition: transform 0.3s;
+}
+
+.refresh-btn.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.offers-tabs {
+    display: flex;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-item {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #6b7280;
+    border: none;
+    background: none;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tab-item:hover {
+    color: #111827;
+}
+
+.tab-item.active {
+    color: #000;
+}
+
+.tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #000;
+}
+
+.offers-content {
+    padding: 0 16px;
+}
+
+.empty-offers {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    text-align: center;
+    color: #9ca3af;
+}
+
+.empty-offers p {
+    margin-top: 16px;
+    font-size: 16px;
+}
+
+.offers-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.offer-item-card {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f3f4f6;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.offer-item-card:hover {
+    opacity: 0.8;
+}
+
+.item-image-container {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.item-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: #f9fafb;
+}
+
+.item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 6px;
+}
+
+.item-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.3;
+}
+
+.activity-badge {
+    font-size: 12px;
+    font-weight: 800;
+    color: #000;
+    letter-spacing: 0.05em;
+}
+
+.offer-instruction {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0 0 12px 0;
+}
+
+.view-history-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background-color: #f3f4f6;
+    padding: 10px;
+    border-radius: 20px;
+    color: #000;
+    font-size: 14px;
+    font-weight: 600;
+}

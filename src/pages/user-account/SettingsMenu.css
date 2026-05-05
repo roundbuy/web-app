@@ -1,0 +1,211 @@
+.settings-menu-root {
+    background-color: #fff;
+    min-height: calc(100vh - var(--navbar-height));
+    padding: 24px 16px;
+    display: flex;
+    justify-content: center;
+}
+
+.settings-menu-container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.settings-menu-header {
+    margin-bottom: 32px;
+}
+
+.back-nav-btn {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    gap: 8px;
+    color: #111827;
+}
+
+.back-nav-btn h1 {
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* Profile Block */
+.profile-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-left: 16px;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid #000;
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0 0 2px 0;
+}
+
+.profile-username {
+    font-size: 14px;
+    color: #4b5563;
+    margin: 0;
+}
+
+/* Tabs */
+.settings-tabs {
+    display: flex;
+    border-bottom: 2px solid #e5e7eb;
+    margin-bottom: 24px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 12px 16px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #9ca3af; /* Inactive grey */
+    cursor: pointer;
+    position: relative;
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.tab-btn.active {
+    color: #111827; /* Active black */
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: #3b82f6; /* Blue active bar matching screenshot */
+    border-radius: 4px 4px 0 0;
+}
+
+/* Menu List */
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 32px;
+}
+
+.list-item {
+    background: none;
+    border: none;
+    border-bottom: 1px solid #f3f4f6;
+    padding: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-align: left;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.list-item:hover {
+    background-color: #f9fafb;
+}
+
+.list-item:last-child {
+    border-bottom: 1px solid #e5e7eb; /* Stronger bottom border for the last item */
+}
+
+.list-item-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+}
+
+.icon-box {
+    width: 32px; /* Fixed width to align text perfectly */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-normal {
+    color: #4b5563;
+}
+
+.icon-danger {
+    color: #ef4444;
+}
+
+.item-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.danger-item .item-title {
+    color: #ef4444;
+}
+
+.item-badge {
+    background-color: #ef4444;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 12px;
+    min-width: 18px;
+    text-align: center;
+    margin-left: auto; /* Push badge to the right edge */
+}
+
+/* Footer Info */
+.settings-footer {
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-label {
+    font-size: 12px;
+    color: #111827;
+    font-weight: 500;
+}
+
+.footer-value {
+    font-size: 12px;
+    color: #6b7280;
+}

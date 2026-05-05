@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useTranslation } from '../../context/TranslationContext';
+import userService from '../../services/userService';
 import {
     X,
     MessageSquare,
@@ -13,7 +14,8 @@ import {
     LayoutDashboard,
     Mail,
     Gift,
-    LogOut
+    LogOut,
+    Users
 } from 'lucide-react';
 import './HamburgerMenu.css';
 
@@ -104,19 +106,19 @@ const HamburgerMenu = ({ isOpen, onClose }) => {
                 <div className="drawer-scroll-content">
                     {/* Main Links */}
                     <div className="menu-section">
-                        <button className="menu-item" onClick={() => handleNavigation('/account')}>
+                        <button className="menu-item" onClick={() => handleNavigation('/account/personal-info')}>
                             <MessageSquare size={20} className="menu-icon" />
                             <span>User account</span>
                         </button>
-                        <button className="menu-item" onClick={() => handleNavigation('/settings')}>
+                        <button className="menu-item" onClick={() => handleNavigation('/settings/my-ads')}>
                             <Settings size={20} className="menu-icon" />
                             <span>User settings</span>
                         </button>
-                        <button className="menu-item" onClick={() => handleNavigation('/resolutions')}>
+                        <button className="menu-item" onClick={() => handleNavigation('/settings/resolutions')}>
                             <ShieldAlert size={20} className="menu-icon" />
                             <span>Resolution center</span>
                         </button>
-                        <button className="menu-item" onClick={() => handleNavigation('/memberships')}>
+                        <button className="menu-item" onClick={() => handleNavigation('/settings/memberships')}>
                             <CreditCard size={20} className="menu-icon" />
                             <span>Membership plan</span>
                         </button>
@@ -130,19 +132,23 @@ const HamburgerMenu = ({ isOpen, onClose }) => {
                             <Search size={20} className="menu-icon" />
                             <span>Searchpage</span>
                         </button>
-                        <button className="menu-item" onClick={() => handleNavigation('/my-ads')}>
+                        <button className="menu-item" onClick={() => handleNavigation('/settings/my-ads')}>
                             <List size={20} className="menu-icon" />
                             <span>Action listings</span>
                         </button>
-                        <button className="menu-item" onClick={() => handleNavigation('/action-center')}>
+                        <button className="menu-item" onClick={() => handleNavigation('/settings/action-center')}>
                             <LayoutDashboard size={20} className="menu-icon" />
                             <span>Action center</span>
                         </button>
-                        <button className="menu-item" onClick={() => handleNavigation('/inbox')}>
+                        <button className="menu-item" onClick={() => handleNavigation('/settings/action-inbox')}>
                             <Mail size={20} className="menu-icon" />
                             <span>Action messages</span>
                         </button>
-                        <button className="menu-item" onClick={() => handleNavigation('/rewards')}>
+                        <button className="menu-item" onClick={() => handleNavigation('/social-clubs')}>
+                            <Users size={20} className="menu-icon" />
+                            <span>Social Clubs</span>
+                        </button>
+                        <button className="menu-item" onClick={() => handleNavigation('/settings/rewards')}>
                             <Gift size={20} className="menu-icon" />
                             <span>My rewards</span>
                         </button>

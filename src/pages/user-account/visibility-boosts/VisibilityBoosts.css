@@ -1,0 +1,271 @@
+.vb-container {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 40px;
+}
+
+.vb-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.vb-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vb-section-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.vb-btn-refresh {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.vb-btn-refresh:hover {
+    background-color: #f3f4f6;
+    color: var(--primary);
+}
+
+.vb-btn-refresh.spinning {
+    animation: spin 1s linear infinite;
+}
+
+/* Tabs */
+.vb-tabs {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+}
+
+.vb-tab {
+    padding: 12px 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #6b7280;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: -1px;
+}
+
+.vb-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* Purchase Section */
+.vb-intro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: #eff6ff;
+    color: #1e40af;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.vb-intro p { margin: 0; }
+
+.vb-types-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.vb-type-card {
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    gap: 20px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vb-type-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.vb-plan-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.plan-rise-to-top { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+.plan-top-spot { background: linear-gradient(135deg, #10b981, #059669); }
+.plan-show-casing { background: linear-gradient(135deg, #f59e0b, #d97706); }
+.plan-targeted { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+.plan-fast { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.plan-home-market { background: linear-gradient(135deg, #ec4899, #db2777); }
+.plan-garage-sales { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+
+.vb-plan-info {
+    flex: 1;
+}
+
+.vb-plan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.vb-plan-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.vb-plan-price-range {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.vb-plan-desc {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+}
+
+.vb-plan-meta {
+    display: flex;
+    gap: 12px;
+}
+
+.vb-meta-tag {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+    background-color: #f3f4f6;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.vb-btn-select {
+    padding: 10px 24px;
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* My Boosts Section */
+.vb-boosts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vb-boost-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    gap: 16px;
+}
+
+.vb-boost-img {
+    width: 64px;
+    height: 64px;
+    border-radius: 8px;
+    background-size: cover;
+    background-position: center;
+    background-color: #f3f4f6;
+    flex-shrink: 0;
+}
+
+.vb-boost-info {
+    flex: 1;
+}
+
+.vb-boost-title {
+    margin: 0 0 4px 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.vb-boost-type {
+    margin: 0 0 2px 0;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.vb-boost-date {
+    margin: 0;
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.vb-status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.status-active { background-color: #ecfdf5; color: #059669; }
+.status-expired { background-color: #f3f4f6; color: #6b7280; }
+
+.vb-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f9fafb;
+    border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+    .vb-plan-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .vb-btn-select {
+        width: 100%;
+    }
+}

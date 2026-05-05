@@ -1,0 +1,745 @@
+/* ────────────────────────────────────────────────
+   Main Rewards page
+──────────────────────────────────────────────── */
+.rw-root {
+    padding: 0 0 60px;
+}
+
+.rw-loading {
+    padding: 60px 20px;
+    text-align: center;
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.rw-page-header {
+    margin-bottom: 4px;
+}
+
+.rw-page-heading {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 0 0;
+    text-align: center;
+    padding: 20px 24px 0;
+}
+
+/* Points Balance */
+.rw-balance-section {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.rw-section-heading {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0 0 16px 0;
+}
+
+.rw-balance-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.rw-levels-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rw-level-label {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.rw-level-label.active-level {
+    color: #16a34a;
+    font-weight: 700;
+}
+
+.rw-points-block {
+    text-align: right;
+}
+
+.rw-points-value {
+    font-size: 36px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+    line-height: 1;
+}
+
+.rw-pts-lbl {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.rw-points-sub {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 4px 0 0;
+}
+
+.rw-lifetime-pts {
+    font-size: 11px;
+    color: #9ca3af;
+    margin: 2px 0 0;
+}
+
+/* Main progress bar */
+.rw-progress-bar-outer {
+    height: 8px;
+    background-color: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.rw-progress-bar-fill {
+    height: 100%;
+    background-color: #111827;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.rw-progress-labels {
+    display: flex;
+    justify-content: space-between;
+}
+
+.rw-progress-labels span {
+    font-size: 8px;
+    color: #9ca3af;
+}
+
+/* Special Rewards Section */
+.rw-special-section {
+    padding: 24px;
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.rw-special-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.rw-special-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rw-special-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    border-color: #001C64;
+}
+
+.rw-special-icon {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1f5f9;
+    border-radius: 10px;
+}
+
+.rw-special-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.rw-special-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.rw-special-sub {
+    font-size: 11px;
+    color: #64748b;
+}
+
+@media (max-width: 480px) {
+    .rw-special-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Level Rewards Section */
+.rw-rewards-section {
+    padding: 20px 24px;
+}
+
+.rw-level-section {
+    margin-bottom: 20px;
+}
+
+.rw-level-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 10px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 800;
+    color: #111827;
+    text-transform: uppercase;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.rw-level-body {
+    padding-top: 12px;
+}
+
+.rw-level-desc {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+}
+
+.rw-no-items {
+    font-size: 14px;
+    color: #9ca3af;
+    text-align: center;
+    padding: 20px 0;
+}
+
+/* Reward Item */
+.rw-reward-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+}
+
+.rw-reward-item:hover:not(.disabled) {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rw-reward-item.disabled {
+    background: #f9f9f9;
+    cursor: default;
+}
+
+.rw-pts-badge {
+    width: 48px;
+    height: 48px;
+    background-color: #001F5F;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rw-pts-badge.badge-disabled {
+    background-color: #9ca3af;
+}
+
+.rw-badge-val {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+}
+
+.rw-badge-lbl {
+    font-size: 10px;
+    color: #e2e8f0;
+}
+
+.rw-reward-info {
+    flex: 1;
+}
+
+.rw-reward-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+}
+
+.rw-reward-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.rw-redeem-now {
+    font-size: 12px;
+    font-weight: 700;
+    color: #16a34a;
+}
+
+.rw-earnable-once {
+    font-size: 12px;
+    font-weight: 600;
+    color: #9ca3af;
+}
+
+.rw-reward-sub {
+    font-size: 11px;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Policy Footer */
+.rw-policy-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 20px 0;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.rw-policy-footer a {
+    color: #3b82f6;
+    text-decoration: underline;
+}
+
+/* Referral Link Section */
+.rw-link-section {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.rw-link-box {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.rw-link-input {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #4b5563;
+    font-family: inherit;
+    outline: none;
+}
+
+.rw-link-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.rw-link-action-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.rw-link-action-btn:hover {
+    background-color: #f9fafb;
+    border-color: #9ca3af;
+}
+
+.rw-link-action-btn.share {
+    background-color: #001F5F;
+    border-color: #001F5F;
+    color: #fff;
+}
+
+.rw-link-action-btn.share:hover {
+    background-color: #003399;
+}
+
+/* ────────────────────────────────────────────────
+   Level Detail View
+──────────────────────────────────────────────── */
+.rw-detail-root {
+    padding: 0 0 60px;
+}
+
+.rw-detail-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.rw-back-link {
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.rw-detail-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+}
+
+/* Tabs */
+.rw-tabs {
+    display: flex;
+    border-bottom: 2px solid #e5e7eb;
+}
+
+.rw-tab-btn {
+    flex: 1;
+    padding: 12px 8px;
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #9ca3af;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.rw-tab-btn.active {
+    color: #111827;
+    font-weight: 800;
+}
+
+.rw-tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: #111827;
+    border-radius: 2px 2px 0 0;
+}
+
+/* Tab Content */
+.rw-tab-content {
+    padding: 0;
+}
+
+.rw-guide {
+    padding: 24px;
+}
+
+.rw-guide-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #4b5563;
+    margin: 0 0 4px 0;
+}
+
+.rw-guide-sub {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+    margin: 0 0 24px 0;
+}
+
+/* Guide Steps */
+.rw-guide-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 24px;
+    align-items: center;
+}
+
+.rw-guide-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    max-width: 280px;
+}
+
+.rw-step-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.rw-step-circle span {
+    font-size: 20px;
+    font-weight: 800;
+    color: #374151;
+}
+
+.rw-step-content strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.rw-step-content p {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Learn More */
+.rw-learn-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 10px 0 20px;
+    font-size: 12px;
+    color: #6b7280;
+}
+
+.rw-learn-more a {
+    color: #3b82f6;
+    text-decoration: underline;
+}
+
+/* Action Button */
+.rw-action-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #001F5F;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+.rw-action-btn:hover {
+    background-color: #003399;
+}
+
+.rw-action-btn:disabled {
+    background-color: #9ca3af;
+    cursor: default;
+}
+
+/* Referral Code Box */
+.rw-code-section {
+    margin-top: 0;
+}
+
+.rw-code-box {
+    position: relative;
+    border: 1.5px dashed #6b7280;
+    border-radius: 4px;
+    padding: 40px 24px;
+    text-align: center;
+    margin: 8px 0;
+}
+
+.rw-code-scissors {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    padding: 0 8px;
+    color: #6b7280;
+    font-size: 22px;
+}
+
+.rw-code-text {
+    font-size: 36px;
+    font-weight: 900;
+    color: #4b5563;
+    letter-spacing: 2px;
+    margin: 0 0 8px 0;
+}
+
+.rw-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #374151;
+}
+
+.rw-unique-link {
+    text-align: center;
+    font-size: 12px;
+    color: #6b7280;
+    margin: 8px 0 20px;
+}
+
+/* Progress box (Status/Redeem) */
+.rw-progress-box {
+    position: relative;
+    height: 44px;
+    background: #f5f5f5;
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rw-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    background: #9ca3af;
+    transition: width 0.5s ease;
+}
+
+.rw-progress-label {
+    position: relative;
+    z-index: 2;
+    font-size: 18px;
+    font-weight: 800;
+    color: #111827;
+}
+
+/* Status rows */
+.rw-status-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.rw-status-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.rw-status-row:last-child {
+    border-bottom: none;
+}
+
+.rw-status-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: #374151;
+}
+
+.rw-status-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rw-status-info strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+}
+
+.rw-status-info span {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.rw-status-pending {
+    font-size: 14px;
+    font-weight: 700;
+    color: #6b7280;
+    margin: 0;
+}
+
+/* Redeem ready / already redeemed */
+.rw-redeem-ready {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.rw-already-redeemed {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .rw-guide {
+        padding: 16px;
+    }
+
+    .rw-balance-section,
+    .rw-rewards-section {
+        padding: 16px;
+    }
+}

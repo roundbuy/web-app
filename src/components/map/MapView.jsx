@@ -1,136 +1,213 @@
-import React, { useCallback, useState, useEffect } from 'react';
-import { GoogleMap, useJsApiLoader, Marker, Circle, InfoWindow } from '@react-google-maps/api';
+import React, { useCallback, useState, useEffect, useRef, useMemo } from 'react';
+import { GoogleMap, useJsApiLoader, Marker, InfoWindow } from '@react-google-maps/api';
 import './MapView.css';
 
-const containerStyle = {
-    width: '100%',
-    height: '100%',
-};
+const containerStyle = { width: '100%', height: '100%' };
 
-const defaultCenter = {
-    lat: 26.77777, // Default location (Lucknow, India - matching mobile app)
-    lng: 81.0817
-};
+const defaultCenter = { lat: 26.77777, lng: 81.0817 };
 
+// Mirrors the mobile ACTIVITY_COLORS constant
 const ACTIVITY_COLORS = {
-    1: { color: '#001C64', label: 'B' },    // Dark Blue (Buy)
-    2: { color: '#69A7EF', label: 'S' },    // Light Blue (Sell)
-    3: { color: '#B2B2B2', label: 'R' },    // Light Grey (Rent)
-    4: { color: '#505050', label: 'SER' },  // Dark Grey (Service)
-    5: { color: '#FFDE59', label: 'GI' },   // Gold (Give)
-    6: { color: '#3FAF46', label: 'GR' }    // Green (Group)
+    1: { color: '#001C64', label: 'B' },
+    2: { color: '#69A7EF', label: 'S' },
+    3: { color: '#B2B2B2', label: 'R' },
+    4: { color: '#505050', label: 'SER' },
+    5: { color: '#FFDE59', label: 'GI' },
+    6: { color: '#3FAF46', label: 'GR' }
 };
+
+const libraries = ['places'];
 
 const mapOptions = {
-    disableDefaultUI: true, // We'll use custom controls
+    disableDefaultUI: true,
     zoomControl: false,
     streetViewControl: false,
     mapTypeControl: false,
     fullscreenControl: false,
     clickableIcons: false,
+    styles: [
+        { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+        { featureType: 'transit', stylers: [{ visibility: 'off' }] }
+    ]
 };
+
+// Build SVG icon for a single ad marker
+const buildMarkerIcon = (color, label, isSelected) => {
+    const size = isSelected ? 38 : 30;
+    const r = size / 2 - 2;
+    const svg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="${color}" stroke="white" stroke-width="${isSelected ? 3 : 2}"/>
+        <text x="${size/2}" y="${size/2 + 4}" font-size="${isSelected ? 11 : 9}" fill="white" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900">${label}</text>
+    </svg>`;
+    return {
+        url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg),
+        scaledSize: new window.google.maps.Size(size, size),
+        anchor: new window.google.maps.Point(size / 2, size / 2),
+    };
+};
+
+/**
+ * Mirrors mobile SearchScreen.js marker processing:
+ * 1. Flatten all section types → individual product objects
+ * 2. Group by rounded lat/lng (4 decimal places ≈ 11m precision)
+ * 3. For groups with > 1 item → apply circular offset (r ≈ 22m), same as mobile
+ * 4. Support ad.locations[] when available
+ */
+const processMarkers = (advertisements) => {
+    const flattenedAds = [];
+    advertisements.forEach(item => {
+        if ((item.type === 'promotions' || item.type === 'standard') && Array.isArray(item.products)) {
+            flattenedAds.push(...item.products);
+        } else if ((item.type === 'showcase' || item.type === 'homemarket') && Array.isArray(item.products)) {
+            flattenedAds.push(...item.products);
+        } else if (item.type === 'homemarket_group' && item.users) {
+            item.users.forEach(u => { if (u.products) flattenedAds.push(...u.products); });
+        } else if (!item.type || item.type === 'product') {
+            flattenedAds.push(item);
+        }
+    });
+
+    const adsByLocation = {};
+    flattenedAds.forEach(ad => {
+        const add = (lat, lng, locationId = null) => {
+            if (!lat || !lng) return;
+            const key = `${parseFloat(lat).toFixed(4)},${parseFloat(lng).toFixed(4)}`;
+            if (!adsByLocation[key]) adsByLocation[key] = [];
+            const dup = adsByLocation[key].some(e => e.id === ad.id && e.locationId === locationId);
+            if (!dup) adsByLocation[key].push({ ...ad, latitude: lat, longitude: lng, locationId });
+        };
+
+        if (ad.locations && Array.isArray(ad.locations) && ad.locations.length > 0) {
+            ad.locations.forEach(loc => add(loc.latitude, loc.longitude, loc.id));
+        } else {
+            add(ad.latitude, ad.longitude);
+        }
+    });
+
+    // Circular offset for same-location markers — increased to 0.0006° (~66m) so
+    // markers spread visibly at typical zoom levels (matches the reference image starburst)
+    const OFFSET_RADIUS = 0.0006;
+    const result = [];
+    Object.values(adsByLocation).forEach(group => {
+        if (group.length === 1) {
+            result.push(group[0]);
+        } else {
+            group.forEach((ad, i) => {
+                const angle = (i / group.length) * 2 * Math.PI;
+                result.push({
+                    ...ad,
+                    latitude: parseFloat(ad.latitude) + OFFSET_RADIUS * Math.cos(angle),
+                    longitude: parseFloat(ad.longitude) + OFFSET_RADIUS * Math.sin(angle),
+                    isOffset: true,
+                });
+            });
+        }
+    });
+    return result;
+};
+
+// ─── Component ─────────────────────────────────────────────────────────────────
 
 const MapView = ({
     items = [],
     userLocation = null,
-    userLocations = [], // Array of saved user locations
-    selectedLocation = 1, // Which location (1, 2, or 3) is selected
-    radius = 10, // in km
+    userLocations = [],
+    selectedLocation = 1,
+    radius = 10,
     onMarkerClick,
     onMapClick,
-    onLocationChange, // New prop
+    onLocationChange,
+    onGuestLocationClick,
     mapRef,
     center = defaultCenter,
-    zoom = 12
+    zoom = 12,
+    onProductPress,
 }) => {
     const { isLoaded, loadError } = useJsApiLoader({
         id: 'google-map-script',
-        googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''
+        googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '',
+        libraries
     });
 
     const [map, setMap] = useState(null);
     const [selectedMarker, setSelectedMarker] = useState(null);
 
-    const onLoad = useCallback(function callback(mapInstance) {
-        setMap(mapInstance);
-        if (mapRef) {
-            mapRef.current = mapInstance;
-        }
-    }, [mapRef]);
+    const circleRef = useRef(null);
+    const centerMarkerRef = useRef(null);
 
-    const onUnmount = useCallback(function callback() {
-        setMap(null);
-        if (mapRef) {
-            mapRef.current = null;
-        }
-    }, [mapRef]);
+    const onLoad = useCallback((m) => { setMap(m); if (mapRef) mapRef.current = m; }, [mapRef]);
+    const onUnmount = useCallback(() => { setMap(null); if (mapRef) mapRef.current = null; }, [mapRef]);
 
     const handleMapClick = useCallback((e) => {
-        setSelectedMarker(null); // Close info window
-        if (onMapClick) {
-            onMapClick(e);
-        }
+        setSelectedMarker(null);
+        if (onMapClick) onMapClick(e);
     }, [onMapClick]);
 
-    const handleMarkerClick = useCallback((item) => {
-        setSelectedMarker(item);
-        if (onMarkerClick) {
-            onMarkerClick(item);
-        }
-    }, [onMarkerClick]);
-
-    // Update map center when center prop changes
     useEffect(() => {
-        if (map && center && typeof center.lat === 'number' && typeof center.lng === 'number') {
-            map.panTo(center);
-        }
+        if (map && center && typeof center.lat === 'number') map.panTo(center);
     }, [map, center]);
 
-    if (loadError) {
-        return (
-            <div style={{
-                height: '100%',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                padding: '40px',
-                textAlign: 'center'
-            }}>
-                <h2 style={{ color: '#1a1a1a', marginBottom: '16px' }}>Google Maps Configuration Required</h2>
-                <p style={{ color: '#6a6a6a', marginBottom: '24px', maxWidth: '600px' }}>
-                    The Google Maps API key is missing or invalid. Please configure your API key to view the map.
-                </p>
-                <div style={{
-                    backgroundColor: '#f5f5f5',
-                    padding: '20px',
-                    borderRadius: '8px',
-                    textAlign: 'left',
-                    maxWidth: '600px'
-                }}>
-                    <h3 style={{ fontSize: '16px', marginBottom: '12px' }}>Setup Instructions:</h3>
-                    <ol style={{ paddingLeft: '20px', lineHeight: '1.8' }}>
-                        <li>Get a Google Maps API key from: <a href="https://console.cloud.google.com/google/maps-apis" target="_blank" rel="noopener noreferrer" style={{ color: '#001C64' }}>Google Cloud Console</a></li>
-                        <li>Open <code style={{ backgroundColor: '#e0e0e0', padding: '2px 6px', borderRadius: '4px' }}>/web-app/.env</code></li>
-                        <li>Replace <code style={{ backgroundColor: '#e0e0e0', padding: '2px 6px', borderRadius: '4px' }}>PLACEHOLDER_KEY</code> with your actual API key</li>
-                        <li>Restart the dev server</li>
-                    </ol>
-                </div>
-            </div>
-        );
-    }
+    const circleCenter = useMemo(() => {
+        if (userLocations && userLocations.length > 0) {
+            const idx = (selectedLocation || 1) - 1;
+            const loc = userLocations[idx] || userLocations[0];
+            return { lat: parseFloat(loc.latitude), lng: parseFloat(loc.longitude) };
+        }
+        return userLocation || defaultCenter;
+    }, [userLocation, userLocations, selectedLocation]);
 
-    if (!isLoaded) {
-        return <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Loading Map...</div>;
-    }
+    useEffect(() => {
+        if (map && !isNaN(circleCenter.lat)) map.panTo(circleCenter);
+    }, [map, circleCenter, selectedLocation]);
 
-    // Calculate radius in meters for Circle component
-    const radiusInMeters = radius * 1000;
+    useEffect(() => {
+        if (!map || !window.google || isNaN(circleCenter.lat)) return;
+        if (circleRef.current) { circleRef.current.setMap(null); circleRef.current = null; }
+        if (centerMarkerRef.current) { centerMarkerRef.current.setMap(null); centerMarkerRef.current = null; }
 
-    // Ensure center has valid numeric coordinates
+        if (radius < 100) {
+            circleRef.current = new window.google.maps.Circle({
+                center: circleCenter, radius: radius * 1000, map,
+                fillColor: '#4a90e2', fillOpacity: 0.25,
+                strokeColor: 'transparent', strokeOpacity: 0, strokeWeight: 0,
+            });
+        }
+
+        centerMarkerRef.current = new window.google.maps.Marker({
+            position: circleCenter, map, zIndex: 999,
+            icon: {
+                path: window.google.maps.SymbolPath.CIRCLE,
+                scale: 6, fillColor: '#001C64', fillOpacity: 1,
+                strokeColor: '#ffffff', strokeWeight: 2,
+            },
+        });
+
+        return () => {
+            if (circleRef.current) { circleRef.current.setMap(null); circleRef.current = null; }
+            if (centerMarkerRef.current) { centerMarkerRef.current.setMap(null); centerMarkerRef.current = null; }
+        };
+    }, [map, circleCenter.lat, circleCenter.lng, radius, selectedLocation]);
+
+    const processedMarkers = useMemo(() => {
+        if (!isLoaded || !window.google) return [];
+        return processMarkers(items);
+    }, [items, isLoaded]);
+
+    if (loadError) return (
+        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 40, textAlign: 'center' }}>
+            <p>Google Maps API key missing or invalid.</p>
+        </div>
+    );
+
+    if (!isLoaded) return (
+        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            Loading Map...
+        </div>
+    );
+
     const validCenter = {
         lat: typeof center?.lat === 'number' ? center.lat : defaultCenter.lat,
-        lng: typeof center?.lng === 'number' ? center.lng : defaultCenter.lng
+        lng: typeof center?.lng === 'number' ? center.lng : defaultCenter.lng,
     };
 
     return (
@@ -144,184 +221,101 @@ const MapView = ({
                 options={mapOptions}
                 onClick={handleMapClick}
             >
-                {/* Custom Map Controls */}
+                {/* Location + Zoom controls */}
                 <div className="map-custom-controls">
-                    {/* Location Buttons 1-5 */}
                     <div className="location-buttons">
                         {userLocations && userLocations.length > 0 ? (
-                            userLocations.map((_, index) => {
-                                const num = index + 1;
+                            userLocations.map((_, i) => {
+                                const num = i + 1;
                                 return (
-                                    <button
-                                        key={`loc-btn-${num}`}
+                                    <button key={`loc-${num}`}
                                         className={`loc-btn ${selectedLocation === num ? 'active' : ''}`}
                                         onClick={() => {
-                                            const loc = userLocations[index];
-                                            if (map) {
-                                                map.panTo({ lat: parseFloat(loc.latitude), lng: parseFloat(loc.longitude) });
-                                            }
-                                            if (onLocationChange) {
-                                                onLocationChange(num);
-                                            }
+                                            const loc = userLocations[i];
+                                            if (map) map.panTo({ lat: parseFloat(loc.latitude), lng: parseFloat(loc.longitude) });
+                                            if (onLocationChange) onLocationChange(num);
                                         }}
-                                    >
-                                        {num}
-                                    </button>
+                                    >{num}</button>
                                 );
                             })
                         ) : (
-                            <button
-                                className={`loc-btn ${selectedLocation === 1 ? 'active' : ''}`}
+                            <button className={`loc-btn ${selectedLocation === 1 ? 'active' : ''}`}
                                 onClick={() => {
                                     if (onLocationChange) onLocationChange(1);
+                                    if (onGuestLocationClick) onGuestLocationClick();
                                 }}
-                            >
-                                1
-                            </button>
+                            >1</button>
                         )}
                     </div>
-
-                    {/* Zoom Buttons */}
                     <div className="zoom-buttons">
                         <button className="zoom-btn" onClick={() => map && map.setZoom(map.getZoom() + 1)}>+</button>
                         <button className="zoom-btn" onClick={() => map && map.setZoom(map.getZoom() - 1)}>-</button>
                     </div>
                 </div>
-                {/* Search radius circle - follows selected location */}
-                {(() => {
-                    let locToCenter = userLocation || defaultCenter;
-                    if (userLocations && userLocations.length > 0) {
-                        const index = selectedLocation - 1;
-                        if (index >= 0 && index < userLocations.length) {
-                            locToCenter = {
-                                lat: parseFloat(userLocations[index].latitude),
-                                lng: parseFloat(userLocations[index].longitude)
-                            };
-                        } else {
-                            locToCenter = {
-                                lat: parseFloat(userLocations[0].latitude),
-                                lng: parseFloat(userLocations[0].longitude)
-                            };
-                        }
-                    }
 
-                    if (isNaN(locToCenter.lat) || isNaN(locToCenter.lng)) return null;
+                {/* GPS blue dot - Removed to prevent redundant/ghost markers on location switch */}
 
-                    return (
-                        <>
-                            <Circle
-                                center={locToCenter}
-                                radius={radiusInMeters}
-                                options={{
-                                    fillColor: '#4a90e2', // rgba(74, 144, 226, 0.25)
-                                    fillOpacity: 0.25,
-                                    strokeColor: 'transparent',
-                                    strokeOpacity: 0,
-                                    strokeWeight: 0,
-                                }}
-                            />
-                            {/* Center location marker - matching mobile's exact setup */}
-                            <Marker
-                                position={locToCenter}
-                                icon={{
-                                    path: window.google.maps.SymbolPath.CIRCLE,
-                                    scale: 6,
-                                    fillColor: '#001C64',
-                                    fillOpacity: 1,
-                                    strokeColor: '#ffffff',
-                                    strokeWeight: 2,
-                                }}
-                                zIndex={999}
-                            />
-                        </>
-                    );
-                })()}
+                {/* Ad Markers — individual, no clustering */}
+                {processedMarkers.map((ad, idx) => {
+                    if (!ad.latitude || !ad.longitude) return null;
 
-                {/* User's current location marker (if real GPS is used) */}
-                {userLocation && typeof userLocation.lat === 'number' && typeof userLocation.lng === 'number' && (
-                    <Marker
-                        position={userLocation}
-                        icon={{
-                            path: window.google.maps.SymbolPath.CIRCLE,
-                            scale: 8,
-                            fillColor: '#4285F4',
-                            fillOpacity: 1,
-                            strokeColor: '#ffffff',
-                            strokeWeight: 2,
-                        }}
-                        zIndex={1000}
-                        title="Your Current Location"
-                    />
-                )}
-
-                {/* Advertisement Markers (No Clustering) */}
-                {Array.isArray(items) && items.map((item, index) => {
-                    // Skip items without valid coordinates
-                    if (!item.latitude || !item.longitude) return null;
-
-                    const activityData = ACTIVITY_COLORS[item.activity_id] || ACTIVITY_COLORS[1];
-                    const hasVisibilityBadge = item.badges && item.badges.some(badge => badge.type === 'visibility');
+                    const activityData = ACTIVITY_COLORS[ad.activity_id] || ACTIVITY_COLORS[1];
+                    const hasVisibilityBadge = ad.badges && ad.badges.some(b => b.type === 'visibility');
                     const markerColor = hasVisibilityBadge ? '#FF0000' : activityData.color;
-
-                    const position = {
-                        lat: parseFloat(item.latitude),
-                        lng: parseFloat(item.longitude)
-                    };
+                    const isSelected = selectedMarker && selectedMarker.id === ad.id && selectedMarker.locationId === ad.locationId;
 
                     return (
                         <Marker
-                            key={`${item.id}-${index}`}
-                            position={position}
-                            onClick={() => handleMarkerClick(item)}
-                            zIndex={selectedMarker && selectedMarker.id === item.id ? 100 : 10}
-                            icon={{
-                                url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-                                <svg width="28" height="28" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
-                                    <circle cx="14" cy="14" r="12" fill="${markerColor}" stroke="white" stroke-width="2"/>
-                                    <text x="14" y="19" font-size="12" fill="white" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900">${activityData.label}</text>
-                                </svg>
-                            `),
-                                scaledSize: new window.google.maps.Size(28, 28),
-                                anchor: new window.google.maps.Point(14, 14),
+                            key={ad.locationId ? `${ad.id}-${ad.locationId}` : `${ad.id}-${idx}`}
+                            position={{ lat: parseFloat(ad.latitude), lng: parseFloat(ad.longitude) }}
+                            zIndex={isSelected ? 200 : (hasVisibilityBadge ? 100 : 10)}
+                            icon={buildMarkerIcon(markerColor, activityData.label, isSelected)}
+                            onClick={() => {
+                                setSelectedMarker({ ...ad });
+                                if (map) {
+                                    const z = map.getZoom();
+                                    const latOffset = 0.003 / Math.pow(2, z - 14);
+                                    map.panTo({ lat: parseFloat(ad.latitude) + latOffset, lng: parseFloat(ad.longitude) });
+                                }
+                                if (onMarkerClick) onMarkerClick(ad);
                             }}
                         />
                     );
                 })}
 
-                {/* Info Window for Selected Marker */}
+                {/* Callout: full image → title → price / distance */}
                 {selectedMarker && (
                     <InfoWindow
-                        position={{
-                            lat: parseFloat(selectedMarker.latitude),
-                            lng: parseFloat(selectedMarker.longitude)
-                        }}
+                        position={{ lat: parseFloat(selectedMarker.latitude), lng: parseFloat(selectedMarker.longitude) }}
                         onCloseClick={() => setSelectedMarker(null)}
+                        options={{ pixelOffset: new window.google.maps.Size(0, -16), maxWidth: 200 }}
                     >
-                        <div style={{ maxWidth: '200px' }}>
-                            {selectedMarker.images && selectedMarker.images[0] && (
-                                <img
-                                    src={selectedMarker.images[0]}
-                                    alt={selectedMarker.title}
-                                    style={{
-                                        width: '100%',
-                                        height: '120px',
-                                        objectFit: 'cover',
-                                        borderRadius: '4px',
-                                        marginBottom: '8px'
-                                    }}
-                                />
-                            )}
-                            <h3 style={{ fontSize: '14px', fontWeight: '600', margin: '0 0 4px 0' }}>
-                                {selectedMarker.title}
-                            </h3>
-                            <p style={{ fontSize: '16px', fontWeight: '700', color: '#001C64', margin: '0 0 4px 0' }}>
-                                €{selectedMarker.price}
-                            </p>
-                            {selectedMarker.distance && (
-                                <p style={{ fontSize: '12px', color: '#6a6a6a', margin: '0' }}>
-                                    {selectedMarker.distance.toFixed(1)} km away
-                                </p>
-                            )}
+                        <div
+                            className="map-callout"
+                            onClick={() => {
+                                if (onProductPress) onProductPress(selectedMarker);
+                                else window.location.href = `/product/${selectedMarker.id}`;
+                            }}
+                        >
+                            {/* Full-width image */}
+                            <div className="map-callout-full-img">
+                                {selectedMarker.images && selectedMarker.images[0] ? (
+                                    <img src={selectedMarker.images[0]} alt={selectedMarker.title} />
+                                ) : (
+                                    <div className="map-callout-no-img">📷</div>
+                                )}
+                            </div>
+                            {/* Details below */}
+                            <div className="map-callout-details">
+                                <p className="map-callout-title">{selectedMarker.title}</p>
+                                <div className="map-callout-meta">
+                                    <span className="map-callout-price">£{selectedMarker.price}</span>
+                                    {selectedMarker.distance != null && (
+                                        <span className="map-callout-distance">{parseFloat(selectedMarker.distance).toFixed(1)} km</span>
+                                    )}
+                                </div>
+                                <p className="map-callout-tap">Tap to view details →</p>
+                            </div>
                         </div>
                     </InfoWindow>
                 )}

@@ -1,0 +1,310 @@
+.membership-container {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 40px;
+}
+
+.mem-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.mem-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mem-section-heading {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.mem-btn-refresh {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.mem-btn-refresh:hover {
+    background-color: #f3f4f6;
+    color: var(--primary);
+}
+
+.mem-btn-refresh.spinning {
+    animation: spin 1s linear infinite;
+}
+
+.mem-currency-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f3f4f6;
+    padding: 8px 12px;
+    border-radius: 20px;
+    color: #4b5563;
+}
+
+.mem-currency-selector select {
+    background: none;
+    border: none;
+    font-weight: 700;
+    font-size: 13px;
+    color: #111827;
+    cursor: pointer;
+    outline: none;
+}
+
+/* Current Sub Card */
+.mem-current-sub-card {
+    background-color: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    color: #111827;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Coloured top bar — holds plan name + status badge */
+.mem-plan-color-bar {
+    width: 100%;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mem-plan-name-in-bar {
+    font-size: 20px;
+    font-weight: 800;
+    color: #000000;
+    margin: 0;
+}
+
+/* keep layout inside the info row */
+.mem-current-info {
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* Expiry section below the bar */
+.mem-current-body {
+    padding: 16px 24px 20px;
+    background-color: #fcfcfc;
+}
+
+.mem-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #000000;
+    display: block;
+    /* margin-bottom: 4px; */
+}
+
+.mem-plan-name {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+    color: #111827;
+}
+
+.mem-expiry {
+    font-size: 13px;
+    color: #000000;
+    margin: 4px 0 0;
+}
+
+.mem-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #065f46;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.status-expired {
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #991b1b;
+}
+
+/* Tabs */
+.mem-tabs {
+    display: flex;
+    gap: 24px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 32px;
+}
+
+.mem-tab {
+    padding: 12px 4px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #6b7280;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: -1px;
+}
+
+.mem-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* Plans Grid */
+.mem-plans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.mem-plan-card {
+    background-color: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.mem-plan-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.mem-plan-card.current {
+    border-color: #e5e7eb;
+}
+
+.mem-plan-header {
+    padding: 16px 24px;
+    color: #fff;
+}
+
+.mem-plan-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+    margin: 0;
+}
+
+.mem-plan-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.mem-plan-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 20px;
+}
+
+.mem-price-period {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.mem-plan-subheading {
+    font-size: 14px;
+    color: #505050;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+.mem-features-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 16px;
+}
+
+.mem-features-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex: 1;
+}
+
+.mem-feature-item {
+    display: flex;
+    gap: 12px;
+    font-size: 13px;
+    color: #505050;
+    line-height: 1.4;
+}
+
+.mem-bullet {
+    color: #000;
+    font-weight: bold;
+}
+
+.mem-btn-post {
+    width: auto;
+    align-self: flex-start;
+    padding: 10px 20px;
+    background-color: #001f3f;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.mem-btn-post.current {
+    background-color: #f0f0f0;
+    color: #303234;
+    cursor: default;
+}
+
+.mem-footer-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 40px;
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.mem-footer-info p {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    .mem-plans-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { X } from 'lucide-react';
 import './CombinedFiltersModal.css';
 
@@ -7,83 +7,96 @@ const CombinedFiltersModal = ({
     onClose,
     filters,
     onUpdateFilters,
-    onOpenCategoryModal,
-    onOpenDistanceModal,
-    onOpenPriceModal
+    filterOptions,
+    onOpenModal
 }) => {
-    const [tempFilters, setTempFilters] = useState({
-        buy: false,
-        sell: false,
-        wanted: false,
-        service: false,
-        community: false,
-        giveaway: false,
-    });
-
-    useEffect(() => {
-        if (visible) {
-            setTempFilters({
-                buy: filters.activity_id === 'buy',
-                sell: filters.activity_id === 'sell',
-                wanted: filters.activity_id === 'wanted',
-                service: filters.activity_id === 'service',
-                community: filters.activity_id === 'community',
-                giveaway: filters.activity_id === 'giveaway',
-            });
-        }
-    }, [visible, filters]);
-
-    const handleActivityToggle = (activity) => {
-        setTempFilters(prev => ({
-            ...prev,
-            [activity]: !prev[activity]
-        }));
-    };
+    if (!visible) return null;
 
     const handleClearAll = () => {
-        setTempFilters({
-            buy: false,
-            sell: false,
-            wanted: false,
-            service: false,
-            community: false,
-            giveaway: false,
-        });
-
         onUpdateFilters({
             ...filters,
-            activity_id: null,
+            activity_id: [],
             category_id: null,
-            subcategory_id: null,
-            condition_id: null,
+            condition_id: [],
+            gender_id: [],
+            age_id: [],
+            size_id: [],
+            colour_id: [],
+            measurement_unit_id: [],
             min_price: null,
             max_price: null,
-            radius: 50,
+            radius: 100, // unlimited
         });
-
-        onClose();
-    };
-
-    const handleApply = () => {
-        const activeActivities = Object.keys(tempFilters).filter(key => tempFilters[key]);
-        const activity_id = activeActivities.length === 1 ? activeActivities[0] : null;
-
-        onUpdateFilters({
-            ...filters,
-            activity_id,
-        });
-        onClose();
     };
 
     const hasActiveFilters = () => {
-        return Object.values(tempFilters).some(value => value) ||
+        return filters.activity_id.length > 0 ||
             filters.category_id ||
+            filters.condition_id.length > 0 ||
+            filters.gender_id.length > 0 ||
+            filters.age_id.length > 0 ||
+            filters.size_id.length > 0 ||
+            filters.colour_id.length > 0 ||
+            filters.measurement_unit_id.length > 0 ||
             filters.min_price ||
             filters.max_price ||
-            (filters.radius && filters.radius !== 50);
+            (filters.radius && filters.radius < 100);
     };
 
-    if (!visible) return null;
+    const getFilterLabel = (type) => {
+        const getNames = (ids, optionList) => {
+            if (!ids || ids.length === 0) return 'All';
+            if (!optionList) return 'All'; // Fallback if options not loaded
+            const names = ids.map(id => {
+                const opt = optionList.find(o => String(o.id) === String(id));
+                return opt ? opt.name : id;
+            });
+            if (names.length === 1) return names[0];
+            return names.join(', ');
+        };
+
+        switch (type) {
+            case 'activity':
+                if (!filters.activity_id || filters.activity_id.length === 0) return 'All';
+                return getNames(filters.activity_id, filterOptions?.activities);
+            case 'category':
+                if (!filters.category_id) return 'All';
+                const cat = filterOptions?.categories?.find(c => String(c.id) === String(filters.category_id));
+                return cat ? cat.name : filters.category_id;
+            case 'distance':
+                return !filters.radius || filters.radius >= 100 ? 'All' : `${filters.radius} km`;
+            case 'price':
+                if (!filters.min_price && !filters.max_price) return 'All';
+                return `£${filters.min_price || 0}-£${filters.max_price || ''}`;
+            case 'condition':
+                return getNames(filters.condition_id, filterOptions?.conditions);
+            case 'gender':
+                return getNames(filters.gender_id, filterOptions?.genders);
+            case 'age':
+                return getNames(filters.age_id, filterOptions?.ages);
+            case 'size':
+                return getNames(filters.size_id, filterOptions?.sizes);
+            case 'colour':
+                return getNames(filters.colour_id, filterOptions?.colours);
+            case 'measurement_unit':
+                return getNames(filters.measurement_unit_id, filterOptions?.measurement_units);
+            default:
+                return 'All';
+        }
+    };
+
+    const filterRows = [
+        { id: 'activity', label: 'Activity' },
+        { id: 'category', label: 'Category' },
+        { id: 'distance', label: 'Distance' },
+        { id: 'price', label: 'Price' },
+        { id: 'condition', label: 'Condition' },
+        { id: 'gender', label: 'Gender' },
+        { id: 'age', label: 'Age' },
+        { id: 'size', label: 'Size' },
+        { id: 'colour', label: 'Colour' },
+        { id: 'measurement_unit', label: 'Measurement unit' },
+    ];
 
     return (
         <div className="modal-overlay" onClick={onClose}>
@@ -92,95 +105,44 @@ const CombinedFiltersModal = ({
                     <button className="modal-close-btn" onClick={onClose}>
                         <X size={24} />
                     </button>
-                    <h2 className="modal-title">FILTERS</h2>
-                    {hasActiveFilters() && (
-                        <button className="clear-all-btn" onClick={handleClearAll}>
-                            Clear all
+                    <div className="header-bottom-row">
+                        <h2 className="modal-title">FILTER</h2>
+                        <button className="clear-all-btn" onClick={handleClearAll} style={{ opacity: hasActiveFilters() ? 1 : 0.5 }}>
+                            CLEAR
                         </button>
-                    )}
+                    </div>
                 </div>
 
-                <div className="modal-body">
-                    {/* Activity Type Section */}
-                    <div className="filter-section">
-                        <h3 className="section-title">Activity Type</h3>
-                        <div className="filter-list">
-                            {['buy', 'sell', 'wanted', 'service', 'community', 'giveaway'].map((activity) => (
-                                <div key={activity} className="filter-option">
-                                    <label className="filter-label">{activity.charAt(0).toUpperCase() + activity.slice(1)}</label>
-                                    <label className="switch">
-                                        <input
-                                            type="checkbox"
-                                            checked={tempFilters[activity]}
-                                            onChange={() => handleActivityToggle(activity)}
-                                        />
-                                        <span className="slider"></span>
-                                    </label>
+                <div className="modal-body filter-rows-list">
+                    {filterRows.map(row => {
+                        const valueLabel = getFilterLabel(row.id);
+                        const isValueActive = valueLabel !== 'All';
+                        return (
+                            <button
+                                key={row.id}
+                                className="filter-row-btn"
+                                onClick={() => onOpenModal(row.id === 'measurement_unit' ? 'measurement_unit' : row.id)}
+                            >
+                                <span className="filter-row-name">{row.label}</span>
+                                <span className={`filter-row-value ${isValueActive ? 'active' : ''}`}>
+                                    {valueLabel}
+                                </span>
+                                <div className="filter-row-value-container">
+
+                                    <span className="chevron">&gt;</span>
                                 </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Other Filters Section */}
-                    <div className="filter-section">
-                        <h3 className="section-title">Other Filters</h3>
-
-                        <button
-                            className="additional-filter"
-                            onClick={() => {
-                                onClose();
-                                onOpenCategoryModal();
-                            }}
-                        >
-                            <div className="filter-info">
-                                <span className="filter-name">Category</span>
-                                {filters.category_id && (
-                                    <span className="filter-value">{filters.category_id}</span>
-                                )}
-                            </div>
-                            <span className="chevron">›</span>
-                        </button>
-
-                        <button
-                            className="additional-filter"
-                            onClick={() => {
-                                onClose();
-                                onOpenDistanceModal();
-                            }}
-                        >
-                            <div className="filter-info">
-                                <span className="filter-name">Distance</span>
-                                {filters.radius && filters.radius !== 50 && (
-                                    <span className="filter-value">{filters.radius} km</span>
-                                )}
-                            </div>
-                            <span className="chevron">›</span>
-                        </button>
-
-                        <button
-                            className="additional-filter"
-                            onClick={() => {
-                                onClose();
-                                onOpenPriceModal();
-                            }}
-                        >
-                            <div className="filter-info">
-                                <span className="filter-name">Price Range</span>
-                                {(filters.min_price || filters.max_price) && (
-                                    <span className="filter-value">
-                                        £{filters.min_price || '0'} - {filters.max_price ? `£${filters.max_price}` : 'No limit'}
-                                    </span>
-                                )}
-                            </div>
-                            <span className="chevron">›</span>
-                        </button>
-                    </div>
+                            </button>
+                        );
+                    })}
                 </div>
 
                 <div className="modal-footer">
-                    <button className="apply-btn" onClick={handleApply}>
-                        Apply Filters
+                    <button className="apply-btn" onClick={onClose}>
+                        Show results
                     </button>
+                    <div className="footer-copyright">
+                        © 2020-2025 RoundBuy Inc ®
+                    </div>
                 </div>
             </div>
         </div>

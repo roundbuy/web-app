@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import MapView from '../../components/map/MapView';
 import ViewToggle from '../../components/common/ViewToggle';
 import CategoryFilterBar from '../../components/filters/CategoryFilterBar';
 import FilterChipBar from '../../components/filters/FilterChipBar';
 import FilterPopup from '../../components/filters/FilterPopup';
+import GuestLocationModal from '../../components/modals/GuestLocationModal';
+import CombinedFiltersModal from '../../components/modals/CombinedFiltersModal';
 import StandardProductCard from '../../components/products/StandardProductCard';
 import PromotionsGrid from '../../components/products/PromotionsGrid';
 import ShowcaseCarousel from '../../components/products/ShowcaseCarousel';
@@ -13,15 +15,17 @@ import HomeMarketCarousel from '../../components/products/HomeMarketCarousel';
 import BannerAdCard from '../../components/products/BannerAdCard';
 import SectionHeader from '../../components/products/SectionHeader';
 import advertisementService from '../../services/advertisementService';
+import OnboardingTour from '../../components/onboarding/OnboardingTour';
 import './Home.css';
 
 const Home = () => {
     const { isAuthenticated, user } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
     const mapRef = useRef(null);
 
     // View mode state
-    const [viewMode, setViewMode] = useState('list'); // Default to 'list' as requested
+    const [viewMode, setViewMode] = useState('both'); // Default to 'both' per new task request
 
     // Data state
     const [advertisements, setAdvertisements] = useState([]);
@@ -42,9 +46,13 @@ const Home = () => {
         activity_id: [],
         condition_id: [],
         gender_id: [],
+        age_id: [],
+        size_id: [],
+        colour_id: [],
+        measurement_unit_id: [],
         min_price: null,
         max_price: null,
-        radius: 2.5, // Matching screenshot 3 (2.5km)
+        radius: 100, // 100 represents unlimited distance
         sort: 'views',
         order: 'DESC',
         page: 1,
@@ -53,6 +61,100 @@ const Home = () => {
 
     // Modal/Popup state
     const [activeModal, setActiveModal] = useState(null); // 'category', 'price', 'distance', etc.
+    const [showGuestModal, setShowGuestModal] = useState(false);
+    const [guestLocation, setGuestLocation] = useState(null);
+    const [showTour, setShowTour] = useState(false);
+    const [tourPhase, setTourPhase] = useState(isAuthenticated ? 2 : 1);
+    const { categoryName, subcategoryName } = useParams();
+
+    const slugify = (str) => 
+        str?.toLowerCase()
+            .replace(/[^\w\s-]/g, '') // remove non-word chars
+            .replace(/[\s_]+/g, '-') // replace spaces/underscores with -
+            .replace(/-+/g, '-') // collapse consecutive -
+            .trim();
+
+    // Sync URL params with filters
+    useEffect(() => {
+        if (filterOptions?.categories) {
+            let updates = {};
+            let hasChanges = false;
+
+            if (categoryName) {
+                const cat = filterOptions.categories.find(c => slugify(c.name) === categoryName);
+                if (cat) {
+                    if (filters.category_id !== cat.id) {
+                        updates.category_id = cat.id;
+                        hasChanges = true;
+                    }
+
+                    if (subcategoryName) {
+                        const sub = cat.subcategories?.find(s => slugify(s.name) === subcategoryName);
+                        if (sub && filters.subcategory_id !== sub.id) {
+                            updates.subcategory_id = sub.id;
+                            hasChanges = true;
+                        }
+                    } else if (filters.subcategory_id !== null) {
+                        updates.subcategory_id = null;
+                        hasChanges = true;
+                    }
+                }
+            } else if (filters.category_id !== null || filters.subcategory_id !== null) {
+                updates.category_id = null;
+                updates.subcategory_id = null;
+                hasChanges = true;
+            }
+
+            if (hasChanges) {
+                setFilters(prev => ({ ...prev, ...updates }));
+            }
+        }
+    }, [categoryName, subcategoryName, filterOptions]);
+
+    useEffect(() => {
+        // Update phase if authentication status changes during the session
+        setTourPhase(isAuthenticated ? 2 : 1);
+    }, [isAuthenticated]);
+
+    useEffect(() => {
+        // Only show tour for newcomers
+        const tourStatus = localStorage.getItem('searchPageTourCompleted');
+        if (!tourStatus) {
+            // Delay slightly to allow the page to load
+            const timer = setTimeout(() => setShowTour(true), 1500);
+            return () => clearTimeout(timer);
+        }
+    }, []);
+
+    // Effect to transition from Phase 1 to Phase 2 for guests
+    useEffect(() => {
+        if (!isAuthenticated && showTour && tourPhase === 1) {
+            // If location is set or modal is closed, we transition to Phase 2
+            if (guestLocation || !showGuestModal) {
+                // Short delay to let the modal closing animation finish
+                const timer = setTimeout(() => {
+                    setTourPhase(2);
+                }, 800);
+                return () => clearTimeout(timer);
+            }
+        }
+    }, [guestLocation, showGuestModal, isAuthenticated, showTour, tourPhase]);
+
+    const handleTourFinish = () => {
+        if (tourPhase === 1) {
+            // If they skip Phase 1, move to Phase 2
+            setTourPhase(2);
+        } else {
+            // If they finish Phase 2, we're done
+            setShowTour(false);
+            localStorage.setItem('searchPageTourCompleted', 'true');
+        }
+    };
+
+    const handleSearch = (query) => {
+        setFilters(prev => ({ ...prev, search: query }));
+        navigate(`/search?q=${encodeURIComponent(query)}`);
+    };
 
     const fetchFilterOptions = async () => {
         try {
@@ -82,14 +184,38 @@ const Home = () => {
     };
 
     const fetchAdvertisements = async () => {
-        if (!isAuthenticated) return;
         try {
             setLoading(true);
-            const activeLoc = userLocations[selectedLocation - 1] || userLocations[0];
+
+            let queryLat = mapCenter.lat;
+            let queryLng = mapCenter.lng;
+
+            if (isAuthenticated) {
+                const activeLoc = userLocations[selectedLocation - 1] || userLocations[0];
+                if (activeLoc) {
+                    queryLat = parseFloat(activeLoc.latitude);
+                    queryLng = parseFloat(activeLoc.longitude);
+                }
+            } else if (guestLocation) {
+                queryLat = guestLocation.lat;
+                queryLng = guestLocation.lng;
+            } else {
+                // If no guest location is set yet, we still fetch, but it might just be the default center
+            }
+
+            // Serialize arrays to comma-separated strings for the backend
+            const serializedFilters = { ...filters };
+            ['activity_id', 'condition_id', 'gender_id', 'age_id', 'size_id', 'colour_id', 'measurement_unit_id'].forEach(key => {
+                if (Array.isArray(serializedFilters[key])) {
+                    serializedFilters[key] = serializedFilters[key].join(',');
+                }
+            });
+
             const params = {
-                ...filters,
-                latitude: activeLoc ? parseFloat(activeLoc.latitude) : mapCenter.lat,
-                longitude: activeLoc ? parseFloat(activeLoc.longitude) : mapCenter.lng,
+                ...serializedFilters,
+                radius: filters.radius >= 100 ? '' : filters.radius,
+                latitude: queryLat,
+                longitude: queryLng,
             };
 
             console.log('Fetching advertisements with params:', params);
@@ -108,17 +234,41 @@ const Home = () => {
     };
 
     useEffect(() => {
+        const queryParams = new URLSearchParams(location.search);
+        const q = queryParams.get('q');
+        if (q !== null && q !== filters.search) {
+            setFilters(prev => ({ ...prev, search: q }));
+        }
+    }, [location.search]);
+
+    useEffect(() => {
+        fetchFilterOptions();
         if (isAuthenticated) {
-            fetchFilterOptions();
             fetchUserLocations();
+        } else {
+            // Guest mode checks
+            const storedGuestLoc = localStorage.getItem('guestLocation');
+            if (storedGuestLoc) {
+                const loc = JSON.parse(storedGuestLoc);
+                setGuestLocation(loc);
+                setMapCenter({ lat: loc.lat, lng: loc.lng });
+            } else {
+                setShowGuestModal(true);
+            }
         }
     }, [isAuthenticated]);
 
     useEffect(() => {
-        if (isAuthenticated) {
-            fetchAdvertisements();
-        }
-    }, [isAuthenticated, filters, selectedLocation]);
+        // Only fetch if authenticated OR if guest location is resolved (or we don't care and want to show default feed)
+        // Let's fetch anyway, it will use default mapCenter if no guest location.
+        fetchAdvertisements();
+    }, [isAuthenticated, filters, selectedLocation, guestLocation]);
+
+    const handleGuestLocationSet = (loc) => {
+        setGuestLocation(loc);
+        setMapCenter({ lat: loc.lat, lng: loc.lng });
+        localStorage.setItem('guestLocation', JSON.stringify(loc));
+    };
 
     const handleFilterPress = (type) => {
         console.log('Filter pressed:', type);
@@ -159,64 +309,7 @@ const Home = () => {
         navigate(`/product/${ad.id}`);
     };
 
-    if (!isAuthenticated) {
-        return (
-            <div className="home-root unauth-landing">
-                {/* Hero Section */}
-                <div className="landing-hero" style={{
-                    padding: '4rem 1rem',
-                    textAlign: 'center',
-                    background: 'linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%)',
-                    borderBottom: '1px solid #e5e7eb'
-                }}>
-                    <h1 style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1rem', color: '#111827' }}>
-                        Welcome to <span style={{ color: '#0026ff' }}>Round</span><span style={{ color: '#ff6200' }}>Buy</span>
-                    </h1>
-                    <p style={{ fontSize: '1.25rem', color: '#4b5563', maxWidth: '600px', margin: '0 auto 2rem auto' }}>
-                        Discover amazing products around you. Sell what you don't need, buy what you love.
-                    </p>
-                    <div className="auth-buttons" style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
-                        <button
-                            className="btn btn-primary btn-large"
-                            style={{ padding: '0.75rem 2rem', fontSize: '1.125rem' }}
-                            onClick={() => navigate('/register')}
-                        >
-                            Sign Up Now
-                        </button>
-                        <button
-                            className="btn btn-secondary btn-large"
-                            style={{ padding: '0.75rem 2rem', fontSize: '1.125rem', backgroundColor: 'white', color: '#374151', border: '1px solid #d1d5db' }}
-                            onClick={() => navigate('/login')}
-                        >
-                            Log In
-                        </button>
-                    </div>
-                </div>
 
-                {/* Features Section */}
-                <div className="landing-features" style={{ padding: '4rem 1rem', maxWidth: '1200px', margin: '0 auto' }}>
-                    <h2 style={{ textAlign: 'center', fontSize: '2rem', marginBottom: '3rem', color: '#111827' }}>How it works</h2>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
-                        <div style={{ textAlign: 'center', padding: '2rem', background: '#f9fafb', borderRadius: '12px' }}>
-                            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📍</div>
-                            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Find Locally</h3>
-                            <p style={{ color: '#6b7280' }}>Discover items exactly where you are using our interactive map.</p>
-                        </div>
-                        <div style={{ textAlign: 'center', padding: '2rem', background: '#f9fafb', borderRadius: '12px' }}>
-                            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>💬</div>
-                            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Chat Securely</h3>
-                            <p style={{ color: '#6b7280' }}>Negotiate and communicate safely through our built-in chat.</p>
-                        </div>
-                        <div style={{ textAlign: 'center', padding: '2rem', background: '#f9fafb', borderRadius: '12px' }}>
-                            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🤝</div>
-                            <h3 style={{ fontSize: '1.25rem', marginBottom: '0.5rem' }}>Trade Confidently</h3>
-                            <p style={{ color: '#6b7280' }}>Secure payments and reliable dispute resolution protect every deal.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        );
-    }
 
     const getModalOptions = () => {
         if (!filterOptions) return [];
@@ -225,6 +318,10 @@ const Home = () => {
             case 'activity': return filterOptions.activities;
             case 'condition': return filterOptions.conditions;
             case 'gender': return filterOptions.genders;
+            case 'age': return filterOptions.ages;
+            case 'size': return filterOptions.sizes;
+            case 'colour': return filterOptions.colours;
+            case 'measurement_unit': return filterOptions.measurement_units;
             default: return [];
         }
     };
@@ -237,28 +334,155 @@ const Home = () => {
             case 'activity': return filters.activity_id;
             case 'condition': return filters.condition_id;
             case 'gender': return filters.gender_id;
+            case 'age': return filters.age_id;
+            case 'size': return filters.size_id;
+            case 'colour': return filters.colour_id;
+            case 'measurement_unit': return filters.measurement_unit_id;
             default: return [];
         }
     };
 
-    // Extract all products from sections for the map
+    // Extract all products from sections for the map (deduped by id)
     const getAllProducts = () => {
-        return advertisements.flatMap(section => {
-            if (section.products) return section.products;
-            if (section.users) return section.users.flatMap(u => u.products);
-            if (section.type === 'standard' || !section.type) return [section];
-            return [];
+        const seen = new Set();
+        const products = [];
+        advertisements.forEach(section => {
+            // Sections with a direct products array (promotions, standard, HomeMarket, etc.)
+            if (Array.isArray(section.products)) {
+                section.products.forEach(p => {
+                    if (p && p.id && !seen.has(p.id)) {
+                        seen.add(p.id);
+                        products.push(p);
+                    }
+                });
+            }
+            // Showcase sections nest products under users
+            else if (Array.isArray(section.users)) {
+                section.users.forEach(u => {
+                    (u.products || []).forEach(p => {
+                        if (p && p.id && !seen.has(p.id)) {
+                            seen.add(p.id);
+                            products.push(p);
+                        }
+                    });
+                });
+            }
+            // Skip non-product sections (horizontal_line, section_header, etc.)
         });
+        return products;
     };
 
     const allProducts = getAllProducts();
+
+    const renderMapView = () => (
+        <div className={`map-wrapper ${viewMode === 'both' ? 'split-map' : ''}`}>
+            <MapView
+                items={advertisements}
+                userLocations={userLocations}
+                userLocation={mapCenter}
+                selectedLocation={selectedLocation}
+                onLocationChange={setSelectedLocation}
+                center={mapCenter}
+                zoom={mapZoom}
+                radius={filters.radius}
+                mapRef={mapRef}
+                onProductPress={handleProductPress}
+                onGuestLocationClick={() => {
+                    if (!isAuthenticated) setShowGuestModal(true);
+                }}
+            />
+        </div>
+    );
+
+    const renderProductView = () => (
+        <div className={`product-view ${viewMode === 'both' ? 'split-products' : ''}`}>
+            {!isAuthenticated && (
+                <div id="tour-location-setup" className="guest-location-header" onClick={() => setShowGuestModal(true)}>
+                    <div className="guest-loc-indicator">
+                        <div className="guest-loc-indicator-inner">1</div>
+                    </div>
+                    <div className="guest-loc-details">
+                        <div className="guest-loc-name">{guestLocation?.name || 'Current Location'}</div>
+                        <div className="guest-loc-change">Tap to change</div>
+                    </div>
+                </div>
+            )}
+
+
+            {allProducts.length === 0 ? (
+                <div className="no-hits-message">
+                    <h3>No products found</h3>
+                    <p>Try increasing your search radius or changing filters.</p>
+                </div>
+            ) : advertisements.some(s => s.type) ? (
+                advertisements.map((section, idx) => {
+                    switch (section.type) {
+                        case 'banner':
+                            return <BannerAdCard key={idx} banner={section} />;
+                        case 'showcase':
+                            return <ShowcaseCarousel key={idx} showcase={section} onProductPress={handleProductPress} />;
+                        case 'homemarket_group':
+                        case 'homemarket':
+                            return <HomeMarketCarousel key={idx} homemarketGroup={section} onProductPress={handleProductPress} />;
+                        case 'promotions':
+                            return <PromotionsGrid key={idx} promotions={section.products} onProductPress={handleProductPress} />;
+                        case 'standard':
+                            return (
+                                <StandardProductCard
+                                    key={idx}
+                                    products={section.products}
+                                    onProductPress={handleProductPress}
+                                />
+                            );
+                        default:
+                            return null;
+                    }
+                })
+            ) : (
+                <StandardProductCard
+                    products={advertisements}
+                    onProductPress={handleProductPress}
+                />
+            )}
+            {/* Social Clubs Gallery */}
+            <div className="home-social-clubs-section">
+                <div className="section-header">Social Clubs & Events</div>
+                <div className="social-clubs-gallery">
+                    <div className="club-card-mini" onClick={() => navigate('/social-clubs')}>
+                        <img src="https://images.unsplash.com/photo-1584263347416-85a696b4eda7?auto=format&fit=crop&w=200&q=80" alt="Event" />
+                        <div className="club-card-title">Tupperware</div>
+                    </div>
+                    <div className="club-card-mini" onClick={() => navigate('/social-clubs')}>
+                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=200&q=80" alt="Event" />
+                        <div className="club-card-title">Bake Sale</div>
+                    </div>
+                    <div className="club-card-mini" onClick={() => navigate('/social-clubs')}>
+                        <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=200&q=80" alt="Event" />
+                        <div className="club-card-title">Plant Swap</div>
+                    </div>
+                </div>
+                <button className="view-all-clubs" onClick={() => navigate('/social-clubs')}>
+                    View All Social Clubs
+                </button>
+            </div>
+        </div>
+    );
 
     return (
         <div className="home-root">
             <CategoryFilterBar
                 categories={filterOptions?.categories || []}
                 activeCategory={filters.category_id}
-                onCategoryChange={(cat) => setFilters({ ...filters, category_id: cat })}
+                onCategoryChange={(catId) => {
+                    if (!catId) {
+                        navigate('/search');
+                        return;
+                    }
+                    const cat = filterOptions.categories.find(c => c.id === catId);
+                    if (cat) {
+                        navigate(`/search/${slugify(cat.name)}`);
+                    }
+                }}
             />
             <FilterChipBar
                 onFilterPress={handleFilterPress}
@@ -266,83 +490,55 @@ const Home = () => {
                 hitsCount={allProducts.length}
             />
 
-            {/* Filter Popups */}
             <FilterPopup
                 type={activeModal}
-                isOpen={!!activeModal}
+                isOpen={!!activeModal && activeModal !== 'all'}
                 onClose={() => setActiveModal(null)}
                 onApply={handleFilterApply}
                 currentValues={getCurrentModalValues()}
                 options={getModalOptions()}
+                userLocation={mapCenter}
+                mapCenter={mapCenter}
+                userLocations={userLocations}
+                selectedLocation={selectedLocation}
+                onLocationChange={setSelectedLocation}
+            />
+
+            <CombinedFiltersModal
+                visible={activeModal === 'all'}
+                onClose={() => setActiveModal(null)}
+                filters={filters}
+                onUpdateFilters={(newFilters) => {
+                    setFilters(newFilters);
+                }}
+                filterOptions={filterOptions}
+                onOpenModal={(type) => setActiveModal(type)}
+            />
+
+            <GuestLocationModal
+                isOpen={showGuestModal}
+                onClose={() => setShowGuestModal(false)}
+                onLocationSet={handleGuestLocationSet}
             />
 
             <div className="container home-container">
-                <div className="home-content">
-                    {viewMode === 'map' ? (
-                        <div className="map-wrapper">
-                            <MapView
-                                items={allProducts}
-                                userLocations={userLocations}
-                                userLocation={mapCenter}
-                                selectedLocation={selectedLocation}
-                                onLocationChange={setSelectedLocation}
-                                center={mapCenter}
-                                zoom={mapZoom}
-                                radius={filters.radius}
-                                mapRef={mapRef}
-                            />
-                        </div>
-                    ) : (
-                        <div className="product-view">
-                            <div className="results-count">
-                                {allProducts.length} hits
+                <div className={`home-content ${viewMode === 'both' ? 'both-view' : ''}`}>
+                    {viewMode === 'map' && renderMapView()}
+                    {viewMode === 'list' && renderProductView()}
+                    {viewMode === 'both' && (
+                        <>
+                            <div className="split-view-products">
+                                {renderProductView()}
                             </div>
-
-                            {allProducts.length === 0 ? (
-                                <div className="no-hits-message">
-                                    <h3>No products found</h3>
-                                    <p>Try increasing your search radius or changing filters.</p>
-                                </div>
-                            ) : advertisements.some(s => s.type) ? (
-                                advertisements.map((section, idx) => {
-                                    switch (section.type) {
-                                        case 'section_header':
-                                            return <SectionHeader key={idx} title={section.title} />;
-                                        case 'horizontal_line':
-                                            return <hr key={idx} className="section-divider" style={{ border: 'none', borderTop: '2px solid #e0e0e0', margin: '16px 0' }} />;
-                                        case 'banner':
-                                            return <BannerAdCard key={idx} banner={section} />;
-                                        case 'showcase':
-                                            return <ShowcaseCarousel key={idx} showcase={section} onProductPress={handleProductPress} />;
-                                        case 'homemarket_group':
-                                        case 'homemarket':
-                                            return <HomeMarketCarousel key={idx} homemarketGroup={section} onProductPress={handleProductPress} />;
-                                        case 'promotions':
-                                            return <PromotionsGrid key={idx} promotions={section.products} onProductPress={handleProductPress} />;
-                                        case 'standard':
-                                            return (
-                                                <StandardProductCard
-                                                    key={idx}
-                                                    products={section.products}
-                                                    onProductPress={handleProductPress}
-                                                />
-                                            );
-                                        default:
-                                            return null;
-                                    }
-                                })
-                            ) : (
-                                <StandardProductCard
-                                    products={advertisements}
-                                    onProductPress={handleProductPress}
-                                />
-                            )}
-                        </div>
+                            <div className="split-view-map">
+                                {renderMapView()}
+                            </div>
+                        </>
                     )}
                 </div>
 
                 <div className="bottom-controls">
-                    <div className="distance-slider-container">
+                    <div id="tour-distance-slider" className="distance-slider-container">
                         <input
                             type="range"
                             min="0"
@@ -353,15 +549,20 @@ const Home = () => {
                             className="distance-slider"
                         />
                         <div className="slider-label">
-                            <span>{filters.radius} km</span>
-                            <button className="product-view-link" onClick={() => setViewMode(viewMode === 'map' ? 'list' : 'map')}>
-                                {viewMode === 'map' ? 'Product view' : 'Map view'}
-                            </button>
+                            <span>{filters.radius >= 100 ? 'Unlimited' : `${filters.radius} km`}</span>
                         </div>
                     </div>
                     <ViewToggle viewMode={viewMode} onToggle={setViewMode} />
                 </div>
             </div>
+            {showTour && (tourPhase === 2 || (tourPhase === 1 && showGuestModal)) && (
+                <OnboardingTour 
+                    onComplete={handleTourFinish}
+                    onSkip={handleTourFinish}
+                    isAuthenticated={isAuthenticated}
+                    phase={tourPhase}
+                />
+            )}
         </div>
     );
 };

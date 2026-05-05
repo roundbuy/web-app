@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect, useContext } from 'react';
 import api from '../services/api';
+import authService from '../services/authService';
 
 const AuthContext = createContext();
 
@@ -78,11 +79,26 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    const setAuthData = (data) => {
+        const { access_token, refresh_token, user } = data;
+        
+        localStorage.setItem('token', access_token);
+        localStorage.setItem('refresh_token', refresh_token);
+        localStorage.setItem('user', JSON.stringify(user));
+
+        setToken(access_token);
+        setUser(user);
+    };
+
     const logout = () => {
         localStorage.removeItem('token');
         localStorage.removeItem('user');
         setToken(null);
         setUser(null);
+    };
+
+    const verifyEmail = async (email, token) => {
+        return await authService.verifyEmail(email, token);
     };
 
     const value = {
@@ -91,6 +107,8 @@ export const AuthProvider = ({ children }) => {
         loading,
         login,
         register,
+        verifyEmail,
+        setAuthData,
         logout,
         isAuthenticated: !!user
     };
