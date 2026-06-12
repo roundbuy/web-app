@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { 
     User as UserIcon, Shield, Lock, CreditCard, Wallet as WalletIcon, HelpCircle, Globe, 
     Bell, Flag, FileText, LogOut, Camera, ChevronRight, Megaphone, Tag, Mail, 
-    MessageSquare, Calendar, Eye, MapPin, MessageCircle, Heart, Gift, Info, Star, Share2, Users, ShieldCheck, TrendingUp
+    MessageSquare, Calendar, Eye, MapPin, MessageCircle, Heart, Gift, Info, Star, Share2, Users, ShieldCheck, TrendingUp, Landmark, Truck
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTranslation } from '../../context/TranslationContext';
@@ -24,7 +24,7 @@ const UnifiedSidebar = ({ currentTabId, customContent }) => {
     useEffect(() => {
         if (location.pathname.startsWith('/account')) {
             setActiveCategory('account');
-        } else if (location.pathname.startsWith('/settings')) {
+        } else if (location.pathname.startsWith('/settings') || location.pathname === '/postage') {
             setActiveCategory('settings');
         }
     }, [location.pathname]);
@@ -43,7 +43,20 @@ const UnifiedSidebar = ({ currentTabId, customContent }) => {
         { id: 'privacy', title: t('account.privacy', 'Privacy & Account'), icon: Shield, path: '/account/privacy' },
         { id: 'security', title: t('account.login_security', 'Login & security'), icon: Lock, path: '/account/security' },
         { id: 'billing', title: t('account.billing', 'Billing & payments'), icon: CreditCard, path: '/account/billing' },
-        { id: 'kyc', title: 'KYC Verification', icon: ShieldCheck, path: '/account/kyc' },
+        { 
+            id: 'kyc', 
+            title: 'KYC Verification', 
+            icon: ShieldCheck, 
+            path: '/account/kyc',
+            locked: false
+        },
+        { 
+            id: 'kyb', 
+            title: 'KYB Verification', 
+            icon: Landmark, 
+            path: '/account/kyb',
+            locked: false
+        },
         { id: 'wallet', title: t('account.wallet', 'My Wallet'), icon: WalletIcon, path: '/account/wallet' },
         { id: 'support', title: t('account.support', 'Customer support'), icon: HelpCircle, path: '/account/support' },
         { id: 'country', title: t('account.country_settings', 'Country settings'), icon: Globe, path: '/account/country' },
@@ -61,6 +74,7 @@ const UnifiedSidebar = ({ currentTabId, customContent }) => {
         { id: 'pick-ups', title: 'Pick Ups', icon: Calendar, path: '/settings/pick-ups' },
         { id: 'visibility-boosts', title: 'Visibility Boosts', icon: Eye, path: '/settings/visibility-boosts' },
         { id: 'locations', title: 'My locations', icon: MapPin, path: '/settings/locations' },
+        { id: 'postage', title: 'Postage & Shipping', icon: Truck, path: '/postage' },
         { id: 'memberships', title: 'Membership', icon: CreditCard, path: '/settings/memberships' },
         { id: 'resolutions', title: 'My Resolutions', icon: HelpCircle, path: '/settings/resolutions' },
         { id: 'feedbacks', title: t('account.feedbacks', 'Feedbacks'), icon: MessageCircle, path: '/settings/feedbacks' },
@@ -170,18 +184,23 @@ const UnifiedSidebar = ({ currentTabId, customContent }) => {
                         return (
                             <button
                                 key={item.id}
-                                className={`sidebar-menu-item ${isActive ? 'active' : ''}`}
-                                onClick={() => navigate(item.path)}
+                                className={`sidebar-menu-item ${isActive ? 'active' : ''} ${item.locked ? 'locked' : ''}`}
+                                onClick={() => !item.locked && navigate(item.path)}
+                                title={item.locked ? 'Reach $1000 in sales to unlock' : ''}
                             >
                                 <div className="sidebar-item-left">
-                                    <Icon size={20} className="icon-normal" />
+                                    <Icon size={20} className={item.locked ? 'icon-locked' : 'icon-normal'} />
                                     <span className="sidebar-item-title">{item.title}</span>
                                 </div>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                                     {item.badge > 0 && (
                                         <span className="sidebar-badge">{item.badge}</span>
                                     )}
-                                    <ChevronRight size={16} color="#9ca3af" />
+                                    {item.locked ? (
+                                        <Lock size={14} color="#9ca3af" />
+                                    ) : (
+                                        <ChevronRight size={16} color="#9ca3af" />
+                                    )}
                                 </div>
                             </button>
                         );

@@ -65,6 +65,51 @@ export const AuthProvider = ({ children }) => {
         }
     };
 
+    const googleLogin = async (idToken, email) => {
+        try {
+            const response = await api.post('/auth/google-login', { id_token: idToken, email });
+            const { access_token, refresh_token, user } = response.data.data;
+
+            localStorage.setItem('token', access_token);
+            localStorage.setItem('refresh_token', refresh_token);
+            localStorage.setItem('user', JSON.stringify(user));
+
+            setToken(access_token);
+            setUser(user);
+            return { success: true };
+        } catch (error) {
+            console.error("Google login failed", error);
+            return {
+                success: false,
+                message: error.response?.data?.message || 'Google login failed'
+            };
+        }
+    };
+
+    const appleLogin = async (idToken, userData) => {
+        try {
+            const response = await api.post('/auth/apple-login', { 
+                id_token: idToken,
+                user: userData 
+            });
+            const { access_token, refresh_token, user } = response.data.data;
+
+            localStorage.setItem('token', access_token);
+            localStorage.setItem('refresh_token', refresh_token);
+            localStorage.setItem('user', JSON.stringify(user));
+
+            setToken(access_token);
+            setUser(user);
+            return { success: true };
+        } catch (error) {
+            console.error("Apple login failed", error);
+            return {
+                success: false,
+                message: error.response?.data?.message || 'Apple login failed'
+            };
+        }
+    };
+
     const register = async (userData) => {
         try {
             const response = await api.post('/auth/register', userData);
@@ -106,6 +151,8 @@ export const AuthProvider = ({ children }) => {
         token,
         loading,
         login,
+        googleLogin,
+        appleLogin,
         register,
         verifyEmail,
         setAuthData,

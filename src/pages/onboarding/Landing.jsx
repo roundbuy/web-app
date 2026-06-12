@@ -6,12 +6,46 @@ import {
     Zap, Target, Clock, Star, Users, Leaf
 } from 'lucide-react';
 import Footer from '../../components/layout/Footer';
+import SEOSchema from '../../components/common/SEOSchema';
+import { useAuth } from '../../context/AuthContext';
+import { GoogleLogin } from '@react-oauth/google';
+import AppleLogin from 'react-apple-signin-auth';
+import '../../components/common/SocialButtons.css';
 import './Landing.css';
 
 const Landing = () => {
     const navigate = useNavigate();
+    const { googleLogin, appleLogin, isAuthenticated } = useAuth();
     const [activePortfolioTab, setActivePortfolioTab] = useState('Men');
     const [activeProcessTab, setActiveProcessTab] = useState('Seller');
+
+    // Dev Simulator state
+    const [showDevSim, setShowDevSim] = useState(false);
+    const [devSimProvider, setDevSimProvider] = useState(''); // 'google' or 'apple'
+    const [devSimEmail, setDevSimEmail] = useState('');
+    const [devSimName, setDevSimName] = useState('');
+
+    const handleGoogleSuccess = async (credentialResponse) => {
+        const result = await googleLogin(credentialResponse.credential);
+        if (result.success) {
+            navigate('/search');
+        } else {
+            alert(result.message || 'Google login failed');
+        }
+    };
+
+    const handleAppleSuccess = async (response) => {
+        if (response.error) {
+            alert(response.error);
+            return;
+        }
+        const result = await appleLogin(response.authorization.id_token, response.user);
+        if (result.success) {
+            navigate('/search');
+        } else {
+            alert(result.message || 'Apple login failed');
+        }
+    };
 
     const portfolioData = {
         'Women': [
@@ -50,6 +84,7 @@ const Landing = () => {
 
     return (
         <div className="landing-root">
+            <SEOSchema type="Organization" />
             {/* 1. HERO SECTION */}
             <section className="section-hero">
                 <div className="hero-bg-overlay"></div>
@@ -68,12 +103,66 @@ const Landing = () => {
                             <p className="hero-subtitle">Sign up now and join the marketplace for everything from clothes to home, and anything really</p>
 
                             <div className="auth-options">
-                                <button className="auth-btn btn-instagram"><Instagram size={20} /> Sign up with Instagram</button>
-                                <button className="auth-btn btn-apple"><Apple size={20} /> Sign up with Apple</button>
-                                <button className="auth-btn btn-google">
-                                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google" />
-                                    Sign up with Google
-                                </button>
+                                <button className="auth-btn btn-instagram" onClick={() => navigate('/register')}><Instagram size={20} /> Sign up with Instagram</button>
+                                
+                                <AppleLogin
+                                    authOptions={{
+                                        clientId: import.meta.env.VITE_APPLE_CLIENT_ID || 'com.buyaround.roundbuy.web',
+                                        redirectURI: import.meta.env.VITE_APPLE_REDIRECT_URI || window.location.origin,
+                                        scope: "name email",
+                                        responseMode: "fragment",
+                                        usePopup: true
+                                    }}
+                                    callback={handleAppleSuccess}
+                                    render={(props) => (
+                                        <button
+                                            type="button"
+                                            className="auth-btn btn-apple"
+                                            onClick={(e) => {
+                                                if (window.location.hostname === 'localhost') {
+                                                    e.preventDefault();
+                                                    setDevSimProvider('apple');
+                                                    setDevSimEmail('test-apple@example.com');
+                                                    setDevSimName('Apple Mock User');
+                                                    setShowDevSim(true);
+                                                } else {
+                                                    props.onClick(e);
+                                                }
+                                            }}
+                                        >
+                                            <Apple size={20} /> Sign up with Apple
+                                        </button>
+                                    )}
+                                />
+
+                                {window.location.hostname === 'localhost' ? (
+                                    <button
+                                        type="button"
+                                        className="auth-btn btn-google"
+                                        onClick={() => {
+                                            setDevSimProvider('google');
+                                            setDevSimEmail('test-google@example.com');
+                                            setDevSimName('Google Mock User');
+                                            setShowDevSim(true);
+                                        }}
+                                    >
+                                        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google" />
+                                        Sign up with Google
+                                    </button>
+                                ) : (
+                                    <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>
+                                        <GoogleLogin
+                                            onSuccess={handleGoogleSuccess}
+                                            onError={() => alert('Google login failed')}
+                                            useOneTap
+                                            shape="circle"
+                                            theme="filled_blue"
+                                            text="signup_with"
+                                            width="368px"
+                                        />
+                                    </div>
+                                )}
+                                
                                 <button className="auth-btn btn-signup-free" onClick={() => navigate('/register')}>SIGN UP FOR FREE</button>
                             </div>
 
@@ -456,6 +545,96 @@ const Landing = () => {
                 </div>
             </section>
             <Footer />
+
+            {/* Dev Simulator Modal */}
+            {showDevSim && (
+                <div className="dev-sim-overlay">
+                    <div className="dev-sim-modal">
+                        <div className="dev-sim-header">
+                            <h3 className="dev-sim-title">
+                                <span>OAuth Dev Simulator</span>
+                                <span className="dev-sim-badge">Localhost</span>
+                            </h3>
+                            <button className="dev-sim-close" onClick={() => setShowDevSim(false)}>×</button>
+                        </div>
+                        
+                        <div className="dev-sim-section">
+                            <span className="dev-sim-section-label">Quick select mock account</span>
+                            <div className="dev-sim-quick-list">
+                                <button 
+                                    type="button" 
+                                    className="dev-sim-quick-btn"
+                                    onClick={() => {
+                                        setDevSimEmail(`${devSimProvider}-developer@roundbuy.com`);
+                                        setDevSimName(`Mock ${devSimProvider.charAt(0).toUpperCase() + devSimProvider.slice(1)} Dev`);
+                                    }}
+                                >
+                                    {devSimProvider}-developer@roundbuy.com
+                                </button>
+                                <button 
+                                    type="button" 
+                                    className="dev-sim-quick-btn"
+                                    onClick={() => {
+                                        setDevSimEmail(`test-${devSimProvider}-user@example.com`);
+                                        setDevSimName(`Test ${devSimProvider.charAt(0).toUpperCase() + devSimProvider.slice(1)} User`);
+                                    }}
+                                >
+                                    test-{devSimProvider}-user@example.com
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="dev-sim-section">
+                            <span className="dev-sim-section-label">Or enter custom credentials</span>
+                            <div className="dev-sim-input-group">
+                                <input 
+                                    type="email" 
+                                    placeholder="Email Address" 
+                                    className="dev-sim-input"
+                                    value={devSimEmail}
+                                    onChange={(e) => setDevSimEmail(e.target.value)}
+                                />
+                                <input 
+                                    type="text" 
+                                    placeholder="Full Name" 
+                                    className="dev-sim-input"
+                                    value={devSimName}
+                                    onChange={(e) => setDevSimName(e.target.value)}
+                                />
+                            </div>
+                        </div>
+
+                        <button 
+                            type="button" 
+                            className="dev-sim-submit"
+                            onClick={async () => {
+                                setShowDevSim(false);
+                                try {
+                                    let result;
+                                    if (devSimProvider === 'google') {
+                                        result = await googleLogin(`mock-google-token-${Date.now()}`, devSimEmail);
+                                    } else if (devSimProvider === 'apple') {
+                                        result = await appleLogin(`mock-apple-token-${Date.now()}`, { 
+                                            email: devSimEmail, 
+                                            name: { firstName: devSimName.split(' ')[0] || 'Mock', lastName: devSimName.split(' ')[1] || 'User' } 
+                                        });
+                                    }
+                                    
+                                    if (result && result.success) {
+                                        navigate('/search');
+                                    } else {
+                                        alert(result?.message || `${devSimProvider} login failed.`);
+                                    }
+                                } catch (err) {
+                                    alert(err.message || 'Developer login error.');
+                                }
+                            }}
+                        >
+                            Confirm Mock {devSimProvider.charAt(0).toUpperCase() + devSimProvider.slice(1)} Login
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 };

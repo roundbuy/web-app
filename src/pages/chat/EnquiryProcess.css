@@ -76,9 +76,17 @@
 
 .ad-offer-controls {
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: flex-start;
+    gap: 10px;
     margin-top: auto;
+    flex-wrap: wrap;
+}
+
+/* Wrapper that stacks the input + tooltips vertically */
+.ad-offer-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
 .ad-offer-input-wrapper {
@@ -103,25 +111,139 @@
     font-size: 16px;
     width: 100%;
     color: #000;
+    background: transparent;
 }
 
+/* Red border on the input wrapper when there's a validation error */
+.ad-offer-input-wrapper.input-error {
+    border-color: #e53e3e;
+    background: #fff5f5;
+}
+
+/* Green border when offer is valid */
+.ad-offer-input-wrapper.input-valid {
+    border-color: hsl(142 70% 45%);
+    background: hsl(142 70% 98%);
+}
+
+/* Live price range bar */
+.offer-price-range-bar {
+    margin-bottom: 8px;
+    width: 100%;
+}
+
+.offer-range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.offer-range-min { color: #e53e3e; font-weight: 600; }
+.offer-range-asking { color: hsl(142 70% 35%); font-weight: 600; }
+
+.offer-range-track {
+    position: relative;
+    height: 6px;
+    background: #f0f0f0;
+    border-radius: 99px;
+    overflow: visible;
+}
+
+.offer-range-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.15s ease, background-color 0.15s ease;
+    min-width: 0;
+}
+
+.offer-range-min-marker {
+    position: absolute;
+    top: -3px;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 12px;
+    background: #e53e3e;
+    border-radius: 2px;
+}
+.offer-range-min-marker::after {
+    content: '60%';
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    color: #e53e3e;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+
+/* Amber tooltip shown below input when offer is below minimum */
+.offer-tooltip-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    background: #fffbeb;
+    border: 1px solid #f6c90e;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: #7b5e07;
+    line-height: 1.4;
+    max-width: 260px;
+    animation: slideDown 0.18s ease;
+}
+
+.offer-tooltip-error svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #d97706;
+}
+
+/* Green success toast shown below input after offer sent */
+.offer-tooltip-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    background: #f0fff4;
+    border: 1px solid #68d391;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+    color: #276749;
+    line-height: 1.4;
+    max-width: 260px;
+    animation: slideDown 0.18s ease;
+}
+
+.offer-tooltip-success svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #38a169;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
 .ad-make-offer-btn {
-    background: #f5f5f5;
+    background: #f0f0f0;
     border: none;
     padding: 10px 20px;
     border-radius: 20px;
     font-weight: 600;
     cursor: pointer;
     color: #000;
+    white-space: nowrap;
+    align-self: flex-start;
+    transition: background 0.15s ease, opacity 0.15s ease;
 }
-
-.offer-error-notice {
-    color: #d00;
-    font-size: 12px;
-    margin-top: 4px;
-    font-weight: 500;
-    max-width: 250px;
-}
+.ad-make-offer-btn:hover:not(:disabled) { background: #e0e0e0; }
+.ad-make-offer-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
 .ad-buy-btn {
     background: #001C64;

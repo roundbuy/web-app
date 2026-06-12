@@ -163,6 +163,31 @@
 .distance-info {
     font-size: 14px;
     color: #666;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.directions-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #001C64;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+}
+
+.directions-btn:hover {
+    background: #002b8f;
+    transform: translateY(-1px);
+    color: #fff;
 }
 
 .description-block {
@@ -687,4 +712,272 @@
 
 .info-modal-got-it:hover {
     background: #002b8f;
+}
+
+.sold-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.sold-overlay span {
+    background: #dc2626;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 12px 24px;
+    border-radius: 8px;
+    letter-spacing: 2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.sold-badge-title {
+    background: #dc2626;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 12px;
+    vertical-align: middle;
+    display: inline-block;
+}
+
+/* ── Inline Map Directions Panel ── */
+.inline-directions-panel {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 32px;
+    font-family: 'Outfit', sans-serif;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    animation: slideDownDirections 0.3s ease-out;
+}
+
+@keyframes slideDownDirections {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.directions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.directions-header h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+    color: #001C64;
+}
+
+.directions-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.travel-mode-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1.5px solid #e2e8f0;
+    background: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+    color: #4a5568;
+}
+
+.travel-mode-btn:hover {
+    background: #f7fafc;
+    border-color: #cbd5e1;
+}
+
+.travel-mode-btn.active {
+    background: #001C64;
+    color: #ffffff;
+    border-color: #001C64;
+}
+
+.directions-close-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: none;
+    background: #f1f5f9;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+    color: #475569;
+}
+
+.directions-close-btn:hover {
+    background: #e2e8f0;
+    color: #000000;
+}
+
+.directions-content {
+    display: flex;
+    gap: 24px;
+    height: 400px;
+}
+
+.directions-map-wrapper {
+    flex: 1.2;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.map-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.directions-steps-wrapper {
+    flex: 0.8;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    overflow: hidden;
+}
+
+.route-summary {
+    padding: 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #334155;
+}
+
+.steps-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.step-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1e293b;
+    align-items: flex-start;
+}
+
+.step-number {
+    background: #001C64;
+    color: #ffffff;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.step-text {
+    flex: 1;
+}
+
+.step-text b {
+    font-weight: 700;
+}
+
+.step-distance {
+    font-weight: 700;
+    color: #64748b;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.directions-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #64748b;
+    font-size: 13px;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Scrollbar styling for steps */
+.steps-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.steps-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.steps-list::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.steps-list::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Responsive columns for Map directions */
+@media (max-width: 1024px) {
+    .directions-content {
+        flex-direction: column;
+        height: auto;
+        gap: 16px;
+    }
+    
+    .directions-map-wrapper {
+        height: 300px;
+        flex: none;
+    }
+    
+    .directions-steps-wrapper {
+        height: 300px;
+        flex: none;
+    }
 }

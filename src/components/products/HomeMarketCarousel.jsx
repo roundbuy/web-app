@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './HomeMarketCarousel.css';
 import ProductCard from './ProductCard';
 
-const HomeMarketCarousel = ({ homemarketGroup, onProductPress }) => {
+const HomeMarketCarousel = ({ homemarketGroup, onProductPress, hoveredProductId, cardRefs, onProductHover, onProductHoverEnd }) => {
     const scrollRef = useRef(null);
 
     if (!homemarketGroup || !homemarketGroup.users || homemarketGroup.users.length === 0) {
@@ -42,7 +42,11 @@ const HomeMarketCarousel = ({ homemarketGroup, onProductPress }) => {
                                 key={`${user.seller_id}-${product.id || productIndex}`} 
                                 product={{...product, seller_name: user.seller_name}} 
                                 showSellerName={true}
-                                onPress={() => onProductPress && onProductPress(product, userIndex, productIndex, user.tier)} 
+                                onPress={() => onProductPress && onProductPress(product, userIndex, productIndex, user.tier)}
+                                hoveredProductId={hoveredProductId}
+                                cardRefs={cardRefs}
+                                onProductHover={onProductHover}
+                                onProductHoverEnd={onProductHoverEnd}
                             />
                         ))
                     )}

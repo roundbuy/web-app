@@ -153,6 +153,20 @@
     color: #dc2626;
 }
 
+.icon-locked {
+    color: #9ca3af;
+}
+
+.sidebar-menu-item.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: blur(0.3px);
+}
+
+.sidebar-menu-item.locked:hover {
+    background-color: transparent;
+}
+
 .sidebar-item-title {
     font-size: 14px;
     font-weight: 500;

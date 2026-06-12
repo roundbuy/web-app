@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation, useParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import MapView from '../../components/map/MapView';
@@ -14,24 +14,45 @@ import ShowcaseCarousel from '../../components/products/ShowcaseCarousel';
 import HomeMarketCarousel from '../../components/products/HomeMarketCarousel';
 import BannerAdCard from '../../components/products/BannerAdCard';
 import SectionHeader from '../../components/products/SectionHeader';
-import advertisementService from '../../services/advertisementService';
+import * as advertisementService from '../../services/advertisementService';
+import eventService from '../../services/eventService';
+import api from '../../services/api';
 import OnboardingTour from '../../components/onboarding/OnboardingTour';
+import SEOSchema from '../../components/common/SEOSchema';
+import Navbar from '../../components/layout/Navbar';
 import './Home.css';
 
 const Home = () => {
     const { isAuthenticated, user } = useAuth();
     const navigate = useNavigate();
+    
+    // Trending landing state
+    const [trendingGalleries, setTrendingGalleries] = useState([]);
+    const [trendingFeed, setTrendingFeed] = useState([]);
+    const [activePopularTab, setActivePopularTab] = useState('all');
+    const [trendingLoading, setTrendingLoading] = useState(false);
     const location = useLocation();
     const mapRef = useRef(null);
-
     // View mode state
-    const [viewMode, setViewMode] = useState('both'); // Default to 'both' per new task request
+    const [viewMode, setViewMode] = useState('both'); 
+    
+    // Hover sync state & callbacks
+    const cardRefs = useRef({});
+    const [hoveredProductId, setHoveredProductId] = useState(null);
+
+    const handleMarkerHover = useCallback((id) => {
+        setHoveredProductId(id);
+        if (id && cardRefs.current[id]) {
+            cardRefs.current[id].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }, []);
 
     // Data state
     const [advertisements, setAdvertisements] = useState([]);
     const [filterOptions, setFilterOptions] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [homeEvents, setHomeEvents] = useState([]);
 
     // Location state
     const [userLocations, setUserLocations] = useState([]);
@@ -233,6 +254,45 @@ const Home = () => {
         }
     };
 
+    const fetchHomeEvents = async () => {
+        try {
+            const res = await eventService.getAllEvents('upcoming');
+            if (res.success && res.data.events) {
+                setHomeEvents(res.data.events.slice(0, 3));
+            }
+        } catch (e) {
+            console.error('Error fetching home events:', e);
+        }
+    };
+
+    const fetchTrendingData = async () => {
+        try {
+            setTrendingLoading(true);
+            const galleriesRes = await api.get('/trending/galleries');
+            if (galleriesRes.data?.success) {
+                setTrendingGalleries(galleriesRes.data.data.galleries || []);
+            }
+            
+            let fetchType = activePopularTab;
+            if (activePopularTab === 'all') {
+                fetchType = 'general';
+            }
+            
+            const feedRes = await api.get(`/trending/feed?type=${fetchType}&limit=6`);
+            if (feedRes.data?.success) {
+                setTrendingFeed(feedRes.data.data.items || []);
+            }
+        } catch (e) {
+            console.error('Error fetching trending homepage data:', e);
+        } finally {
+            setTrendingLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchTrendingData();
+    }, [activePopularTab]);
+
     useEffect(() => {
         const queryParams = new URLSearchParams(location.search);
         const q = queryParams.get('q');
@@ -256,6 +316,7 @@ const Home = () => {
                 setShowGuestModal(true);
             }
         }
+        fetchHomeEvents();
     }, [isAuthenticated]);
 
     useEffect(() => {
@@ -343,33 +404,65 @@ const Home = () => {
     };
 
     // Extract all products from sections for the map (deduped by id)
+
     const getAllProducts = () => {
         const seen = new Set();
         const products = [];
-        advertisements.forEach(section => {
-            // Sections with a direct products array (promotions, standard, HomeMarket, etc.)
-            if (Array.isArray(section.products)) {
-                section.products.forEach(p => {
-                    if (p && p.id && !seen.has(p.id)) {
-                        seen.add(p.id);
-                        products.push(p);
-                    }
-                });
-            }
-            // Showcase sections nest products under users
-            else if (Array.isArray(section.users)) {
-                section.users.forEach(u => {
-                    (u.products || []).forEach(p => {
+        
+        if (!Array.isArray(advertisements)) return products;
+
+        advertisements.forEach(item => {
+            if (!item) return;
+
+            // Handle Case A: It's a section object (assembled feed)
+            if (item.type) {
+                // Nested products array (promotions, standard, homemarket, etc.)
+                if (Array.isArray(item.products)) {
+                    item.products.forEach(p => {
                         if (p && p.id && !seen.has(p.id)) {
                             seen.add(p.id);
                             products.push(p);
                         }
                     });
-                });
+                }
+                // Nested users array (showcase)
+                else if (Array.isArray(item.users)) {
+                    item.users.forEach(u => {
+                        (u.products || []).forEach(p => {
+                            if (p && p.id && !seen.has(p.id)) {
+                                seen.add(p.id);
+                                products.push(p);
+                            }
+                        });
+                    });
+                }
+            } 
+            // Handle Case B: It's a plain product object (direct search results)
+            else if (item.id) {
+                if (!seen.has(item.id)) {
+                    seen.add(item.id);
+                    products.push(item);
+                }
             }
-            // Skip non-product sections (horizontal_line, section_header, etc.)
         });
-        return products;
+
+        // Map Listing Deduplication (seller_id + title combo, keeping closest distance)
+        const dedupedByLocation = {};
+        products.forEach(p => {
+            const key = `${p.user_id}_${p.title}`;
+            const existing = dedupedByLocation[key];
+            if (!existing) {
+                dedupedByLocation[key] = p;
+            } else {
+                const existingDist = existing.distance !== undefined && existing.distance !== null ? parseFloat(existing.distance) : Infinity;
+                const currentDist = p.distance !== undefined && p.distance !== null ? parseFloat(p.distance) : Infinity;
+                if (currentDist < existingDist) {
+                    dedupedByLocation[key] = p;
+                }
+            }
+        });
+
+        return Object.values(dedupedByLocation);
     };
 
     const allProducts = getAllProducts();
@@ -387,6 +480,9 @@ const Home = () => {
                 radius={filters.radius}
                 mapRef={mapRef}
                 onProductPress={handleProductPress}
+                hoveredProductId={hoveredProductId}
+                onMarkerHover={handleMarkerHover}
+                onMarkerHoverEnd={() => setHoveredProductId(null)}
                 onGuestLocationClick={() => {
                     if (!isAuthenticated) setShowGuestModal(true);
                 }}
@@ -394,8 +490,103 @@ const Home = () => {
         </div>
     );
 
+    const renderPopularSection = () => {
+        return (
+            <div className="popular-section-container">
+                <div className="popular-header">
+                    <h2>POPULAR ON ROUNDBUY</h2>
+                </div>
+                
+                {/* Poshmark Style Sliding Tabs */}
+                <div className="popular-tabs">
+                    <button 
+                        className={`popular-tab-btn ${activePopularTab === 'all' ? 'active' : ''}`}
+                        onClick={() => setActivePopularTab('all')}
+                    >
+                        General
+                    </button>
+                    <button 
+                        className={`popular-tab-btn ${activePopularTab === 'women' ? 'active' : ''}`}
+                        onClick={() => setActivePopularTab('women')}
+                    >
+                        Women
+                    </button>
+                    <button 
+                        className={`popular-tab-btn ${activePopularTab === 'men' ? 'active' : ''}`}
+                        onClick={() => setActivePopularTab('men')}
+                    >
+                        Men
+                    </button>
+                    <button 
+                        className={`popular-tab-btn ${activePopularTab === 'children' ? 'active' : ''}`}
+                        onClick={() => setActivePopularTab('children')}
+                    >
+                        Children
+                    </button>
+                </div>
+
+                {/* Curated Collections Slider */}
+                <div className="popular-subtitle">TOP SELLING COLLECTIONS THIS WEEK</div>
+                <div className="popular-collections-wrapper">
+                    <div className="popular-collections-slider">
+                        {trendingGalleries.map(g => (
+                            <div 
+                                key={g.id} 
+                                className="popular-collection-card"
+                                onClick={() => navigate(`/trending/gallery/${g.id}`)}
+                            >
+                                <img src={g.hero_image_url || 'https://placehold.co/600x800'} alt={g.name} />
+                                <div className="collection-card-overlay">
+                                    <h3>{g.name}</h3>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Algorithmic Trending Feed Grid */}
+                <div className="popular-subtitle">TRENDING RIGHT NOW</div>
+                <div className="popular-feed-grid">
+                    {trendingLoading ? (
+                        <div className="popular-grid-placeholder">Loading trending items...</div>
+                    ) : trendingFeed.length > 0 ? (
+                        trendingFeed.map(item => (
+                            <div 
+                                key={item.id} 
+                                className="popular-feed-card"
+                                onClick={() => navigate(`/product/${item.id}`)}
+                            >
+                                <div className="feed-card-image">
+                                    <img src={item.images?.[0] || 'https://placehold.co/400'} alt={item.title} />
+                                    {item.trending_score && (
+                                        <div className="trending-score-badge">
+                                            🔥 {item.trending_score}
+                                        </div>
+                                    )}
+                                </div>
+                                <div className="feed-card-info">
+                                    <h4>{item.title}</h4>
+                                    <p className="feed-card-price">${parseFloat(item.price).toFixed(2)}</p>
+                                </div>
+                            </div>
+                        ))
+                    ) : (
+                        <div className="popular-grid-placeholder">No trending items found in this section.</div>
+                    )}
+                </div>
+                
+                <div className="popular-view-all-container">
+                    <button className="popular-view-all-btn" onClick={() => navigate('/trending')}>
+                        Explore All Curated Galleries & Feeds
+                    </button>
+                </div>
+            </div>
+        );
+    };
+
     const renderProductView = () => (
         <div className={`product-view ${viewMode === 'both' ? 'split-products' : ''}`}>
+            {renderPopularSection()}
             {!isAuthenticated && (
                 <div id="tour-location-setup" className="guest-location-header" onClick={() => setShowGuestModal(true)}>
                     <div className="guest-loc-indicator">
@@ -416,22 +607,30 @@ const Home = () => {
                 </div>
             ) : advertisements.some(s => s.type) ? (
                 advertisements.map((section, idx) => {
+                    const hoverProps = {
+                        hoveredProductId,
+                        cardRefs,
+                        onProductHover: (id) => setHoveredProductId(id),
+                        onProductHoverEnd: () => setHoveredProductId(null),
+                    };
                     switch (section.type) {
                         case 'banner':
                             return <BannerAdCard key={idx} banner={section} />;
                         case 'showcase':
-                            return <ShowcaseCarousel key={idx} showcase={section} onProductPress={handleProductPress} />;
+                        case 'trending':
+                            return <ShowcaseCarousel key={idx} showcase={section} onProductPress={handleProductPress} {...hoverProps} />;
                         case 'homemarket_group':
                         case 'homemarket':
-                            return <HomeMarketCarousel key={idx} homemarketGroup={section} onProductPress={handleProductPress} />;
+                            return <HomeMarketCarousel key={idx} homemarketGroup={section} onProductPress={handleProductPress} {...hoverProps} />;
                         case 'promotions':
-                            return <PromotionsGrid key={idx} promotions={section.products} onProductPress={handleProductPress} />;
+                            return <PromotionsGrid key={idx} promotions={section.products} onProductPress={handleProductPress} {...hoverProps} />;
                         case 'standard':
                             return (
                                 <StandardProductCard
                                     key={idx}
                                     products={section.products}
                                     onProductPress={handleProductPress}
+                                    {...hoverProps}
                                 />
                             );
                         default:
@@ -442,34 +641,35 @@ const Home = () => {
                 <StandardProductCard
                     products={advertisements}
                     onProductPress={handleProductPress}
+                    hoveredProductId={hoveredProductId}
+                    cardRefs={cardRefs}
+                    onProductHover={(id) => setHoveredProductId(id)}
+                    onProductHoverEnd={() => setHoveredProductId(null)}
                 />
             )}
             {/* Social Clubs Gallery */}
-            <div className="home-social-clubs-section">
-                <div className="section-header">Social Clubs & Events</div>
-                <div className="social-clubs-gallery">
-                    <div className="club-card-mini" onClick={() => navigate('/social-clubs')}>
-                        <img src="https://images.unsplash.com/photo-1584263347416-85a696b4eda7?auto=format&fit=crop&w=200&q=80" alt="Event" />
-                        <div className="club-card-title">Tupperware</div>
+            {homeEvents.length > 0 && (
+                <div className="home-social-clubs-section">
+                    <div className="section-header">Social Clubs & Events</div>
+                    <div className="social-clubs-gallery">
+                        {homeEvents.map(event => (
+                            <div key={event.id} className="club-card-mini" onClick={() => navigate('/social-clubs')}>
+                                <img src={event.thumbnail_url || 'https://images.unsplash.com/photo-1584263347416-85a696b4eda7?auto=format&fit=crop&w=200&q=80'} alt={event.title} />
+                                <div className="club-card-title">{event.title}</div>
+                            </div>
+                        ))}
                     </div>
-                    <div className="club-card-mini" onClick={() => navigate('/social-clubs')}>
-                        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=200&q=80" alt="Event" />
-                        <div className="club-card-title">Bake Sale</div>
-                    </div>
-                    <div className="club-card-mini" onClick={() => navigate('/social-clubs')}>
-                        <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=200&q=80" alt="Event" />
-                        <div className="club-card-title">Plant Swap</div>
-                    </div>
+                    <button className="view-all-clubs" onClick={() => navigate('/social-clubs')}>
+                        View All Social Clubs
+                    </button>
                 </div>
-                <button className="view-all-clubs" onClick={() => navigate('/social-clubs')}>
-                    View All Social Clubs
-                </button>
-            </div>
+            )}
         </div>
     );
 
     return (
         <div className="home-root">
+            <SEOSchema type="Organization" />
             <CategoryFilterBar
                 categories={filterOptions?.categories || []}
                 activeCategory={filters.category_id}

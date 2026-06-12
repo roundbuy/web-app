@@ -1,81 +1,161 @@
-.bp-container {
-    max-width: 600px;
+/* ==========================================================================
+   Billing & Payments Premium Style System
+   ========================================================================== */
+
+/* Outer Layout Wrappers & Adaptability */
+.bp-outer-wrap {
+    width: 100%;
+    min-height: calc(100vh - 120px);
+    padding: 40px 16px;
+    display: flex;
+    justify-content: center;
+    background-color: #f8fafc;
+    box-sizing: border-box;
 }
 
+.bp-container {
+    width: 100%;
+    max-width: 90vw;
+    box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+    .bp-container {
+        max-width: 720px;
+    }
+}
+
+/* Standalone Checkout Page Card Layout */
+.bp-section-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02), 
+                0 8px 10px -6px rgba(0, 0, 0, 0.02);
+    box-sizing: border-box;
+}
+
+/* CSS Selector Overrides: Automatically adjust when nested inside User Settings page */
+.settings-content-body .bp-outer-wrap {
+    background-color: transparent;
+    min-height: auto;
+    padding: 0;
+    display: block;
+}
+
+.settings-content-body .bp-section-card {
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
+}
+
+/* Header Elements */
 .bp-header-flex {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
+    gap: 16px;
+}
+
+.bp-header-flex.align-center {
+    align-items: center;
 }
 
 .bp-section-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #111827;
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.3px;
+}
+
+.bp-subtitle {
+    font-size: 14px;
+    color: #64748b;
     margin: 0;
+    line-height: 1.5;
 }
 
 .bp-cancel-btn {
     background: none;
     border: none;
-    color: #6b7280;
+    color: #64748b;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
 }
 
 .bp-cancel-btn:hover {
-    color: #111827;
+    color: #0f172a;
+    background-color: #f1f5f9;
 }
 
-.bp-subtitle {
-    font-size: 14px;
-    color: #4b5563;
-    margin: 0 0 12px 0;
-}
-
-/* Payment Icons */
-.bp-payment-icons {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 24px;
-}
-
-.bp-pay-icon {
-    width: 64px;
-    height: 40px;
-    border: 1px solid #e5e7eb;
-    border-radius: 6px;
+/* Return-to-purchase flow banner */
+.bp-return-banner {
     display: flex;
     align-items: center;
-    justify-content: center;
-    background-color: #fff;
+    gap: 12px;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #0369a1;
+    font-weight: 600;
+    animation: slideDown 0.3s ease-out;
 }
 
-.brand-mc {
-    width: 24px;
-    height: 16px;
-    background: radial-gradient(circle, #eb001b 40%, transparent 40%),
-                radial-gradient(circle, #f79e1b 40%, transparent 40%);
-    background-size: 16px 16px;
-    background-position: left center, right center;
-    background-repeat: no-repeat;
+.bp-return-back {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid #bae6fd;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0369a1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
 }
 
-.brand-visa {
-    color: #1a1f71;
-    font-weight: 800;
-    font-style: italic;
-    font-size: 16px;
-    letter-spacing: -1px;
+.bp-return-back:hover {
+    background: #f0f9ff;
+    border-color: #7dd3fc;
+    transform: translateY(-1px);
 }
 
-/* Form Styles */
+/* Security indicators */
+.bp-secure-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    width: fit-content;
+}
+
+/* Form Styles & Inputs */
 .bp-form {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 20px;
 }
 
 .bp-form-group {
@@ -86,8 +166,10 @@
 
 .bp-form-group label {
     font-size: 13px;
-    font-weight: 600;
-    color: #374151;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .bp-input-wrapper {
@@ -99,190 +181,137 @@
 .bp-input {
     width: 100%;
     padding: 12px 14px;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
     font-size: 15px;
-    color: #111827;
-    background-color: #fff;
+    color: #0f172a;
+    background-color: #ffffff;
     outline: none;
-    transition: border-color 0.2s;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
 }
 
 .bp-input:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.1);
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
 }
 
 .bp-input-icon {
     position: absolute;
     right: 14px;
-    color: #9ca3af;
+    color: #94a3b8;
+    pointer-events: none;
 }
 
 .bp-row-inputs {
     display: flex;
-    gap: 12px;
+    gap: 16px;
 }
 
 .bp-half {
     flex: 1;
 }
 
-.mt-16 {
-    margin-top: 16px;
+/* Custom Select Styling */
+.select-arrow {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg fill='%2364748b' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 40px;
+    cursor: pointer;
 }
 
-/* Checkbox */
+/* Stripe Secure Element Containers */
+.bp-stripe-input-container {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 13.5px 14px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+    transition: all 0.25s ease;
+}
+
+.bp-stripe-input-container:focus-within {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+/* Checkbox Toggle Button */
 .bp-checkbox-wrapper {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 8px;
+    margin-top: 6px;
     cursor: pointer;
+    user-select: none;
 }
 
 .bp-checkbox {
     width: 20px;
     height: 20px;
-    border: 2px solid #d1d5db;
-    border-radius: 4px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s;
+    transition: all 0.2s ease;
+    background: #ffffff;
 }
 
 .bp-checkbox.checked {
-    background-color: var(--primary);
-    border-color: var(--primary);
+    background-color: #6366f1;
+    border-color: #6366f1;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.25);
 }
 
 .bp-checkbox-wrapper span {
     font-size: 14px;
-    color: #374151;
+    color: #475569;
+    font-weight: 500;
 }
 
-/* Cards List */
-.bp-empty-state {
+/* Form Action Buttons */
+.bp-form-actions {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 48px 24px;
-    background-color: #f9fafb;
-    border: 1px dashed #d1d5db;
-    border-radius: 12px;
-    text-align: center;
-    gap: 16px;
-    margin-top: 24px;
-}
-
-.bp-empty-state p {
-    color: #6b7280;
-    margin: 0;
-}
-
-.bp-cards-list {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin-top: 24px;
-}
-
-.bp-saved-card {
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-    padding: 20px;
-    background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
-}
-
-.bp-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-}
-
-.bp-card-brand {
-    display: flex;
-    align-items: center;
     gap: 12px;
+    margin-top: 12px;
+    justify-content: flex-end;
 }
 
-.bp-card-dots {
-    font-size: 16px;
-    font-family: monospace;
-    color: #111827;
-    font-weight: 500;
-}
-
-.bp-btn-remove {
-    background: none;
-    border: none;
-    color: #9ca3af;
-    cursor: pointer;
-    padding: 4px;
-    border-radius: 4px;
-}
-
-.bp-btn-remove:hover {
-    color: #ef4444;
-    background-color: #fef2f2;
-}
-
-.bp-card-details {
-    display: flex;
-    gap: 40px;
-    margin-bottom: 20px;
-}
-
-.bp-detail-col {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.bp-detail-label {
-    font-size: 12px;
-    color: #6b7280;
-    text-transform: uppercase;
-    font-weight: 600;
-}
-
-.bp-detail-value {
-    font-size: 14px;
-    color: #111827;
-    font-weight: 500;
-}
-
-.bp-card-notice {
-    font-size: 13px;
-    color: #6b7280;
-    margin: 0;
-    padding-top: 16px;
-    border-top: 1px solid #f3f4f6;
-}
-
-/* Buttons */
 .bp-btn-primary {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background-color: var(--primary);
-    color: #fff;
+    background-color: #6366f1;
+    color: #ffffff;
     border: none;
-    border-radius: 8px;
-    padding: 14px 24px;
+    border-radius: 10px;
+    padding: 14px 28px;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    width: fit-content;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
 }
 
-.bp-btn-primary:hover {
-    background-color: var(--primary-dark);
+.bp-btn-primary:hover:not(:disabled) {
+    background-color: #4f46e5;
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
+}
+
+.bp-btn-primary:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.bp-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
 }
 
 .bp-btn-outline {
@@ -290,17 +319,375 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background-color: #fff;
-    color: #111827;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
-    padding: 14px 24px;
+    background-color: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 28px;
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    width: fit-content;
+    transition: all 0.2s ease;
 }
 
-.bp-btn-outline:hover {
-    background-color: #f9fafb;
+.bp-btn-outline:hover:not(:disabled) {
+    background-color: #f8fafc;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.bp-btn-outline:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.bp-btn-add-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #6366f1;
+    color: #ffffff;
+    border: none;
+    border-radius: 9999px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.15);
+}
+
+.bp-btn-add-pill:hover {
+    background: #4f46e5;
+    box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+    transform: translateY(-1px);
+}
+
+/* Error Banner */
+.bp-error-banner {
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    color: #991b1b;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    animation: fadeIn 0.25s ease-out;
+}
+
+/* Empty State Styling */
+.bp-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
+    background-color: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    text-align: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.bp-empty-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #e0e7ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+}
+
+.bp-empty-state h4 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.bp-empty-state p {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+.mt-16 {
+    margin-top: 16px;
+}
+
+/* Cards Grid Layout */
+.bp-cards-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+    margin-top: 28px;
+}
+
+/* Premium Physical Credit Card Look */
+.bp-saved-card {
+    position: relative;
+    border-radius: 18px;
+    padding: 24px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
+    color: #ffffff;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+/* Glossmorphism highlight reflection */
+.bp-saved-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Default card glow/accentuation */
+.bp-saved-card.default-card-glow {
+    background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);
+    border-color: rgba(99, 102, 241, 0.45);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.3), 
+                0 0 0 2px rgba(99, 102, 241, 0.35);
+}
+
+.bp-saved-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.25);
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.bp-saved-card.default-card-glow:hover {
+    box-shadow: 0 18px 36px rgba(79, 70, 229, 0.45), 
+                0 0 0 2px rgba(99, 102, 241, 0.5);
+}
+
+/* Default Pill & Action Buttons Inside Card */
+.default-indicator-pill {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #34d399;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.set-default-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.8);
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.set-default-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Card Inner Sections */
+.bp-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px; /* Leaves room for top indicators */
+    margin-bottom: 12px;
+}
+
+.card-logo-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-brand-label {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.bp-btn-remove {
+    background: rgba(239, 68, 68, 0.12);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #f87171;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 2;
+}
+
+.bp-btn-remove:hover {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444;
+    transform: scale(1.05);
+}
+
+/* Card Number Middle Layout */
+.bp-card-mid {
+    margin: 20px 0;
+}
+
+.bp-card-dots-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.bp-card-dots {
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.bp-card-last4 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    line-height: 1;
+}
+
+/* Card Expiry Bottom Layout */
+.bp-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.bp-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bp-card-expiry-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 700;
+}
+
+.bp-card-expiry-value {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* Sibling Dashed Add Card Slot */
+.bp-btn-add-outline {
+    border: 2px dashed rgba(99, 102, 241, 0.35);
+    background: rgba(99, 102, 241, 0.02);
+    color: #6366f1;
+    border-radius: 18px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+}
+
+.bp-btn-add-outline:hover {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.06);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(99, 102, 241, 0.08);
+}
+
+.bp-btn-add-outline svg {
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bp-btn-add-outline:hover svg {
+    transform: scale(1.2) rotate(90deg);
+}
+
+/* Spinner / Loader Boxes */
+.bp-loading-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+    gap: 14px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.bp-spinner {
+    animation: spin 1s linear infinite;
+    color: #6366f1;
+}
+
+/* Animations */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }

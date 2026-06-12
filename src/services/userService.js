@@ -67,10 +67,20 @@ const userService = {
     
     getUserMetrics: async () => {
         try {
-            const response = await api.get('/mobile-app/user/metrics');
+            const response = await api.get('/user/metrics');
             return response.data;
         } catch (error) {
             console.error('Get user metrics error:', error);
+            throw error;
+        }
+    },
+
+    detectCountry: async () => {
+        try {
+            const response = await api.get('/user/detect-country');
+            return response.data;
+        } catch (error) {
+            console.error('Detect country error:', error);
             throw error;
         }
     }

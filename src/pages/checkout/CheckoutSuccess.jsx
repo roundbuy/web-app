@@ -16,7 +16,11 @@ const CheckoutSuccess = () => {
         title, 
         amount,
         paymentMethod,
-        transactionId: stateTransactionId
+        transactionId: stateTransactionId,
+        offerAmount,
+        itemImage,
+        role,
+        otherUserName
     } = location.state || {};
 
     const finalTransactionId = stateTransactionId || urlTransactionId || '1029384756';
@@ -27,8 +31,15 @@ const CheckoutSuccess = () => {
 
     const handleDone = () => {
         if (conversationId && advertisementId) {
-            navigate(`/action-center/item/${conversationId}`, {
-                state: { advertisementId, title }
+            navigate(`/action-center/${conversationId}`, {
+                state: { 
+                    advertisementId, 
+                    itemTitle: title,
+                    itemPrice: offerAmount,
+                    itemImage,
+                    otherUserName,
+                    type: role || 'buying'
+                }
             });
         } else {
             navigate('/action-center');

@@ -1,133 +1,377 @@
-.event-room-wrapper {
-    background-color: #000;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-}
+/* ═══════════════════════════════════════════════════════════
+   EventRoom — clean two-column layout (inside MainLayout)
+   ═══════════════════════════════════════════════════════════ */
 
-.event-room-container {
-    width: 100%;
-    max-width: 500px;
-    background-color: #fff;
+/* ── Loading ────────────────────────────────────────────────── */
+.er-loading {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-}
-
-.room-header {
-    display: flex;
     align-items: center;
-    padding: 12px 16px;
-    background: #fff;
-    border-bottom: 1px solid #f3f4f6;
-    gap: 12px;
+    justify-content: center;
+    min-height: 60vh;
+    gap: 16px;
+    color: #6b7280;
+    font-size: 15px;
 }
 
-.room-back-btn {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    background: none;
-    border: none;
-    font-size: 14px;
-    font-weight: 600;
-    color: #4b5563;
-    cursor: pointer;
+.er-loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid #e5e7eb;
+    border-top-color: #001C64;
+    border-radius: 50%;
+    animation: er-spin 0.8s linear infinite;
 }
 
-.room-title {
-    flex: 1;
+@keyframes er-spin {
+    to { transform: rotate(360deg); }
 }
 
-.room-title h2 {
-    font-size: 16px;
-    font-weight: 700;
-    margin: 0;
-    color: #111827;
-}
-
-.room-stats {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    color: #dc2626;
-    font-weight: 600;
-}
-
-.room-actions {
-    display: flex;
-    gap: 8px;
-}
-
-.icon-action-btn {
-    background: none;
-    border: none;
-    color: #4b5563;
-    cursor: pointer;
-    padding: 4px;
-}
-
-/* Video Section */
-.event-video-section {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    background-color: #000;
-}
-
-.video-player-placeholder {
-    width: 100%;
-    height: 100%;
+/* ── Join Gate ─────────────────────────────────────────────── */
+.er-join-gate {
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    min-height: 70vh;
+    padding: 32px 16px;
+    background: #f8f9fb;
 }
 
-.video-thumb {
+.er-join-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+    width: 100%;
+    max-width: min(520px, 90vw);
+    border: 1px solid #e5e7eb;
+}
+
+.er-join-cover {
+    position: relative;
+    height: 220px;
+}
+
+.er-join-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    position: absolute;
-    opacity: 0.8;
 }
 
-.live-overlay {
+.er-join-overlay {
     position: absolute;
-    top: 12px;
-    left: 12px;
-    background: #dc2626;
-    color: #fff;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 11px;
-    font-weight: 800;
-    z-index: 2;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.5));
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
 }
 
-/* Chat Section */
-.event-chat-section {
-    flex: 1;
+.er-join-info {
+    padding: 28px;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
-    background: #f9fafb;
+    gap: 10px;
 }
 
-.chat-header {
+.er-category-chip {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #001C64;
+    background: #eff3ff;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #c7d2fe;
+    width: fit-content;
+}
+
+.er-join-info h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+}
+
+.er-join-heading {
+    font-size: 14px;
+    color: #4b5563;
+    margin: 0;
+    font-weight: 500;
+}
+
+.er-join-desc {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.er-join-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.er-join-stats span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.er-free-badge {
+    background: #dcfce7;
+    color: #166534;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.er-fee-badge {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.er-join-btn {
+    width: 100%;
+    padding: 14px;
+    background: #001C64;
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 6px;
+}
+
+.er-join-btn:hover:not(:disabled) {
+    background: #001242;
+    transform: translateY(-1px);
+}
+
+.er-join-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.er-cancel-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    font-size: 14px;
+    cursor: pointer;
+    text-align: center;
+    padding: 4px;
+    transition: color 0.2s;
+}
+
+.er-cancel-btn:hover {
+    color: #111827;
+}
+
+/* ── Live Badge + Pulse ─────────────────────────────────────── */
+.er-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.er-pulse-dot {
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    border-radius: 50%;
+    animation: er-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes er-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.75); }
+}
+
+/* ── Page wrapper ───────────────────────────────────────────── */
+.er-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: calc(100vh - 120px); /* fallback */
+    background: #f8f9fb;
+    overflow: hidden;
+    max-width: 90vw;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ── Slim Event Banner ──────────────────────────────────────── */
+.er-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 24px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+}
+
+.er-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+    cursor: pointer;
+    transition: color 0.2s;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.er-back-btn:hover { color: #001C64; }
+
+.er-banner-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.er-banner-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.er-banner-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #001C64;
+    background: #eff3ff;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid #c7d2fe;
+    flex-shrink: 0;
+}
+
+.er-banner-stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.er-stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+}
+
+.er-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6b7280;
+    transition: background 0.2s, color 0.2s;
+}
+
+.er-icon-btn:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+/* ── Main two-column layout ─────────────────────────────────── */
+.er-main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    gap: 0;
+}
+
+/* ── Panel shared styles ────────────────────────────────────── */
+.er-panel-header {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 12px 16px;
+    padding: 14px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
     font-size: 14px;
     font-weight: 700;
-    color: #4b5563;
-    border-bottom: 1px solid #f3f4f6;
-    background: #fff;
+    color: #111827;
+    flex-shrink: 0;
 }
 
-.chat-messages-area {
+.er-item-count {
+    background: #f3f4f6;
+    color: #6b7280;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    margin-left: 2px;
+}
+
+.er-add-item-btn {
+    margin-left: auto;
+    background: #001C64;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.er-add-item-btn:hover { background: #001242; }
+
+/* ── LEFT — Products Panel ──────────────────────────────────── */
+.er-products-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #e5e7eb;
+    background: #f8f9fb;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.er-products-list {
     flex: 1;
     overflow-y: auto;
     padding: 16px;
@@ -136,72 +380,837 @@
     gap: 16px;
 }
 
-.chat-bubble {
-    max-width: 85%;
-}
-
-.chat-bubble.host {
-    background: #fff;
-    border-left: 4px solid #001C64;
-    padding: 8px 12px;
-    border-radius: 0 12px 12px 0;
-}
-
-.chat-user-line {
+/* Empty State */
+.er-empty-state {
     display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 8px;
-    margin-bottom: 4px;
-}
-
-.chat-user {
-    font-size: 12px;
-    font-weight: 800;
-    color: #111827;
-}
-
-.chat-time {
-    font-size: 10px;
+    height: 100%;
+    min-height: 300px;
     color: #9ca3af;
+    text-align: center;
+    padding: 32px;
 }
 
-.chat-text {
-    font-size: 14px;
-    line-height: 1.4;
-    color: #374151;
+.er-empty-sub {
+    font-size: 13px;
+    color: #d1d5db;
 }
 
-.chat-input-wrapper {
-    display: flex;
-    gap: 12px;
-    padding: 12px 16px;
+/* Product Card */
+.er-product-card {
     background: #fff;
-    border-top: 1px solid #f3f4f6;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    display: flex;
+    gap: 0;
+    transition: box-shadow 0.2s;
 }
 
-.chat-input-wrapper input {
-    flex: 1;
-    border: 1px solid #e5e7eb;
-    border-radius: 20px;
-    padding: 10px 16px;
-    font-size: 14px;
+.er-product-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+}
+
+.er-product-card.er-sold {
+    opacity: 0.7;
+}
+
+.er-product-img-wrap {
+    position: relative;
+    width: 160px;
+    flex-shrink: 0;
     background: #f3f4f6;
 }
 
-.chat-send-btn {
+.er-product-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.er-product-img-placeholder {
+    width: 100%;
+    height: 100%;
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d1d5db;
+}
+
+.er-sold-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #059669;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+}
+
+.er-closing-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 4px;
+}
+
+.er-product-info {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.er-product-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.er-bid-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.er-bid-label {
+    font-size: 11px;
+    color: #9ca3af;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.er-bid-amount {
+    font-size: 22px;
+    font-weight: 800;
+    color: #001C64;
+    line-height: 1;
+}
+
+.er-bid-action {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.er-bid-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    min-width: 0;
+}
+
+.er-bid-input:focus { border-color: #001C64; }
+
+.er-bid-btn {
     background: #001C64;
     color: #fff;
     border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.er-bid-btn:hover:not(:disabled) { background: #001242; }
+
+.er-sold-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.er-sold-label {
+    font-size: 13px;
+    color: #9ca3af;
+    font-weight: 600;
+}
+
+.er-claim-btn {
+    background: #059669;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.2s;
+}
+
+.er-claim-btn:hover { background: #047857; }
+
+/* ── RIGHT — Chat Panel ─────────────────────────────────────── */
+.er-chat-panel {
+    width: 380px;
+    max-width: 35%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-left: 1px solid #e5e7eb;
+}
+
+.er-chat-panel-header {
+    border-bottom-color: #f0f0f0;
+}
+
+.er-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: #fafafa;
+}
+
+.er-chat-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 100%;
+    min-height: 200px;
+    color: #d1d5db;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Chat Messages */
+.er-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+    align-self: flex-start;
+}
+
+.er-msg.er-msg-own {
+    align-self: flex-end;
+}
+
+.er-msg-sender {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6b7280;
+    margin-bottom: 3px;
+    padding-left: 4px;
+}
+
+.er-msg-bubble {
+    background: #f3f4f6;
+    color: #111827;
+    padding: 9px 13px;
+    border-radius: 0 14px 14px 14px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.er-msg.er-msg-own .er-msg-bubble {
+    background: #001C64;
+    color: #fff;
+    border-radius: 14px 14px 0 14px;
+}
+
+.er-msg.er-msg-system {
+    align-self: center;
+    max-width: 100%;
+}
+
+.er-msg.er-msg-system .er-msg-bubble {
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    padding: 6px 12px;
+}
+
+.er-msg.er-msg-bid .er-msg-bubble {
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.er-msg-time {
+    font-size: 10px;
+    color: #9ca3af;
+    margin-top: 3px;
+    padding: 0 4px;
+}
+
+.er-msg.er-msg-own .er-msg-time {
+    text-align: right;
+}
+
+/* Chat Input */
+.er-chat-input-area {
+    padding: 12px 16px;
+    border-top: 1px solid #e5e7eb;
+    background: #fff;
+    flex-shrink: 0;
+}
+
+.er-chat-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.er-chat-input {
+    flex: 1;
+    padding: 10px 16px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 24px;
+    font-size: 14px;
+    outline: none;
+    background: #f9fafb;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.er-chat-input:focus {
+    border-color: #001C64;
+    background: #fff;
+}
+
+.er-chat-send {
     width: 40px;
     height: 40px;
     border-radius: 50%;
+    background: #001C64;
+    color: #fff;
+    border: none;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.2s;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.15s;
 }
 
-.chat-send-btn:hover {
-    transform: scale(1.05);
+.er-chat-send:hover:not(:disabled) {
+    background: #001242;
+    transform: scale(1.08);
+}
+
+.er-chat-send:disabled {
+    background: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+/* ── Responsive ─────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    .er-page {
+        height: auto;
+        overflow: visible;
+    }
+
+    .er-main {
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    .er-products-panel {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .er-products-list {
+        max-height: none;
+    }
+
+    .er-chat-panel {
+        width: 100%;
+        height: 480px;
+    }
+
+    .er-banner {
+        gap: 10px;
+        padding: 10px 16px;
+    }
+
+    .er-banner-title {
+        font-size: 15px;
+    }
+
+    .er-product-img-wrap {
+        width: 110px;
+    }
+}
+
+/* ══════════════════════════════════════════════════════════
+   Link Product Modal
+   ══════════════════════════════════════════════════════════ */
+.er-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: er-fade-in 0.15s ease;
+}
+
+@keyframes er-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.er-modal {
+    background: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: er-slide-up 0.2s ease;
+    overflow: hidden;
+}
+
+@keyframes er-slide-up {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+.er-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
+}
+
+.er-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.er-modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f3f4f6;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6b7280;
+    transition: background 0.2s;
+}
+.er-modal-close:hover { background: #e5e7eb; color: #111827; }
+
+.er-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.er-modal-hint {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+}
+
+.er-modal-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.er-modal-input-icon {
+    position: absolute;
+    left: 14px;
+    color: #9ca3af;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.er-modal-input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    background: #f9fafb;
+    transition: border-color 0.2s;
+}
+.er-modal-input:focus { border-color: #001C64; background: #fff; }
+
+.er-modal-error {
+    font-size: 13px;
+    color: #dc2626;
+    background: #fef2f2;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.er-modal-success {
+    font-size: 13px;
+    color: #059669;
+    background: #ecfdf5;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.er-modal-submit {
+    width: 100%;
+    padding: 12px;
+    background: #001C64;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+.er-modal-submit:hover:not(:disabled) { background: #001242; transform: translateY(-1px); }
+.er-modal-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.er-modal-tip {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ── Poll indicator (live dot in chat header) ─────────────── */
+.er-poll-indicator {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    color: #059669;
+    letter-spacing: 0.3px;
+    animation: er-poll-blink 2s ease-in-out infinite;
+}
+
+@keyframes er-poll-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+}
+
+/* ── Product link overlay button ──────────────────────────── */
+.er-product-link-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #001C64;
+    text-decoration: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    transition: background 0.2s, transform 0.15s;
+}
+.er-product-link-btn:hover { background: #fff; transform: scale(1.1); }
+
+/* ── Centered add item button (empty state) ───────────────── */
+.er-add-item-btn--center {
+    margin-top: 8px;
+    align-self: center;
+}
+
+/* ── Updated add item button ──────────────────────────────── */
+.er-add-item-btn {
+    margin-left: auto;
+    background: #001C64;
+    color: #fff;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+    white-space: nowrap;
+}
+.er-add-item-btn:hover { background: #001242; }
+
+/* ══════════════════════════════════════════════════════════
+   Chat Panel Tabs (Chat | Bids & Offers)
+   ══════════════════════════════════════════════════════════ */
+
+.er-panel-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 10px 12px 0;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    flex-shrink: 0;
+}
+
+.er-tab {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    background: none;
+    border: none;
+    border-bottom: 2.5px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    cursor: pointer;
+    transition: color 0.18s, border-color 0.18s;
+    white-space: nowrap;
+    margin-bottom: -1px;
+}
+
+.er-tab:hover { color: #111827; }
+
+.er-tab.er-tab-active {
+    color: #001C64;
+    border-bottom-color: #001C64;
+}
+
+.er-tab-count {
+    background: #f3f4f6;
+    color: #6b7280;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 7px;
+}
+
+.er-tab-count--accent {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+/* ══════════════════════════════════════════════════════════
+   Bids & Offers Panel
+   ══════════════════════════════════════════════════════════ */
+
+.er-bids-panel {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #fafafa;
+}
+
+/* Individual bid row */
+.er-bid-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 10px 12px;
+    transition: box-shadow 0.2s;
+}
+
+.er-bid-row:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+
+.er-bid-row.er-bid-row--winning {
+    border-color: #fbbf24;
+    background: #fffbeb;
+}
+
+.er-bid-row.er-bid-row--sold {
+    border-color: #6ee7b7;
+    background: #ecfdf5;
+    opacity: 0.85;
+}
+
+/* Bidder avatar */
+.er-bid-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.er-bid-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.er-bid-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #001C64;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Bid info */
+.er-bid-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.er-bid-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.er-bid-who {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.er-bid-winning-badge {
+    font-size: 10px;
+    font-weight: 700;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 2px 7px;
+    border-radius: 20px;
+}
+
+.er-bid-sold-badge {
+    font-size: 10px;
+    font-weight: 700;
+    background: #d1fae5;
+    color: #065f46;
+    padding: 2px 7px;
+    border-radius: 20px;
+}
+
+.er-bid-detail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.er-bid-item-label {
+    font-size: 12px;
+    color: #6b7280;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 120px;
+}
+
+.er-bid-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: #001C64;
+}
+
+.er-bid-time {
+    font-size: 10px;
+    color: #9ca3af;
+}
+
+/* Accept / Decline action buttons */
+.er-bid-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.er-bid-accept-btn,
+.er-bid-decline-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.12s;
+}
+
+.er-bid-accept-btn {
+    background: #dcfce7;
+    color: #166534;
+}
+.er-bid-accept-btn:hover:not(:disabled) {
+    background: #059669;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+.er-bid-decline-btn {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.er-bid-decline-btn:hover:not(:disabled) {
+    background: #dc2626;
+    color: #fff;
+    transform: scale(1.08);
+}
+
+.er-bid-accept-btn:disabled,
+.er-bid-decline-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }

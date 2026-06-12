@@ -7,4 +7,15 @@ export default defineConfig({
   server: {
     port: 3000,
   },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: './src/tests/setup.js',
+    css: false,
+    server: {
+      deps: {
+        inline: [/lucide-react/, '@csstools/css-calc', '@asamuzakjp/css-color', 'cssstyle']
+      }
+    }
+  },
 })

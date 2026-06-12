@@ -32,12 +32,13 @@ const mapOptions = {
 };
 
 // Build SVG icon for a single ad marker
-const buildMarkerIcon = (color, label, isSelected) => {
-    const size = isSelected ? 38 : 30;
+const buildMarkerIcon = (color, label, isSelected, isPulsed) => {
+    const size = isSelected ? 38 : isPulsed ? 36 : 30;
     const r = size / 2 - 2;
     const svg = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="${color}" stroke="white" stroke-width="${isSelected ? 3 : 2}"/>
-        <text x="${size/2}" y="${size/2 + 4}" font-size="${isSelected ? 11 : 9}" fill="white" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900">${label}</text>
+        <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="${color}" stroke="white" stroke-width="${isSelected || isPulsed ? 3 : 2}"/>
+        ${isPulsed ? `<circle cx="${size/2}" cy="${size/2}" r="${r + 3}" fill="none" stroke="${color}" stroke-width="2" opacity="0.4"/>` : ''}
+        <text x="${size/2}" y="${size/2 + 4}" font-size="${isSelected ? 11 : isPulsed ? 10 : 9}" fill="white" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900">${label}</text>
     </svg>`;
     return {
         url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg),
@@ -122,6 +123,9 @@ const MapView = ({
     center = defaultCenter,
     zoom = 12,
     onProductPress,
+    hoveredProductId = null,
+    onMarkerHover,
+    onMarkerHoverEnd,
 }) => {
     const { isLoaded, loadError } = useJsApiLoader({
         id: 'google-map-script',
@@ -263,13 +267,14 @@ const MapView = ({
                     const hasVisibilityBadge = ad.badges && ad.badges.some(b => b.type === 'visibility');
                     const markerColor = hasVisibilityBadge ? '#FF0000' : activityData.color;
                     const isSelected = selectedMarker && selectedMarker.id === ad.id && selectedMarker.locationId === ad.locationId;
+                    const isPulsed = hoveredProductId === ad.id;
 
                     return (
                         <Marker
                             key={ad.locationId ? `${ad.id}-${ad.locationId}` : `${ad.id}-${idx}`}
                             position={{ lat: parseFloat(ad.latitude), lng: parseFloat(ad.longitude) }}
-                            zIndex={isSelected ? 200 : (hasVisibilityBadge ? 100 : 10)}
-                            icon={buildMarkerIcon(markerColor, activityData.label, isSelected)}
+                            zIndex={isSelected ? 200 : isPulsed ? 150 : (hasVisibilityBadge ? 100 : 10)}
+                            icon={buildMarkerIcon(markerColor, activityData.label, isSelected, isPulsed)}
                             onClick={() => {
                                 setSelectedMarker({ ...ad });
                                 if (map) {
@@ -279,6 +284,8 @@ const MapView = ({
                                 }
                                 if (onMarkerClick) onMarkerClick(ad);
                             }}
+                            onMouseOver={() => onMarkerHover && onMarkerHover(ad.id)}
+                            onMouseOut={() => onMarkerHoverEnd && onMarkerHoverEnd()}
                         />
                     );
                 })}

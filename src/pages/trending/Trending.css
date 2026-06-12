@@ -1,0 +1,228 @@
+.trending-page {
+    padding-top: 60px;
+    background: #fafafa;
+    min-height: 100vh;
+}
+
+.trending-header-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    background: #fff;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.trending-tab {
+    font-size: 16px;
+    font-weight: 700;
+    color: #6b7280;
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.trending-tab:hover {
+    color: #111827;
+}
+
+.trending-tab.active {
+    color: #001C64;
+    border-bottom-color: #001C64;
+}
+
+.trending-subfilters {
+    display: flex;
+    gap: 12px;
+    padding: 16px 24px;
+    overflow-x: auto;
+    background: #fff;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.subfilter-btn {
+    background: #f3f4f6;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #4b5563;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.subfilter-btn:hover {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.trending-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.trending-section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 16px;
+    margin-top: 0;
+}
+
+.trending-galleries-section {
+    margin-bottom: 48px;
+}
+
+.trending-galleries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.trending-gallery-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    aspect-ratio: 3/4;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.trending-gallery-card:hover {
+    transform: translateY(-4px);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+}
+
+.gallery-overlay h3 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+}
+
+.trending-feed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.trending-feed-card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.trending-feed-card:hover {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.feed-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.feed-info {
+    padding: 12px;
+}
+
+.feed-info h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.feed-info p {
+    font-size: 16px;
+    font-weight: 800;
+    color: #001C64;
+    margin: 0;
+}
+
+/* Gallery Detail Page */
+.trending-gallery-page {
+    padding-top: 60px;
+    background: #fafafa;
+    min-height: 100vh;
+}
+
+.gallery-header-section {
+    position: relative;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+}
+
+.gallery-header-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+}
+
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.3);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.back-btn:hover {
+    background: rgba(0,0,0,0.5);
+}
+
+.gallery-header-content h1 {
+    color: #fff;
+    font-size: 36px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+}
+
+.gallery-header-content p {
+    color: #e5e7eb;
+    font-size: 16px;
+    margin: 0;
+    max-width: 600px;
+}
+
+.gallery-items-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}

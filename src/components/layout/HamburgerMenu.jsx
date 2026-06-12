@@ -15,7 +15,8 @@ import {
     Mail,
     Gift,
     LogOut,
-    Users
+    Users,
+    Truck
 } from 'lucide-react';
 import './HamburgerMenu.css';
 
@@ -151,6 +152,10 @@ const HamburgerMenu = ({ isOpen, onClose }) => {
                         <button className="menu-item" onClick={() => handleNavigation('/settings/rewards')}>
                             <Gift size={20} className="menu-icon" />
                             <span>My rewards</span>
+                        </button>
+                        <button className="menu-item" onClick={() => handleNavigation('/postage')}>
+                            <Truck size={20} className="menu-icon" />
+                            <span>Postage & Shipping</span>
                         </button>
                     </div>
 

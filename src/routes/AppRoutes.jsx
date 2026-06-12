@@ -63,7 +63,12 @@ import PolicyUpdates from '../pages/info/PolicyUpdates';
 import ItemInfo from '../pages/info/ItemInfo';
 import SocialClubs from '../pages/social-clubs/SocialClubs';
 import EventRoom from '../pages/social-clubs/EventRoom';
+import Trending from '../pages/trending/Trending';
+import TrendingGallery from '../pages/trending/TrendingGallery';
 import KYCVerification from '../pages/user-account/kyc/KYCVerification';
+import PostagePage from '../pages/postage/PostagePage';
+import BillingPayments from '../pages/user-account/billing-payments/BillingPayments';
+import ProductDirections from '../pages/product/ProductDirections';
 
 // Protected Route Wrapper
 const ProtectedRoute = ({ children }) => {
@@ -142,6 +147,12 @@ const AppRoutes = () => {
             <Route path="/product/:id" element={
                 <MainLayout>
                     <ProductDetails />
+                </MainLayout>
+            } />
+
+            <Route path="/product/:id/directions" element={
+                <MainLayout>
+                    <ProductDirections />
                 </MainLayout>
             } />
 
@@ -224,7 +235,24 @@ const AppRoutes = () => {
                 </ProtectedRoute>
             } />
 
+            <Route path="/postage" element={
+                <ProtectedRoute>
+                    <MainLayout>
+                        <PostagePage />
+                    </MainLayout>
+                </ProtectedRoute>
+            } />
+
             {/* Action Center & Checkout flows */}
+            {/* /checkout — add payment method then come back */}
+            <Route path="/checkout" element={
+                <ProtectedRoute>
+                    <MainLayout>
+                        <BillingPayments />
+                    </MainLayout>
+                </ProtectedRoute>
+            } />
+
             <Route path="/checkout/delivery/:conversationId" element={
                 <ProtectedRoute>
                     <MainLayout>
@@ -253,6 +281,7 @@ const AppRoutes = () => {
                     </MainLayout>
                 </ProtectedRoute>
             } />
+            {/* Action Center routes */}
             <Route path="/action-center" element={
                 <ProtectedRoute>
                     <MainLayout>
@@ -314,7 +343,20 @@ const AppRoutes = () => {
                     <SocialClubs />
                 </MainLayout>
             } />
-            <Route path="/event-room/:id" element={<EventRoom />} />
+            <Route path="/event-room/:id" element={
+                <ProtectedRoute>
+                    <MainLayout>
+                        <EventRoom />
+                    </MainLayout>
+                </ProtectedRoute>
+            } />
+
+            {/* Trending Routes */}
+            <Route path="/trending" element={<Trending type="general" />} />
+            <Route path="/trending/women" element={<Trending type="women" />} />
+            <Route path="/trending/men" element={<Trending type="men" />} />
+            <Route path="/trending/children" element={<Trending type="children" />} />
+            <Route path="/trending/gallery/:id" element={<TrendingGallery />} />
         </Routes>
     );
 };

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, FileSearch, MailOpen, CreditCard, PackageCheck, Calendar, Tags, Star } from 'lucide-react';
 import messagingService from '../../services/messagingService';
+import PostageModal from '../../components/modals/PostageModal';
 import './SingleItemAction.css';
 
 const SingleItemAction = () => {
@@ -21,6 +22,7 @@ const SingleItemAction = () => {
 
     const [actionStatus, setActionStatus] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [showPostageModal, setShowPostageModal] = useState(false);
 
     const activeTab = type || 'buying';
     const displayRole = activeTab === 'selling' ? 'SELLING' : 'BUYING';
@@ -149,9 +151,18 @@ const SingleItemAction = () => {
                             </div>
 
                             <div className="action-buttons-group">
-                                <button className="btn-primary">Purchase this item</button>
-                                <button className="btn-secondary">View Sell Listing</button>
-                                <button className="btn-secondary">Reserve item to Buyer</button>
+                                {activeTab === 'buying' ? (
+                                    <button className="btn-primary">Purchase this item</button>
+                                ) : (
+                                    <>
+                                        <button className="btn-primary" onClick={() => setShowPostageModal(true)}>
+                                            <PackageCheck size={18} />
+                                            Shipping Label
+                                        </button>
+                                        <button className="btn-secondary">Reserve item to Buyer</button>
+                                    </>
+                                )}
+                                <button className="btn-secondary">View Listing</button>
                             </div>
                         </div>
 
@@ -187,6 +198,12 @@ const SingleItemAction = () => {
                     </div>
                 )}
             </div>
+
+            <PostageModal 
+                isOpen={showPostageModal} 
+                onClose={() => setShowPostageModal(false)} 
+                orderId={actionStatus?.meta?.orderId}
+            />
         </div>
     );
 };

@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronLeft, Camera, Send } from 'lucide-react';
+import { ChevronLeft, Camera, Send, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import messagingService from '../../services/messagingService';
 import advertisementService from '../../services/advertisementService';
+import settingsService from '../../services/settingsService';
+import QuickBuyButton from '../../components/payment/QuickBuyButton';
 import ChatRestrictionsModal from '../../components/chat/ChatRestrictionsModal';
 import ChatUploadImagesModal from '../../components/chat/ChatUploadImagesModal';
 import './EnquiryProcess.css';
@@ -28,15 +30,28 @@ const EnquiryProcess = () => {
     const [messageInput, setMessageInput] = useState('');
     const [offerAmount, setOfferAmount] = useState(initialOfferAmt);
     const [offerError, setOfferError] = useState('');
+    const [offerSuccess, setOfferSuccess] = useState('');
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
     const [isSafetyModalOpen, setIsSafetyModalOpen] = useState(false);
     const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
 
+    // Offer rules fetched from server (DB-driven)
+    const [offerRules, setOfferRules] = useState({
+        min_offer_percentage: 60,
+        min_offer_tooltip_text:
+            'Offers lower than 60% of the asking price are not possible, to reflect items true value.'
+    });
+
     const messagesEndRef = useRef(null);
 
     const currentUserId = user?.id;
     const isCurrentUserSeller = conversation?.seller_id === currentUserId;
+
+    useEffect(() => {
+        // Fetch offer rules once on mount
+        settingsService.getOfferRules().then((rules) => setOfferRules(rules));
+    }, []);
 
     useEffect(() => {
         loadData();
@@ -152,12 +167,15 @@ const EnquiryProcess = () => {
     const handleMakeOffer = async () => {
         if (!offerAmount || isNaN(offerAmount) || sending) return;
 
-        const minOffer = (product?.price || 0) * 0.6;
+        const minPct = offerRules.min_offer_percentage / 100;
+        const minOffer = (product?.price || 0) * minPct;
+
         if (parseFloat(offerAmount) < minOffer) {
-            setOfferError("Offers lower than 60% of the asking price are not possible, to reflect items true value.");
+            setOfferError(offerRules.min_offer_tooltip_text);
             return;
         }
         setOfferError('');
+        setOfferSuccess('');
 
         setSending(true);
         try {
@@ -184,17 +202,19 @@ const EnquiryProcess = () => {
                 });
 
                 if (res.data?.success) {
-                    setOfferAmount('');
-                    await loadOffers(activeConvId);
-                    await loadMessages(activeConvId); // Refresh timeline
-                    alert("Offer sent successfully!");
-                } else {
-                    alert(res.data?.message || "Failed to make offer");
-                }
+                        setOfferAmount('');
+                        setOfferSuccess('Offer sent successfully! The seller will be notified.');
+                        setTimeout(() => setOfferSuccess(''), 5000);
+                        await loadOffers(activeConvId);
+                        await loadMessages(activeConvId);
+                    } else {
+                        setOfferError(res.data?.message || 'Failed to make offer');
+                    }
             }
         } catch (error) {
-            console.error("Offer error:", error);
-            alert("Failed to send offer");
+            console.error('Offer error:', error);
+            const serverMsg = error?.response?.data?.message;
+            setOfferError(serverMsg || 'Failed to send offer. Please try again.');
         } finally {
             setSending(false);
         }
@@ -206,10 +226,10 @@ const EnquiryProcess = () => {
             const res = await messagingService.respondToOffer(offerId, { action });
             if (res.data?.success) {
                 await loadOffers(conversationId);
-                alert(`Offer ${action}ed`);
+                await loadMessages(conversationId);
             }
         } catch (err) {
-            alert("Failed to respond to offer");
+            console.error('Respond to offer error:', err);
         } finally {
             setSending(false);
         }
@@ -270,32 +290,107 @@ const EnquiryProcess = () => {
                             <div className="ad-card-title">{displayTitle}</div>
                             <div className="ad-card-distance">Distance: 1000 m / 25 min walk</div>
 
+                            {/* Offer controls for buyer */}
                             {(currentUserId == conversation?.buyer_id || !conversation) && (
                                 <div className="ad-offer-controls">
-                                    <div className="ad-offer-input-wrapper">
-                                        <span className="currency-symbol">£</span>
-                                        <input
-                                            type="number"
-                                            placeholder="250.00"
-                                            value={offerAmount}
-                                            onChange={(e) => {
-                                                setOfferAmount(e.target.value);
-                                                setOfferError('');
-                                            }}
-                                            className="offer-input"
-                                        />
+                                    {/* Live min-price hint bar */}
+                                    {product?.price && (
+                                        <div className="offer-price-range-bar">
+                                            <div className="offer-range-labels">
+                                                <span className="offer-range-min">
+                                                    Min: £{((product.price * offerRules.min_offer_percentage) / 100).toFixed(2)}
+                                                </span>
+                                                <span className="offer-range-asking">
+                                                    Asking: £{parseFloat(product.price).toFixed(2)}
+                                                </span>
+                                            </div>
+                                            <div className="offer-range-track">
+                                                <div
+                                                    className="offer-range-fill"
+                                                    style={{
+                                                        width: offerAmount && !isNaN(offerAmount)
+                                                            ? `${Math.min(100, Math.max(0, (parseFloat(offerAmount) / product.price) * 100))}%`
+                                                            : '0%',
+                                                        backgroundColor: offerAmount && parseFloat(offerAmount) < (product.price * offerRules.min_offer_percentage / 100)
+                                                            ? 'hsl(0 75% 55%)'
+                                                            : 'hsl(142 70% 45%)'
+                                                    }}
+                                                />
+                                                <div
+                                                    className="offer-range-min-marker"
+                                                    style={{ left: `${offerRules.min_offer_percentage}%` }}
+                                                    title={`${offerRules.min_offer_percentage}% minimum`}
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
+                                    <div className="ad-offer-input-group">
+                                        <div className={`ad-offer-input-wrapper ${offerError ? 'input-error' : offerAmount && product?.price && parseFloat(offerAmount) >= (product.price * offerRules.min_offer_percentage / 100) ? 'input-valid' : ''}`}>
+                                            <span className="currency-symbol">£</span>
+                                            <input
+                                                id="offer-amount-input"
+                                                type="number"
+                                                placeholder={product?.price
+                                                    ? `Min £${((product.price * offerRules.min_offer_percentage) / 100).toFixed(2)}`
+                                                    : '250.00'
+                                                }
+                                                value={offerAmount}
+                                                onChange={(e) => {
+                                                    const val = e.target.value;
+                                                    setOfferAmount(val);
+                                                    setOfferSuccess('');
+                                                    // Real-time validation: show error while typing if below minimum
+                                                    if (val && !isNaN(val) && product?.price) {
+                                                        const minOffer = product.price * (offerRules.min_offer_percentage / 100);
+                                                        if (parseFloat(val) < minOffer) {
+                                                            setOfferError(offerRules.min_offer_tooltip_text);
+                                                        } else {
+                                                            setOfferError('');
+                                                        }
+                                                    } else {
+                                                        setOfferError('');
+                                                    }
+                                                }}
+                                                className="offer-input"
+                                            />
+                                        </div>
+
+                                        {/* Inline amber tooltip when below minimum */}
+                                        {offerError && (
+                                            <div className="offer-tooltip-error" role="alert">
+                                                <AlertCircle size={14} />
+                                                <span>{offerError}</span>
+                                            </div>
+                                        )}
+
+                                        {/* Green success confirmation */}
+                                        {offerSuccess && (
+                                            <div className="offer-tooltip-success" role="status">
+                                                <CheckCircle2 size={14} />
+                                                <span>{offerSuccess}</span>
+                                            </div>
+                                        )}
                                     </div>
-                                    {offerError && <div className="offer-error-notice">{offerError}</div>}
+
                                     <button
+                                        id="make-offer-btn"
                                         className="ad-make-offer-btn"
                                         onClick={handleMakeOffer}
-                                        disabled={!offerAmount || sending}
+                                        disabled={
+                                            !offerAmount ||
+                                            isNaN(offerAmount) ||
+                                            sending ||
+                                            (product?.price && parseFloat(offerAmount) < (product.price * offerRules.min_offer_percentage / 100))
+                                        }
                                     >
-                                        Make an Offer
+                                        {sending ? 'Sending…' : 'Make an Offer'}
                                     </button>
-                                    <button className="ad-buy-btn">
-                                        Buy
-                                    </button>
+                                    <QuickBuyButton
+                                        advertisementId={product?.id}
+                                        sellerUserId={conversation?.seller_id}
+                                        buttonLabel="Buy"
+                                        onSuccess={() => { /* optionally close chat or refetch */ }}
+                                    />
                                 </div>
                             )}
                         </div>

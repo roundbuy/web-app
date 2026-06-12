@@ -1,10 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Heart, ChevronLeft, CheckCircle2, Star, Info, X, ShieldCheck } from 'lucide-react';
+import { Heart, ChevronLeft, CheckCircle2, Star, Info, X, ShieldCheck, Navigation, Loader2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useFavorites } from '../../context/FavoritesContext';
 import advertisementService from '../../services/advertisementService';
+import QuickBuyButton from '../../components/payment/QuickBuyButton';
 import { CONDITION_DESCRIPTIONS, CONDITION_INFO, DISTANCE_INFO, COLOUR_INFO } from '../../constants/filterDescriptions';
+import SEOSchema from '../../components/common/SEOSchema';
 import './ProductDetails.css';
 
 const getBadgeConfig = (badge) => {
@@ -50,25 +52,24 @@ const ProductDetails = () => {
     const [garageProducts, setGarageProducts] = useState([]);
     const [infoModal, setInfoModal] = useState(null); // null | 'distance' | 'condition' | 'colour'
 
-    useEffect(() => {
-        const fetchProduct = async () => {
-            try {
-                setLoading(true);
-                const response = await advertisementService.getAdvertisementDetails(id);
-                if (response.success && response.data && response.data.advertisement) {
-                    const ad = response.data.advertisement;
-                    setProduct(ad);
-                } else {
-                    setError('Product not found');
-                }
-            } catch (err) {
-                console.error('Error fetching product details:', err);
-                setError('Failed to load product details');
-            } finally {
-                setLoading(false);
+    const fetchProduct = useCallback(async (isRefresh = false) => {
+        try {
+            if (!isRefresh) setLoading(true);
+            const response = await advertisementService.getAdvertisementDetails(id);
+            if (response.success && response.data && response.data.advertisement) {
+                setProduct(response.data.advertisement);
+            } else {
+                setError('Product not found');
             }
-        };
+        } catch (err) {
+            console.error('Error fetching product details:', err);
+            setError('Failed to load product details');
+        } finally {
+            if (!isRefresh) setLoading(false);
+        }
+    }, [id]);
 
+    useEffect(() => {
         const fetchGarage = async () => {
             try {
                 const res = await advertisementService.browseAdvertisements({ page: 1, limit: 4 });
@@ -82,7 +83,7 @@ const ProductDetails = () => {
             fetchProduct();
             fetchGarage();
         }
-    }, [id]);
+    }, [id, fetchProduct]);
 
     const handleToggleFavorite = async () => {
         if (!isAuthenticated) {
@@ -91,6 +92,8 @@ const ProductDetails = () => {
         }
         await toggleFavorite(product.id);
     };
+
+
 
     const getImageUrl = (url) => {
         if (!url) return null;
@@ -154,6 +157,16 @@ const ProductDetails = () => {
 
     return (
         <>
+        <SEOSchema 
+            type="Product" 
+            data={{
+                title: product.title,
+                description: product.description,
+                images: images.map(getImageUrl),
+                price: price,
+                seller_name: product.seller?.name || product.seller_name
+            }} 
+        />
         <div className="product-details-container container">
             {/* Header */}
             <header className="product-header">
@@ -173,6 +186,11 @@ const ProductDetails = () => {
                             <img src={mainImage} className="main-image" alt={product.title} />
                         ) : (
                             <div className="no-image-placeholder">No Image Available</div>
+                        )}
+                        {product.status === 'sold' && (
+                            <div className="sold-overlay">
+                                <span>SOLD</span>
+                            </div>
                         )}
                         <button
                             className={`favorite-btn-large ${isFavorite(product.id) ? 'active' : ''}`}
@@ -207,7 +225,10 @@ const ProductDetails = () => {
                 {/* Right: Info */}
                 <div className="product-info-section">
                     <div className="info-header">
-                        <h1 className="product-title">{product.title}</h1>
+                        <h1 className="product-title">
+                            {product.title}
+                            {product.status === 'sold' && <span className="sold-badge-title">SOLD</span>}
+                        </h1>
                         <span className="product-size">size {product.size_name || product.size || 'N/A'}</span>
                         <span className="product-condition">{product.condition_name || product.condition || 'Very good'}</span>
                     </div>
@@ -220,6 +241,15 @@ const ProductDetails = () => {
                         </div>
                         <div className="distance-info">
                             Distance: {distance} m / {timeWalk} min walk
+                            {(product.latitude || product.longitude) && (
+                                <button
+                                    className="directions-btn"
+                                    onClick={() => navigate(`/product/${product.id}/directions`)}
+                                    title="Get route directions to this item"
+                                >
+                                    <Navigation size={14} /> Get Directions
+                                </button>
+                            )}
                         </div>
                     </div>
 
@@ -289,6 +319,7 @@ const ProductDetails = () => {
                     <div className="action-buttons">
                         <button
                             className="btn btn-outline btn-offer"
+                            disabled={product.status === 'sold'}
                             onClick={() => {
                                 if (isAuthenticated) {
                                     navigate(`/chat/${product.id}`, { state: { title: product.title } });
@@ -296,21 +327,19 @@ const ProductDetails = () => {
                                     navigate('/login');
                                 }
                             }}
+                            style={product.status === 'sold' ? { opacity: 0.5, cursor: 'not-allowed' } : {}}
                         >
                             Make an offer
                         </button>
-                        <button 
-                            className="btn btn-primary btn-buy"
-                            onClick={() => {
-                                if (isAuthenticated) {
-                                    // Handle buy logic
-                                } else {
-                                    navigate('/login');
-                                }
-                            }}
-                        >
-                            Buy
-                        </button>
+
+                        {/* 1-click buy — shows overlay, no page navigation */}
+                        <QuickBuyButton
+                            advertisementId={product.id}
+                            sellerUserId={product.seller_id || product.user_id}
+                            buttonLabel="Buy"
+                            isSold={product.status === 'sold'}
+                            onSuccess={() => fetchProduct(true)}
+                        />
                     </div>
 
                     <div className="disclaimer-link">
@@ -318,6 +347,8 @@ const ProductDetails = () => {
                     </div>
                 </div>
             </div>
+
+
 
             {/* Lower Statistics and Seller Info */}
             <div className="product-bottom-panels">

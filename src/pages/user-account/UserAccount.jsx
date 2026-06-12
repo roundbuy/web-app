@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTranslation } from '../../context/TranslationContext';
 import { 
     User as UserIcon, Shield, Lock, CreditCard, Wallet as WalletIcon, HelpCircle, Globe, 
-    Bell, Flag, FileText, LogOut, Camera, ChevronLeft, ChevronRight
+    Bell, Flag, FileText, LogOut, Camera, ChevronLeft, ChevronRight, Landmark
 } from 'lucide-react';
 import './UserAccount.css';
 
@@ -62,6 +62,7 @@ const UserAccount = () => {
         { id: 'security', title: t('account.login_security', 'Login & security'), icon: Lock },
         { id: 'billing', title: t('account.billing', 'Billing & payments'), icon: CreditCard },
         { id: 'kyc', title: 'KYC Verification', icon: Shield },
+        { id: 'kyb', title: 'KYB Verification', icon: Landmark },
         { id: 'wallet', title: t('account.wallet', 'My Wallet'), icon: WalletIcon },
         { id: 'support', title: t('account.support', 'Customer support'), icon: HelpCircle },
         { id: 'country', title: t('account.country_settings', 'Country settings'), icon: Globe },
@@ -116,6 +117,7 @@ const UserAccount = () => {
                             <Route path="security" element={<LoginSecurity />} />
                             <Route path="billing" element={<BillingPayments />} />
                             <Route path="kyc" element={<KYCVerification />} />
+                            <Route path="kyb" element={<KYCVerification />} /> {/* Reusing KYC for now as placeholder for KYB */}
                             <Route path="wallet" element={<Wallet />} />
                             <Route path="support" element={<CustomerSupport setSidebar={setSupportSidebar} />} />
                             <Route path="country" element={<CountrySettings />} />

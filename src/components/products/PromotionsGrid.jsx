@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './PromotionsGrid.css';
 import ProductCard from './ProductCard';
 
-const PromotionsGrid = ({ promotions, onProductPress }) => {
+const PromotionsGrid = ({ promotions, onProductPress, hoveredProductId, cardRefs, onProductHover, onProductHoverEnd }) => {
     const scrollRef = useRef(null);
 
     if (!promotions || promotions.length === 0) {
@@ -38,7 +38,11 @@ const PromotionsGrid = ({ promotions, onProductPress }) => {
                         <ProductCard 
                             key={item.id} 
                             product={item} 
-                            onPress={onProductPress} 
+                            onPress={onProductPress}
+                            hoveredProductId={hoveredProductId}
+                            cardRefs={cardRefs}
+                            onProductHover={onProductHover}
+                            onProductHoverEnd={onProductHoverEnd}
                         />
                     ))}
                 </div>

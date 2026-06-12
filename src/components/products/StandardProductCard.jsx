@@ -2,7 +2,7 @@ import React from 'react';
 import './StandardProductCard.css';
 import ProductCard from './ProductCard';
 
-const StandardProductCard = ({ products, onProductPress }) => {
+const StandardProductCard = ({ products, onProductPress, hoveredProductId, cardRefs, onProductHover, onProductHoverEnd }) => {
     return (
         <div className="standard-section">
             <div className="standard-label-container">
@@ -15,7 +15,11 @@ const StandardProductCard = ({ products, onProductPress }) => {
                     <ProductCard 
                         key={product.id} 
                         product={product} 
-                        onPress={onProductPress} 
+                        onPress={onProductPress}
+                        hoveredProductId={hoveredProductId}
+                        cardRefs={cardRefs}
+                        onProductHover={onProductHover}
+                        onProductHoverEnd={onProductHoverEnd}
                     />
                 ))}
             </div>

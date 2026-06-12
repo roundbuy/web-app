@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { useCountry } from '../../context/CountryContext';
 import { useTranslation } from '../../context/TranslationContext';
 import { Search, Mail, Bell, Globe, Menu, User, Clock, MapPin, ChevronDown } from 'lucide-react';
 import HamburgerMenu from './HamburgerMenu';
@@ -10,6 +11,7 @@ import './Navbar.css';
 const Navbar = ({ onSearch }) => {
     const { isAuthenticated, user } = useAuth();
     const { currentLanguage } = useTranslation();
+    const { country, flag, openModal } = useCountry();
     const navigate = useNavigate();
     const [searchQuery, setSearchQuery] = useState('');
     const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -155,13 +157,13 @@ const Navbar = ({ onSearch }) => {
                     )}
 
                     <div className="navbar-selectors">
-                        <button
-                            className="icon-btn country-btn"
-                            title="Country"
-                            onClick={() => navigate('/account/country')}
+                        <button 
+                            className="icon-btn country-btn" 
+                            title="Select your country"
+                            onClick={openModal}
                         >
-                            <span className="country-flag">🇬🇧</span>
-                            <span className="selector-text">UK</span>
+                            <span className="country-flag">{flag}</span>
+                            <span className="selector-text">{country?.code || 'UK'}</span>
                         </button>
 
                         <button

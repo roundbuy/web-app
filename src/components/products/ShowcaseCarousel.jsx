@@ -3,14 +3,14 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './ShowcaseCarousel.css';
 import ProductCard from './ProductCard';
 
-const ShowcaseCarousel = ({ showcase, onProductPress }) => {
+const ShowcaseCarousel = ({ showcase, onProductPress, hoveredProductId, cardRefs, onProductHover, onProductHoverEnd }) => {
     const scrollRef = useRef(null);
 
     if (!showcase || !showcase.products || showcase.products.length === 0) {
         return null;
     }
 
-    const { products, seller_name, showcase_group_id } = showcase;
+    const { products, seller_name, showcase_group_id, title, label } = showcase;
 
     const scroll = (direction) => {
         if (scrollRef.current) {
@@ -23,7 +23,7 @@ const ShowcaseCarousel = ({ showcase, onProductPress }) => {
         <div className="showcase-container">
             <div className="showcase-header">
                 <div className="showcase-title-group">
-                    <span className="showcase-label">ShowCasing</span>
+                    <span className="showcase-label">{label || title || 'ShowCasing'}</span>
                     {seller_name && <span className="showcase-seller-name">by {seller_name}</span>}
                 </div>
                 <div className="carousel-nav-buttons">
@@ -43,7 +43,11 @@ const ShowcaseCarousel = ({ showcase, onProductPress }) => {
                         <ProductCard 
                             key={product.id || index} 
                             product={product} 
-                            onPress={() => onProductPress && onProductPress(product, index, showcase_group_id)} 
+                            onPress={() => onProductPress && onProductPress(product, index, showcase_group_id)}
+                            hoveredProductId={hoveredProductId}
+                            cardRefs={cardRefs}
+                            onProductHover={onProductHover}
+                            onProductHoverEnd={onProductHoverEnd}
                         />
                     ))}
                 </div>

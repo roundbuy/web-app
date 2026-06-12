@@ -5,7 +5,7 @@ import { useFavorites } from '../../context/FavoritesContext';
 import { useNavigate } from 'react-router-dom';
 import './ProductCard.css';
 
-const ProductCard = ({ product, onPress, showSellerName = false }) => {
+const ProductCard = ({ product, onPress, showSellerName = false, hoveredProductId, cardRefs, onProductHover, onProductHoverEnd }) => {
     const { isAuthenticated } = useAuth();
     const { isFavorite, toggleFavorite } = useFavorites();
     const navigate = useNavigate();
@@ -36,11 +36,19 @@ const ProductCard = ({ product, onPress, showSellerName = false }) => {
     };
 
     const imageUrl = getImageUrl(product.images);
-    const distanceKm = product.distance || 0;
+    const distanceKm = Number(product.distance || 0);
     const walkTimeMins = Math.round(distanceKm * 10); // 1km = 10 mins walk per user request
 
+    const isHovered = hoveredProductId === product.id;
+
     return (
-        <div className="universal-product-card" onClick={() => onPress && onPress(product)}>
+        <div
+            className={`universal-product-card ${isHovered ? 'map-hovered' : ''}`}
+            ref={el => { if (cardRefs && product.id) cardRefs.current[product.id] = el; }}
+            onMouseEnter={() => onProductHover && onProductHover(product.id)}
+            onMouseLeave={() => onProductHoverEnd && onProductHoverEnd()}
+            onClick={() => onPress && onPress(product)}
+        >
             <div className="card-image-wrapper">
                 {imageUrl ? (
                     <img src={imageUrl} alt={product.title} className="card-image" />
